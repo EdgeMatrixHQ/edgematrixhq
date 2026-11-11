@@ -73,6 +73,13 @@
 .rs-btn.solid{background:#A61E2E;border-color:#A61E2E;color:#fff}
 .rs-btn.solid:hover{background:#D42B40;border-color:#D42B40}
 
+.rs-cta{display:inline-block;margin-top:18px;padding:11px 20px;border-radius:7px;
+  background:#A61E2E;color:#fff;font-size:12px;font-weight:800;letter-spacing:1.1px;
+  text-transform:uppercase;transition:background .15s}
+.rs-card:hover .rs-cta{background:#D42B40}
+
+.rs-hint{margin-top:14px;font-size:12px;color:#666677;line-height:1.6}
+
 .rs-note{font-size:12px;color:#666677;line-height:1.7;max-width:720px;
   border-top:1px solid #1C1C22;padding-top:20px;margin-bottom:46px}
 </style>
@@ -97,6 +104,7 @@
       <p>Spreads, commissions and funding times matter more than most traders check before they open an account.</p>
     </div>
     <div class="rs-grid" id="brokers"></div>
+    <p class="rs-hint">Tap a card to open the broker in a new tab. Partner link, so we may earn a commission at no extra cost to you.</p>
   </div>
 </section>
 
@@ -107,6 +115,7 @@
       <p>Which challenges are worth taking, how the rules differ, and the ones we would walk past.</p>
     </div>
     <div class="rs-grid" id="props"></div>
+    <p class="rs-hint">Tap a card to open the firm in a new tab. Partner link, so we may earn a commission at no extra cost to you.</p>
   </div>
 </section>
 
@@ -149,26 +158,22 @@
    the disclosure. Drop the soon flag once an entry is real.
    ========================================================= */
 var BROKERS = [
-  { name:'FHX Markets', partner:true,
+  { name:'FHX Markets', partner:true, cta:'Open an account',
     href:'https://my.fhxmarkets.com/authentication/registration/NIICKSFX7',
-    body:'The broker we trade through. Every chart and every setup on this site is taken on a live FHX account, which is the only reason it is the one listed here.',
+    body:'The broker we trade through. Every chart on this site is taken on a live FHX account.',
     points:[
-      'Check the live spread on the pairs you actually trade before you fund',
-      'Confirm deposit and withdrawal methods for your country at signup',
-      'Start smaller than you think you need to'
+      '300% deposit bonus available, conditions apply',
+      'Several account types, spreads and commissions differ between them'
     ] }
 ];
 
 var PROPS = [
-  { name:'Legacy Funded Futures', partner:true,
+  { name:'Legacy Funded Futures', partner:true, cta:'Start a challenge',
     href:'https://legacyfundedfutures.com?ref=14',
-    body:'Futures evaluations and instant funded accounts on DXTrade. Two step Rise and Elite evaluations, or pay more up front and start funded.',
+    body:'Futures evaluations and instant funded accounts on DXTrade.',
     points:[
-      'Trailing drawdown is end of day, not intraday, on the listed accounts',
-      'Evaluations run to a 60 calendar day limit with a 2 day minimum',
-      'Profit split runs up to 90% on Rise and up to 95% on Elite',
-      'Instant Funded needs 7 winning days of at least $250 each',
-      'Prices and rules change, so read their current terms before you buy'
+      'Evaluations from $99, or pay more and start funded',
+      'Up to 90% profit split on Rise, 95% on Elite'
     ] }
 ];
 
@@ -185,8 +190,10 @@ function e(s){ return String(s==null?'':s)
 function card(x){
   var tags = (x.soon ? '<span class="tag soon">Soon</span>' : '') +
              (x.partner ? '<span class="tag partner">Partner</span>' : '');
+  var live = x.href && !x.soon;
   var inner = '<h3>' + e(x.name) + tags + '</h3><p>' + e(x.body) + '</p>' +
-    (x.points ? '<ul>' + x.points.map(function(p){ return '<li>' + e(p) + '</li>'; }).join('') + '</ul>' : '');
+    (x.points ? '<ul>' + x.points.map(function(p){ return '<li>' + e(p) + '</li>'; }).join('') + '</ul>' : '') +
+    (live ? '<span class="rs-cta">' + e(x.cta || 'Open') + ' →</span>' : '');
   return (x.href && !x.soon)
     ? '<a class="rs-card" href="' + x.href + '"' +
       (x.partner ? ' target="_blank" rel="noopener sponsored"' : '') + '>' + inner + '</a>'
