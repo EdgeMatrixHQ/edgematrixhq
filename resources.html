@@ -149,20 +149,32 @@
    the disclosure. Drop the soon flag once an entry is real.
    ========================================================= */
 var BROKERS = [
-  { name:'Coming soon', soon:true,
-    body:'The broker we trade through, what the fees actually come to, and what to check before you fund an account.' }
+  { name:'FHX Markets', partner:true,
+    href:'https://my.fhxmarkets.com/authentication/registration/NIICKSFX7',
+    body:'The broker we trade through. Every chart and every setup on this site is taken on a live FHX account, which is the only reason it is the one listed here.',
+    points:[
+      'Check the live spread on the pairs you actually trade before you fund',
+      'Confirm deposit and withdrawal methods for your country at signup',
+      'Start smaller than you think you need to'
+    ] }
 ];
 
 var PROPS = [
-  { name:'Coming soon', soon:true,
-    body:'The prop firms worth a challenge, how the drawdown rules differ between them, and where the traps are.' }
+  { name:'Legacy Funded Futures', partner:true,
+    href:'https://legacyfundedfutures.com?ref=14',
+    body:'Futures evaluations and instant funded accounts on DXTrade. Two step Rise and Elite evaluations, or pay more up front and start funded.',
+    points:[
+      'Trailing drawdown is end of day, not intraday, on the listed accounts',
+      'Evaluations run to a 60 calendar day limit with a 2 day minimum',
+      'Profit split runs up to 90% on Rise and up to 95% on Elite',
+      'Instant Funded needs 7 winning days of at least $250 each',
+      'Prices and rules change, so read their current terms before you buy'
+    ] }
 ];
 
 var TOOLS = [
   { name:'EdgeMatrix Sessions', href:'creators.html',
     body:'Session ranges on your chart. Free, open source, and the same engine that runs the Sessions page here.' },
-  { name:'Trading journal', soon:true,
-    body:'What to record after every trade, and why the traders who keep one tend to still be trading next year.' },
   { name:'Position size calculator', soon:true,
     body:'Risk per trade worked out from account size and stop distance, rather than guessed at.' }
 ];
