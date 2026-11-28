@@ -162,10 +162,10 @@
     </div>
     <div class="em-badge" style="margin-bottom:24px;">
       <div style="width:5px; height:5px; background:#D42B40; border-radius:50%; box-shadow:0 0 8px #D42B40;"></div>
-      Purchase Confirmed
+      <span id="pt-badge">You're In</span>
     </div>
     <h1>Welcome to<br/><em>EdgeMatrix Pro.</em></h1>
-    <p>Your purchase is confirmed. Watch the video below — it walks you through everything you need to set up your indicator and get the most out of the system.</p>
+    <p id="pt-sub">You're all set. Watch the video below. It walks you through everything you need to set up the indicator and get the most out of the system.</p>
   </div>
 </div>
 
@@ -210,7 +210,7 @@
       </div>
       <div class="email-alert-content">
         <h4>Check your inbox.</h4>
-        <p>You'll receive a confirmation email at the address you used at checkout. Your <strong>TradingView indicator invite</strong> will follow within 24 hours. Add <code><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f79f929b9b98b7929390929a9683859e8f9f86d994989a">[email&#160;protected]</a></code> to your contacts so it doesn't get caught in spam.</p>
+        <p>You'll receive a confirmation email at the address you used at checkout. Your <strong>TradingView access is granted automatically</strong>, usually within a few hours, so there is nothing to reply to. Add <code><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f79f929b9b98b7929390929a9683859e8f9f86d994989a">[email&#160;protected]</a></code> to your contacts so it doesn't get caught in spam.</p>
       </div>
     </div>
   </div>
@@ -222,28 +222,28 @@
     <div class="instructions-header em-reveal">
       <div class="em-section-label">Getting Set Up</div>
       <h2>Three steps to live.</h2>
-      <p>Follow the video, or use these steps as your reference.</p>
+      <p id="pt-steps-sub">Follow the video, or use these steps as your reference.</p>
     </div>
     <div class="steps-list">
       <div class="step-row em-reveal">
         <div class="step-num">01</div>
         <div class="step-content">
-          <h4>Send your TradingView username</h4>
-          <p>Reply to your confirmation email with your <strong>TradingView username</strong> (not your email). We'll send your private indicator invite within 24 hours.</p>
+          <h4>We already have your username</h4>
+          <p>You entered your <strong>TradingView username</strong> at checkout, so there is nothing to send us. If you think you typed it wrong, email us and we will correct it.</p>
         </div>
       </div>
       <div class="step-row em-reveal" data-delay="80">
         <div class="step-num">02</div>
         <div class="step-content">
-          <h4>Accept the invite on TradingView</h4>
-          <p>You'll receive a notification on TradingView. Open <code>Settings → Invite-Only Scripts</code> and accept the EdgeMatrix Pro invite. The indicator now lives in your library.</p>
+          <h4>Access is added for you</h4>
+          <p>Nothing to accept and no invite to click. We add your username to the script automatically, usually within a few hours. If you signed up overnight it may land the next morning.</p>
         </div>
       </div>
       <div class="step-row em-reveal" data-delay="160">
         <div class="step-num">03</div>
         <div class="step-content">
-          <h4>Add to chart, customize, and trade</h4>
-          <p>Open any chart, click <code>Indicators</code>, find <strong>EdgeMatrix Pro</strong> under Invite-Only. Set your confluences in the indicator settings. You're live.</p>
+          <h4>Open it on your chart</h4>
+          <p>Open any chart, click <code>Indicators</code> at the top, then <code>Invite-Only Scripts</code> in the left sidebar. <strong>EdgeMatrix Pro</strong> is in that list. Invite-only scripts never appear in search, which is what trips most people up. If the list is empty, log out of TradingView and back in, then look again.</p>
         </div>
       </div>
     </div>
@@ -319,6 +319,22 @@
   EM.buildFooter();
   EM.initReveal();
   EM.initParticles('purchase-particles');
+</script>
+<script>
+  /* Trial and purchase land on the same page. Set the wording from ?p= so a
+     7-day trial is not told their purchase is confirmed. */
+  (function () {
+    var p = new URLSearchParams(location.search).get('p');
+    var badge = document.getElementById('pt-badge');
+    var sub   = document.getElementById('pt-sub');
+    if (p === 'pro-monthly') {
+      if (badge) badge.textContent = 'Trial Started';
+      if (sub) sub.innerHTML = "Your 7 day free trial is live. You will not be charged until it ends, and you can cancel any time before then. Watch the video below, it walks you through setting up the indicator.";
+    } else if (p === 'pro-lifetime') {
+      if (badge) badge.textContent = 'Purchase Confirmed';
+      if (sub) sub.innerHTML = "Lifetime access confirmed, no renewals ever. Watch the video below, it walks you through setting up the indicator.";
+    }
+  })();
 </script>
 </body>
 </html>
