@@ -9,6 +9,30 @@
     gtag("js", new Date());
     gtag("config", "G-7GQBYWNHT3");
   </script>
+  <script>
+    /* Purchase conversion. Reads ?p= from the Stripe success URL when present,
+       so one page can report the right product and value. Falls back to a
+       counted conversion with no value rather than inventing a number. */
+    (function () {
+      var PLANS = {
+        'pro-monthly':     { name: 'EdgeMatrix Pro Monthly',  value: 9.99 },
+        'pro-lifetime':    { name: 'EdgeMatrix Pro Lifetime', value: 97.00 },
+        'nolimit-monthly': { name: 'NOLIMIT Monthly',         value: 9.99 },
+        'nolimit-lifetime':{ name: 'NOLIMIT Lifetime',        value: 97.00 }
+      };
+      var p = new URLSearchParams(location.search).get('p');
+      var plan = PLANS[p] || { name: 'NOLIMIT (plan not specified)', value: 0 };
+      var sid = new URLSearchParams(location.search).get('session_id') || '';
+      gtag('event', 'purchase', {
+        transaction_id: sid,
+        currency: 'USD',
+        value: plan.value,
+        items: [{ item_id: p || 'nolimit-unspecified', item_name: plan.name, price: plan.value, quantity: 1 }]
+      });
+    })();
+  </script>
+  <script>
+  </script>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>You're in — NOLIMIT | EdgeMatrix</title>
