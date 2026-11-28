@@ -158,6 +158,8 @@ section{padding:54px 0}
 .close{text-align:center;padding:64px 0 78px;border-top:1px solid var(--line-soft);margin-top:20px}
 .close h2{font-size:clamp(26px,4vw,38px);letter-spacing:-1.2px;font-weight:800}
 .close p{margin:12px auto 0;max-width:460px;color:var(--muted);font-size:15.5px}
+.close-cta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:560px){.close-cta .em-btn{width:100%;text-align:center}}
 </style>
 </head>
 <body>
@@ -201,9 +203,10 @@ section{padding:54px 0}
       <a href="news.html" class="link">Open news →</a>
     </div>
     <div class="panel">
-      <div class="lbl">In development</div>
-      <h3>Economic news is coming to EdgeMatrix</h3>
-      <p>High impact prints can move a pair more in two minutes than the whole session before it. Knowing when they land is half of not getting caught by one.</p>
+      <div class="lbl">Live now</div>
+      <h3>Every scheduled release, on your clock</h3>
+      <p>Nine currencies, rated by how hard a print actually moves price, each one converted to your device time. Tap any release to see what it measures and what a beat or a miss usually does. A live countdown to the next high impact print sits at the top.</p>
+      <a href="news.html" class="em-btn em-btn-primary" style="margin-top:18px;display:inline-block;">Open the calendar &rarr;</a>
     </div>
   </div>
 </section>
@@ -231,20 +234,20 @@ section{padding:54px 0}
   <div class="wrap">
     <h2>Build your edge.</h2>
     <p>Open EdgeMatrix before you trade. Know what's running and what's coming.</p>
+    <div class="close-cta">
+      <a href="free.html" class="em-btn em-btn-primary">Get EdgeMatrix Sessions free &rarr;</a>
+      <a href="news.html" class="em-btn em-btn-ghost">See today's releases</a>
+    </div>
   </div>
 </div>
 
 <script>
 (function(){
 
-/* The calendar engine is finished but held back, same as news.html.
-   Flip this in both places on the day the news product ships. */
-var NEWS_LIVE = false;
-
 var TILES = [
   { href:'sessions.html', icon:'sessions', t:'Sessions',
     b:'Which session is live, when the next one opens, and how the four overlap through your day.' },
-  { href:'news.html', icon:'news', t:'News', soon:true,
+  { href:'news.html', icon:'news', t:'News',
     b:'Scheduled releases across nine currencies, with a plain explanation of what each one measures.' },
   { href:'creators.html', icon:'creators', t:'Creators',
     b:'Indicators built by traders who publish here. Free and paid, running on TradingView.' },
