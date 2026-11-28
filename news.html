@@ -152,6 +152,21 @@
 .tl-chip.off { opacity:0.4; }
 
 /* currency dropdown */
+/* left half of the next-release card, so the countdown can sit hard right */
+.tl-next-l { min-width:0; }
+
+/* funnel band under the calendar */
+.tl-foot-cta { margin-top:26px; background:linear-gradient(180deg,#0F0F12,#0A0A0C);
+  border:1px solid rgba(166,30,46,0.22); border-radius:10px; padding:26px 30px;
+  display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+.tl-foot-copy { flex:1; min-width:240px; }
+.tl-foot-copy h3 { font-size:19px; font-weight:700; letter-spacing:-0.4px; color:#E8E8EC; }
+.tl-foot-copy p { margin-top:7px; font-size:13.5px; color:#888899; line-height:1.65; max-width:520px; }
+@media(max-width:620px){
+  .tl-foot-cta { padding:22px; }
+  .tl-foot-cta .em-btn { width:100%; text-align:center; }
+}
+
 .tl-cur-wrap { position:relative; }
 .tl-cur-btn { background:#0A0A0C; border:1px solid rgba(255,255,255,0.08); color:#E8E8EC; font-family:'Space Mono',monospace; font-size:10px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; padding:8px 13px; border-radius:4px; cursor:pointer; display:flex; align-items:center; gap:8px; transition:all 0.2s; }
 .tl-cur-btn:hover, .tl-cur-btn.open { border-color:rgba(166,30,46,0.45); background:#141418; }
@@ -304,73 +319,26 @@
   <div class="em-container">
     <div class="em-reveal" style="max-width:620px;" id="tl-calendar">
       <div class="em-section-label">Economic Calendar</div>
-      <h2 class="em-section-title">The releases that move price.</h2>
-      <p class="em-section-sub">High impact prints can move a pair more in two minutes than the whole session before it. Knowing when they land is half of not getting caught by one.</p>
+      <h2 class="em-section-title">Already on <em>your</em> clock.</h2>
+      <p class="em-section-sub">Every release below is converted to your device time, so there is no maths to do at three in the morning. Filter by currency and by how hard a print actually moves things, then tap any row to see what it measures and what a beat or a miss usually does.</p>
     </div>
 
-    <!-- ===== COMING SOON PANEL =====
-         The calendar engine below is finished and still in the file. It is held
-         behind NEWS_LIVE in the script at the bottom of this page. To put the
-         calendar back: set NEWS_LIVE to true and delete this panel. -->
-    <div class="tl-soon em-reveal">
-      <div class="tl-soon-inner">
-
-        <div class="tl-soon-copy">
-          <div class="tl-soon-badge"><i></i> In development</div>
-          <h3>We pulled it down to <em>rebuild it properly.</em></h3>
-          <p class="tl-soon-lead">Session times above are live and staying live. The calendar comes back once it reads at a glance the way it should, instead of being a list you have to work through. Worth waiting a few weeks for.</p>
-
-          <ul class="tl-soon-list">
-            <li>
-              <span class="n">01</span>
-              <span class="t"><b>Every release that matters</b>Central bank decisions, inflation, jobs and growth across the eight major currencies, rated by how hard they actually move price.</span>
-            </li>
-            <li>
-              <span class="n">02</span>
-              <span class="t"><b>Your clock, not ours</b>Every time converted to your device automatically, so you never do the maths on a release at three in the morning.</span>
-            </li>
-            <li>
-              <span class="n">03</span>
-              <span class="t"><b>What it means, not just when</b>Tap a release to see what it measures, what a beat or a miss usually does to the pair, and whether it is worth trading at all.</span>
-            </li>
-          </ul>
-
-          <div class="tl-soon-cta">
-            <a href="free.html" class="em-btn em-btn-primary">Get EdgeMatrix Sessions Free →</a>
-            <span class="tl-soon-hint">Free indicator, and you get told the day the calendar goes live.</span>
-          </div>
-        </div>
-
-        <div class="tl-soon-prev" aria-hidden="true">
-          <div class="tl-soon-prev-head">
-            <div class="tl-soon-prev-title">Preview</div>
-            <div class="tl-soon-tabs"><i></i><i class="on"></i><i></i><i></i></div>
-          </div>
-
-          <div class="tl-soon-day">Today</div>
-          <div class="tl-soon-r"><span class="tl-soon-sk"></span><span class="tl-soon-sk"></span><span class="dot high"></span><span class="tl-soon-sk" style="width:82%"></span></div>
-          <div class="tl-soon-r"><span class="tl-soon-sk"></span><span class="tl-soon-sk"></span><span class="dot med"></span><span class="tl-soon-sk" style="width:64%"></span></div>
-          <div class="tl-soon-r"><span class="tl-soon-sk"></span><span class="tl-soon-sk"></span><span class="dot low"></span><span class="tl-soon-sk" style="width:73%"></span></div>
-
-          <div class="tl-soon-day">Tomorrow</div>
-          <div class="tl-soon-r"><span class="tl-soon-sk"></span><span class="tl-soon-sk"></span><span class="dot high"></span><span class="tl-soon-sk" style="width:70%"></span></div>
-          <div class="tl-soon-r"><span class="tl-soon-sk"></span><span class="tl-soon-sk"></span><span class="dot low"></span><span class="tl-soon-sk" style="width:88%"></span></div>
-          <div class="tl-soon-r"><span class="tl-soon-sk"></span><span class="tl-soon-sk"></span><span class="dot med"></span><span class="tl-soon-sk" style="width:59%"></span></div>
-
-          <div class="tl-soon-day">Wednesday</div>
-          <div class="tl-soon-r"><span class="tl-soon-sk"></span><span class="tl-soon-sk"></span><span class="dot med"></span><span class="tl-soon-sk" style="width:77%"></span></div>
-          <div class="tl-soon-r"><span class="tl-soon-sk"></span><span class="tl-soon-sk"></span><span class="dot high"></span><span class="tl-soon-sk" style="width:66%"></span></div>
-          <div class="tl-soon-r"><span class="tl-soon-sk"></span><span class="tl-soon-sk"></span><span class="dot low"></span><span class="tl-soon-sk" style="width:84%"></span></div>
-          <div class="tl-soon-r"><span class="tl-soon-sk"></span><span class="tl-soon-sk"></span><span class="dot low"></span><span class="tl-soon-sk" style="width:61%"></span></div>
-
-          <div class="tl-soon-veil"><span>Coming soon</span></div>
-        </div>
-
+    <!-- Next high impact release, live countdown.
+         renderNext() and the .tl-next styles were already in this file and
+         running on a one second interval, they just had no markup to fill. -->
+    <div class="tl-next em-reveal" id="tl-next-card">
+      <div class="tl-next-l">
+        <div class="tl-next-label">Next high impact</div>
+        <div class="tl-next-ev" id="tl-next-ev">Checking the calendar…</div>
+      </div>
+      <div class="tl-next-r">
+        <div class="tl-next-count" id="tl-next-count">--:--</div>
+        <div class="tl-next-when" id="tl-next-when"></div>
       </div>
     </div>
 
-    <!-- The finished calendar, held back until the rebuild lands. -->
-    <div id="tl-cal-shell" style="display:none;" aria-hidden="true">
+    <!-- The live calendar. -->
+    <div id="tl-cal-shell">
       <div class="tl-cal-bar">
         <div class="tl-tabs" id="tl-tabs">
           <button class="tl-tab" data-view="day"><span class="lg">Today</span><span class="sm">Today</span></button>
@@ -408,6 +376,16 @@
 
       <div class="tl-note">
         <b>How to read this.</b> Times are converted to your device clock automatically, so what you see is when it lands for you. Dates marked <span class="tl-est">est</span> follow the normal monthly pattern for that release and the agency confirms the exact day closer to the time, so treat those as a heads up rather than a fixed appointment. Everything else runs on a fixed rule or a published schedule. Federal Reserve meeting dates come from the Fed calendar and US inflation dates come from the Bureau of Labor Statistics.
+      </div>
+
+      <!-- The page had no call to action at all once the coming soon panel came
+           out, so this is the one place it funnels from. -->
+      <div class="tl-foot-cta">
+        <div class="tl-foot-copy">
+          <h3>Know the session as well as the schedule.</h3>
+          <p>EdgeMatrix Sessions puts the session ranges straight on your chart, so you can see which one a release is landing in. Free, no subscription.</p>
+        </div>
+        <a href="free.html" class="em-btn em-btn-primary">Get EdgeMatrix Sessions free →</a>
       </div>
     </div>
   </div>
@@ -620,13 +598,38 @@ function ev(tz, y, m, d, H, M, cur, imp, name, note, est){
   };
 }
 
-/* FOMC 2026, decision day and time from the Federal Reserve calendar */
-var FOMC_2026 = [
-  { m:1,  d:28, sep:false }, { m:3,  d:18, sep:true },
-  { m:4,  d:29, sep:false }, { m:6,  d:17, sep:true },
-  { m:7,  d:29, sep:false }, { m:9,  d:16, sep:true },
-  { m:10, d:28, sep:false }, { m:12, d:9,  sep:true }
-];
+/* FOMC decision days, from the Federal Reserve's published meeting calendar.
+   Every meeting runs two days and the decision lands on the second, which is the
+   date stored here. sep marks a meeting that also carries a Summary of Economic
+   Projections, which the Fed flags on its own calendar.
+
+   2027 has NO December meeting, it has November instead, so it is not a repeat
+   of this year's pattern. The Fed has not yet flagged which 2027 meetings carry
+   projections, so every 2027 entry stays sep:false until they publish that.
+   Each date is tentative until confirmed at the meeting before it.
+   When the Fed posts 2028, add a year here and nothing else needs touching. */
+var FOMC_BY_YEAR = {
+  2026: [
+    { m:1,  d:28, sep:false }, { m:3,  d:18, sep:true },
+    { m:4,  d:29, sep:false }, { m:6,  d:17, sep:true },
+    { m:7,  d:29, sep:false }, { m:9,  d:16, sep:true },
+    { m:10, d:28, sep:false }, { m:12, d:9,  sep:true }
+  ],
+  2027: [
+    { m:1,  d:27, sep:false }, { m:3,  d:17, sep:false },
+    { m:4,  d:28, sep:false }, { m:6,  d:9,  sep:false },
+    { m:7,  d:28, sep:false }, { m:9,  d:15, sep:false },
+    { m:10, d:27, sep:false }, { m:11, d:17, sep:false }
+  ]
+};
+function fomcFor(y){ return FOMC_BY_YEAR[y] || []; }
+
+/* US CPI release dates, published by the Bureau of Labor Statistics, so exact.
+   A year with no entry falls back to the generated estimate and shows as est. */
+var CPI_BY_YEAR = {
+  2026: { 9:11, 10:14, 11:10, 12:10 },
+  2027: { 1:13, 2:11, 3:10, 4:13, 5:12, 6:10, 7:14, 8:11, 9:14, 10:14, 11:10, 12:10 }
+};
 
 /* =========================================================
    SPEECHES
@@ -1028,7 +1031,7 @@ var CB_COMMS = [
 function commsBase(y, m, from){
   var out = [];
   if (from === 'fomc'){
-    FOMC_2026.forEach(function(f){ out.push(Date.UTC(y, f.m-1, f.d)); });
+    fomcFor(y).forEach(function(f){ out.push(Date.UTC(y, f.m-1, f.d)); });
   } else {
     var rule = { ecb:{nth:[4,2]}, boj:{day:19}, rba:{nth:[2,1]}, boc:{nth:[3,2]} }[from];
     if (!rule) return out;
@@ -1077,7 +1080,7 @@ function daysForRule(y, m, r){
   if (r.day) return [ r.day ];
   if (r.fomcMinutes){
     var out = [];
-    FOMC_2026.forEach(function(f){
+    fomcFor(y).forEach(function(f){
       var dt = new Date(Date.UTC(y, f.m-1, f.d));
       dt = new Date(dt.getTime() + 21*86400000);
       if (dt.getUTCFullYear() === y && dt.getUTCMonth() === m-1) out.push(dt.getUTCDate());
@@ -1110,21 +1113,20 @@ function buildMonth(y, m){
     });
   });
 
-  /* the Fed runs on its own published calendar */
-  if (y === 2026){
-    FOMC_2026.forEach(function(f){
-      if (f.m !== m) return;
-      out.push(ev(ET,y,m,f.d,14,0,'USD','high','FOMC Rate Decision', f.sep ? 'Decision plus updated projections' : 'Interest rate decision'));
-      out.push(ev(ET,y,m,f.d,14,30,'USD','high','Fed Press Conference','Where the real volatility usually shows up'));
-    });
-    /* CPI dates are published by the Bureau of Labor Statistics, so these are exact */
-    var CPI_2026 = { 9:11, 10:14, 11:10, 12:10 };
-    if (CPI_2026[m]){
-      out = out.filter(function(e){ return !/^(Consumer Price Index|Core CPI)/.test(e.name) || e.cur !== 'USD'; });
-      out.push(ev(ET,y,m,CPI_2026[m],8,30,'USD','high','Consumer Price Index m/m','Headline inflation, the Fed reacts to this'));
-      out.push(ev(ET,y,m,CPI_2026[m],8,30,'USD','high','Core CPI m/m','Strips food and energy, the number that matters most'));
-      out.push(ev(ET,y,m,CPI_2026[m],8,30,'USD','med','Consumer Price Index y/y',''));
-    }
+  /* the Fed runs on its own published calendar, so it overrides any rule */
+  fomcFor(y).forEach(function(f){
+    if (f.m !== m) return;
+    out.push(ev(ET,y,m,f.d,14,0,'USD','high','FOMC Rate Decision', f.sep ? 'Decision plus updated projections' : 'Interest rate decision'));
+    out.push(ev(ET,y,m,f.d,14,30,'USD','high','Fed Press Conference','Where the real volatility usually shows up'));
+  });
+  /* CPI dates come from the Bureau of Labor Statistics, so these are exact and
+     replace the generated estimate for that month */
+  var CPI_Y = CPI_BY_YEAR[y];
+  if (CPI_Y && CPI_Y[m]){
+    out = out.filter(function(e){ return !/^(Consumer Price Index|Core CPI)/.test(e.name) || e.cur !== 'USD'; });
+    out.push(ev(ET,y,m,CPI_Y[m],8,30,'USD','high','Consumer Price Index m/m','Headline inflation, the Fed reacts to this'));
+    out.push(ev(ET,y,m,CPI_Y[m],8,30,'USD','high','Core CPI m/m','Strips food and energy, the number that matters most'));
+    out.push(ev(ET,y,m,CPI_Y[m],8,30,'USD','med','Consumer Price Index y/y',''));
   }
 
   addComms(y, m, out);
@@ -1858,7 +1860,7 @@ function evDate(e){
    Everything below still exists and still works. Flipping this to true and
    removing the coming soon panel plus the display:none on #tl-cal-shell brings
    the whole calendar and the next high impact card back exactly as they were. */
-var NEWS_LIVE = false;
+var NEWS_LIVE = true;
 
 var VIEW = 'week';
 var IMPS = { high:true, med:true, low:true, hol:true }, SAVED_IMPS = null;
@@ -1902,7 +1904,12 @@ function renderCal(){
     : '';
 
   if (!evs.length){
-    box.innerHTML = rolledNote + '<div class="tl-empty"><b>Nothing scheduled</b>No releases match your filters for this period. Turn medium and low back on, or switch to the week view to see what is coming.</div>';
+    /* The advice has to match the view they are already in. Telling someone to
+       switch to the week view while they are sitting in it reads as broken. */
+    var fix = (VIEW === 'year')
+      ? 'Turn a tier back on, or add a currency.'
+      : 'Turn a tier back on, add a currency, or widen the range above.';
+    box.innerHTML = rolledNote + '<div class="tl-empty"><b>Nothing scheduled</b>No releases match your filters for this period. ' + fix + '</div>';
     return;
   }
 
@@ -1946,7 +1953,7 @@ function renderCal(){
     var info = whyFor(e.name);
     var rid = 'r' + (ROW_ID++);
 
-    html += '<div class="tl-ev '+(past?'past ':'')+(e.holiday?'hol-row ':'')+(info?'has':'')+'" '+(info?'data-row="'+rid+'"':'')+'>'+
+    html += '<div class="tl-ev '+(past?'past ':'')+(e.holiday?'hol-row ':'')+(info?'has':'')+'" '+(info?'data-row="'+rid+'" data-name="'+esc(e.name)+'" data-cur="'+esc(e.cur)+'" data-imp="'+e.imp+'"':'')+'>'+
       '<div class="tl-ev-time">'+timeStr+'</div>'+
       '<div class="tl-ev-cur">'+esc(e.cur)+'</div>'+
       '<div><span class="tl-imp '+e.imp+'"></span></div>'+
@@ -1970,6 +1977,20 @@ function renderCal(){
   box.innerHTML = html;
 }
 
+/* ---- usage tracking ----
+   The page had no events at all, so we could see visits and never whether
+   anyone actually used the calendar. These are discrete user actions, not
+   scroll noise. Guarded so a blocked gtag never breaks the page. */
+function emTrack(name, params){
+  try { if (typeof gtag === 'function') gtag('event', name, params || {}); } catch (e) {}
+}
+var EM_TRACKED_USE = false;
+function emFirstUse(){
+  if (EM_TRACKED_USE) return;
+  EM_TRACKED_USE = true;
+  emTrack('calendar_used', { page: 'news' });
+}
+
 /* ---- controls ---- */
 (document.getElementById('tl-tabs')||{addEventListener:function(){}}).addEventListener('click', function(e){
   var b = e.target.closest('.tl-tab'); if (!b) return;
@@ -1989,6 +2010,8 @@ function renderCal(){
     syncChips();
   }
   renderCal();
+  emFirstUse();
+  emTrack('calendar_view', { view: VIEW });
 });
 function syncChips(){
   if (!document.getElementById('tl-filters')) return;
@@ -2003,6 +2026,8 @@ function syncChips(){
   var k = c.getAttribute('data-imp');
   IMPS[k] = !IMPS[k];
   syncChips(); renderCal(); savePrefs();
+  emFirstUse();
+  emTrack('calendar_filter', { tier: k, on: IMPS[k] ? 1 : 0 });
 });
 
 /* ---- currency filter ---- */
@@ -2077,12 +2102,17 @@ syncChips();
   if (all){
     var v = all.getAttribute('data-all') === '1';
     CUR_LIST.forEach(function(c){ CURS[c[0]] = v; });
-    buildCurGrid(); renderCal(); savePrefs(); return;
+    buildCurGrid(); renderCal(); savePrefs();
+    emFirstUse();
+    emTrack('calendar_currency', { action: v ? 'all' : 'none' });
+    return;
   }
   var item = e.target.closest('.tl-cur-item'); if (!item) return;
   var k = item.getAttribute('data-cur');
   CURS[k] = !CURS[k];
   buildCurGrid(); renderCal(); savePrefs();
+  emFirstUse();
+  emTrack('calendar_currency', { action: 'toggle', currency: k, on: CURS[k] ? 1 : 0 });
 });
 /* click anywhere else closes it */
 document.addEventListener('click', function(){
@@ -2100,7 +2130,15 @@ document.addEventListener('click', function(){
   /* one open at a time keeps the list readable */
   this.querySelectorAll('.tl-detail.show').forEach(function(p){ p.classList.remove('show'); });
   this.querySelectorAll('.tl-ev.open-row').forEach(function(r){ r.classList.remove('open-row'); });
-  if (opening){ panel.classList.add('show'); row.classList.add('open-row'); }
+  if (opening){
+    panel.classList.add('show'); row.classList.add('open-row');
+    emFirstUse();
+    emTrack('calendar_event_open', {
+      event_name: (row.getAttribute('data-name') || '').slice(0,80),
+      currency:   row.getAttribute('data-cur') || '',
+      tier:       row.getAttribute('data-imp') || ''
+    });
+  }
 });
 
 /* =========================================================
