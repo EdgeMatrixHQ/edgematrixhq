@@ -25,7 +25,9 @@
 <meta name="twitter:image" content="https://edgematrixhq.com/og-image.png"/>
 <style>
 /* ============ HERO ============ */
-.tl-hero { padding:66px 24px 60px; text-align:center; position:relative; overflow:hidden; }
+.tl-hero { padding:46px 24px 34px; text-align:center; position:relative; overflow:hidden; }
+/* The calendar is the product. It does not sit under 100px of section padding. */
+.tl-cal-section { padding-top:30px !important; }
 .tl-hero-glow { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:760px; height:420px; background:radial-gradient(ellipse,rgba(166,30,46,0.12),transparent 65%); pointer-events:none; }
 .tl-hero-content { position:relative; z-index:2; max-width:720px; margin:0 auto; }
 .tl-hero h1 { font-size:clamp(36px,5.2vw,66px); font-weight:700; letter-spacing:-3px; line-height:1.02; margin-bottom:22px; }
@@ -309,20 +311,14 @@
   <div class="tl-hero-content">
     <div class="em-badge" style="margin-bottom:30px;">News</div>
     <h1>The releases that<br/><em>actually move price.</em></h1>
-    <p>High impact prints can move a pair more in two minutes than the whole session before it. Knowing when they land is half of not getting caught by one.</p>
+    <p>A high impact print can move a pair more in two minutes than the whole session before it. Here is when they land, on your clock.</p>
   </div>
 </div>
 
 <!-- ECONOMIC CALENDAR -->
-<section class="em-section">
+<section class="em-section tl-cal-section">
   <div class="em-grid-bg"></div>
   <div class="em-container">
-    <div class="em-reveal" style="max-width:620px;" id="tl-calendar">
-      <div class="em-section-label">Economic Calendar</div>
-      <h2 class="em-section-title">Already on <em>your</em> clock.</h2>
-      <p class="em-section-sub">Every release below is converted to your device time, so there is no maths to do at three in the morning. Filter by currency and by how hard a print actually moves things, then tap any row to see what it measures and what a beat or a miss usually does.</p>
-    </div>
-
     <!-- Next high impact release, live countdown.
          renderNext() and the .tl-next styles were already in this file and
          running on a one second interval, they just had no markup to fill. -->
@@ -375,7 +371,7 @@
       <div id="tl-cal"></div>
 
       <div class="tl-note">
-        <b>How to read this.</b> Times are converted to your device clock automatically, so what you see is when it lands for you. Dates marked <span class="tl-est">est</span> follow the normal monthly pattern for that release and the agency confirms the exact day closer to the time, so treat those as a heads up rather than a fixed appointment. Everything else runs on a fixed rule or a published schedule. Federal Reserve meeting dates come from the Fed calendar and US inflation dates come from the Bureau of Labor Statistics.
+        <b>How to read this.</b> Every release is converted to your device clock automatically, so what you see is when it lands for you and there is no maths to do at three in the morning. Filter by currency and by how hard a print actually moves things, then tap any row to see what it measures and what a beat or a miss usually does. Dates marked <span class="tl-est">est</span> follow the normal monthly pattern for that release and the agency confirms the exact day closer to the time, so treat those as a heads up rather than a fixed appointment. Everything else runs on a fixed rule or a published schedule. Federal Reserve meeting dates come from the Fed calendar and US inflation dates come from the Bureau of Labor Statistics.
       </div>
 
       <!-- The page had no call to action at all once the coming soon panel came
