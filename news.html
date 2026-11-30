@@ -327,16 +327,17 @@
     <!-- Next high impact release, live countdown.
          renderNext() and the .tl-next styles were already in this file and
          running on a one second interval, they just had no markup to fill. -->
-    <!-- The calendar is down on purpose. It generated release dates from rules
-         rather than reading them off the agencies that publish them, which put
-         dates on this page that were wrong. Rebuilding on primary sources.
+    <!-- Calendar is offline while it is rebuilt on primary sources. The rule
+         engine could not produce reliable dates for anything that follows a
+         committee calendar, so it is being replaced by published agency
+         schedules. Internal note only, the panel copy stays forward looking.
          To bring it back: NEWS_LIVE = true, delete .tl-rebuild, drop the
          display:none from #tl-next-card and #tl-cal-shell. -->
     <div class="tl-rebuild em-reveal">
-      <div class="tl-rebuild-lbl">Calendar offline</div>
-      <h2>We pulled the calendar.</h2>
-      <p>It was working out release dates from rules instead of reading them from the agencies that set them, so some dates on this page were wrong. A wrong high impact date is worse than no date at all, so it is down until it is right.</p>
-      <p>It is being rebuilt straight off the published schedules: the Federal Reserve, the ECB, the Bank of England, the Bureau of Labor Statistics and the Bureau of Economic Analysis. Fewer releases, every one from the source that sets it.</p>
+      <div class="tl-rebuild-lbl">Coming back</div>
+      <h2>The calendar is being rebuilt.</h2>
+      <p>Every release is being wired straight to the schedule its issuing agency publishes: the Federal Reserve, the ECB, the Bank of England, the Bureau of Labor Statistics and the Bureau of Economic Analysis.</p>
+      <p>Fewer releases than a general calendar, and every date traceable to the body that sets it. The ones that actually move price, and nothing else.</p>
       <a href="free.html" class="em-btn em-btn-primary" style="margin-top:22px;display:inline-block;">Get EdgeMatrix Sessions free &rarr;</a>
     </div>
 
