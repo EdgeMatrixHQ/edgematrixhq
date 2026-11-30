@@ -28,6 +28,11 @@
 .tl-hero { padding:46px 24px 34px; text-align:center; position:relative; overflow:hidden; }
 /* The calendar is the product. It does not sit under 100px of section padding. */
 .tl-cal-section { padding-top:30px !important; }
+.tl-rebuild { border:1px solid rgba(166,30,46,0.28); border-radius:12px; background:linear-gradient(180deg,#0F0F12,#0A0A0C); padding:38px 40px; max-width:760px; }
+.tl-rebuild-lbl { font-family:'Space Mono',monospace; font-size:10px; font-weight:700; letter-spacing:2.5px; color:#D42B40; text-transform:uppercase; margin-bottom:16px; }
+.tl-rebuild h2 { font-size:clamp(26px,3.4vw,38px); font-weight:700; letter-spacing:-1px; line-height:1.1; margin-bottom:16px; }
+.tl-rebuild p { font-size:16px; color:#888899; line-height:1.75; margin-bottom:14px; max-width:620px; }
+@media (max-width:640px){ .tl-rebuild { padding:28px 22px; } }
 .tl-hero-glow { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:760px; height:420px; background:radial-gradient(ellipse,rgba(166,30,46,0.12),transparent 65%); pointer-events:none; }
 .tl-hero-content { position:relative; z-index:2; max-width:720px; margin:0 auto; }
 .tl-hero h1 { font-size:clamp(36px,5.2vw,66px); font-weight:700; letter-spacing:-3px; line-height:1.02; margin-bottom:22px; }
@@ -322,7 +327,20 @@
     <!-- Next high impact release, live countdown.
          renderNext() and the .tl-next styles were already in this file and
          running on a one second interval, they just had no markup to fill. -->
-    <div class="tl-next em-reveal" id="tl-next-card">
+    <!-- The calendar is down on purpose. It generated release dates from rules
+         rather than reading them off the agencies that publish them, which put
+         dates on this page that were wrong. Rebuilding on primary sources.
+         To bring it back: NEWS_LIVE = true, delete .tl-rebuild, drop the
+         display:none from #tl-next-card and #tl-cal-shell. -->
+    <div class="tl-rebuild em-reveal">
+      <div class="tl-rebuild-lbl">Calendar offline</div>
+      <h2>We pulled the calendar.</h2>
+      <p>It was working out release dates from rules instead of reading them from the agencies that set them, so some dates on this page were wrong. A wrong high impact date is worse than no date at all, so it is down until it is right.</p>
+      <p>It is being rebuilt straight off the published schedules: the Federal Reserve, the ECB, the Bank of England, the Bureau of Labor Statistics and the Bureau of Economic Analysis. Fewer releases, every one from the source that sets it.</p>
+      <a href="free.html" class="em-btn em-btn-primary" style="margin-top:22px;display:inline-block;">Get EdgeMatrix Sessions free &rarr;</a>
+    </div>
+
+    <div class="tl-next em-reveal" id="tl-next-card" style="display:none">
       <div class="tl-next-l">
         <div class="tl-next-label">Next high impact</div>
         <div class="tl-next-ev" id="tl-next-ev">Checking the calendar…</div>
@@ -334,7 +352,7 @@
     </div>
 
     <!-- The live calendar. -->
-    <div id="tl-cal-shell">
+    <div id="tl-cal-shell" style="display:none">
       <div class="tl-cal-bar">
         <div class="tl-tabs" id="tl-tabs">
           <button class="tl-tab" data-view="day"><span class="lg">Today</span><span class="sm">Today</span></button>
@@ -1938,7 +1956,7 @@ function evDate(e){
    Everything below still exists and still works. Flipping this to true and
    removing the coming soon panel plus the display:none on #tl-cal-shell brings
    the whole calendar and the next high impact card back exactly as they were. */
-var NEWS_LIVE = true;
+var NEWS_LIVE = false;   /* see tl-rebuild panel below */
 
 var VIEW = 'week';
 var IMPS = { high:true, med:true, low:true, hol:true }, SAVED_IMPS = null;
