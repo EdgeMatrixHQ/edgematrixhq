@@ -371,7 +371,7 @@
       <div id="tl-cal"></div>
 
       <div class="tl-note">
-        <b>How to read this.</b> Every release is converted to your device clock automatically, so what you see is when it lands for you and there is no maths to do at three in the morning. Filter by currency and by how hard a print actually moves things, then tap any row to see what it measures and what a beat or a miss usually does. Dates marked <span class="tl-est">est</span> follow the normal monthly pattern for that release and the agency confirms the exact day closer to the time, so treat those as a heads up rather than a fixed appointment. Everything else runs on a fixed rule or a published schedule. Federal Reserve meeting dates come from the Fed calendar and US inflation dates come from the Bureau of Labor Statistics.
+        <b>How to read this.</b> Every release is converted to your device clock automatically, so what you see is when it lands for you and there is no maths to do at three in the morning. Filter by currency and by how hard a print actually moves things, then tap any row to see what it measures and what a beat or a miss usually does. Dates marked <span class="tl-est">est</span> follow the normal monthly pattern for that release and the agency confirms the exact day closer to the time, so treat those as a heads up rather than a fixed appointment. Everything else runs on a fixed rule or a published schedule. Central bank rate decisions are never generated from a rule: they are taken from each bank's own published meeting calendar, and a bank that has not published a date yet simply does not appear, because an invented rate decision is worse than a gap. Federal Reserve meeting dates come from the Fed calendar, ECB dates from the ECB's Governing Council schedule, Bank of England dates from the MPC schedule, and US inflation dates from the Bureau of Labor Statistics.
       </div>
 
       <!-- The page had no call to action at all once the coming soon panel came
@@ -583,11 +583,30 @@ function nthBusinessDay(y, m, n){
 }
 /* Nothing is ever released on a weekend, so any fixed calendar date that
    lands on Saturday or Sunday rolls forward to the Monday. */
+/* Is that date a market holiday for that currency. Reuses the HOLIDAYS table
+   the page already carries, so there is one source of truth for closures. */
+function isHoliday(cur, y, m, d){
+  for (var i=0;i<HOLIDAYS.length;i++){
+    var h = HOLIDAYS[i];
+    if (h.cur !== cur) continue;
+    if (holidayDay(y, m, h) === d) return true;
+  }
+  return false;
+}
+
 function ev(tz, y, m, d, H, M, cur, imp, name, note, est){
   var dt = new Date(Date.UTC(y, m-1, d));
-  var wd = dt.getUTCDay();
-  if (wd === 6) dt = new Date(dt.getTime() + 2*86400000);
-  else if (wd === 0) dt = new Date(dt.getTime() + 86400000);
+  /* Roll off weekends AND off that currency's market holidays. Without the
+     holiday half, the first-Friday rule put Non Farm Payrolls on 1 January. */
+  for (var guard=0; guard<12; guard++){
+    var wd = dt.getUTCDay();
+    if (wd === 6){ dt = new Date(dt.getTime() + 2*86400000); continue; }
+    if (wd === 0){ dt = new Date(dt.getTime() + 86400000); continue; }
+    if (isHoliday(cur, dt.getUTCFullYear(), dt.getUTCMonth()+1, dt.getUTCDate())){
+      dt = new Date(dt.getTime() + 86400000); continue;
+    }
+    break;
+  }
   return {
     ts: zonedToUTC(tz, dt.getUTCFullYear(), dt.getUTCMonth()+1, dt.getUTCDate(), H, M),
     cur:cur, imp:imp, name:name, note:note||'', est:!!est
@@ -619,6 +638,52 @@ var FOMC_BY_YEAR = {
   ]
 };
 function fomcFor(y){ return FOMC_BY_YEAR[y] || []; }
+
+/* Central bank decision dates, as published by each bank.
+
+   These do NOT follow a monthly rule. Every one of these banks meets about
+   eight times a year on a calendar its own board publishes, so generating them
+   from "second Thursday of every month" invents four or five high impact rate
+   decisions a year that will never happen. That is exactly what this file was
+   doing: it put an ECB decision on 10 December 2026 when the real one is the
+   17th, and a Bank of England decision on 3 December when the real one is also
+   the 17th.
+
+   A year with no entry here produces NO decision for that bank. That is the
+   safe failure. A gap in the calendar is honest. A fabricated high impact rate
+   decision is not, and it is worse than showing nothing.
+
+   Each entry is [month, day] of the ANNOUNCEMENT, in that bank's own timezone. */
+var CB_BY_YEAR = {
+  /* ecb.europa.eu/press/calendars/mgcgc, read 2026-11-30. Day two of each
+     monetary policy meeting, the day followed by the press conference. */
+  ecb: {
+    2026: [[12,17]],
+    2027: [[2,4],[3,18],[4,29],[6,10],[7,22],[9,9],[10,28],[12,16]],
+    2028: [[2,3],[3,23],[5,4],[6,8],[7,20],[9,7],[10,12],[12,7]]
+  },
+  /* bankofengland.co.uk/monetary-policy/upcoming-mpc-dates, read 2026-11-30.
+     The page has a "2027 confirmed dates" heading with nothing under it, so
+     the Bank has not published 2027. No entry, therefore no event. */
+  boe: {
+    2026: [[12,17]]
+  },
+  /* December confirmed against Forex Factory. The Bank of Canada announces at
+     09:45 Eastern, so there is no timezone ambiguity in that row. The rest of
+     the schedule still has to be read off bankofcanada.ca. */
+  boc: {
+    2026: [[12,9]]
+  }
+  /* boj, rba and rbnz are deliberately absent. Forex Factory renders every row
+     in the viewer's own timezone, so an "AUD Cash Rate" row on Monday the 7th
+     does not tell you the date in Sydney without checking the RBA directly.
+     Guessing that is how the wrong dates got here. They stay out until the
+     official calendars are read. */
+};
+function cbDates(bank, y){
+  var t = CB_BY_YEAR[bank];
+  return (t && t[y]) || [];
+}
 
 /* US CPI release dates, published by the Bureau of Labor Statistics, so exact.
    A year with no entry falls back to the generated estimate and shows as est. */
@@ -668,16 +733,16 @@ function loadSpeeches(){
    ========================================================= */
 var SPEC = [
 /* ---------------- UNITED STATES ---------------- */
-[ET,'USD','high','ISM Manufacturing PMI',      {bd:1},        10,0,'First real read on the new month'],
+[ET,'USD','med' ,'ISM Manufacturing PMI',      {bd:1},        10,0,'First real read on the new month'],
 [ET,'USD','med' ,'ISM Manufacturing Prices',   {bd:1},        10,0,'Input cost gauge inside the ISM report'],
 [ET,'USD','med' ,'ISM Services PMI',           {bd:3},        10,0,'Services carry most of the US economy'],
 [ET,'USD','med' ,'ISM Services Prices',        {bd:3},        10,0,'Services inflation signal'],
 [ET,'USD','med' ,'JOLTS Job Openings',         {bd:2},        10,0,'Labour demand, watched closely by the Fed',1],
 [ET,'USD','med' ,'ADP Non Farm Employment Change',{nth:[3,1]}, 8,15,'Private payrolls, two days before the official number',1],
-[ET,'USD','high','Non Farm Payrolls',          {nth:[5,1]},    8,30,'The single biggest scheduled mover of the month'],
-[ET,'USD','high','Unemployment Rate',          {nth:[5,1]},    8,30,'Released alongside payrolls'],
-[ET,'USD','high','Average Hourly Earnings m/m',{nth:[5,1]},    8,30,'Wage growth, feeds the inflation picture'],
-[ET,'USD','low' ,'Labour Force Participation Rate',{nth:[5,1]},8,30,''],
+[ET,'USD','high','Non Farm Payrolls',          {nthOpen:[5,1],cur:'USD'},    8,30,'The single biggest scheduled mover of the month'],
+[ET,'USD','high','Unemployment Rate',          {nthOpen:[5,1],cur:'USD'},    8,30,'Released alongside payrolls'],
+[ET,'USD','high','Average Hourly Earnings m/m',{nthOpen:[5,1],cur:'USD'},    8,30,'Wage growth, feeds the inflation picture'],
+[ET,'USD','low' ,'Labour Force Participation Rate',{nthOpen:[5,1],cur:'USD'},8,30,''],
 [ET,'USD','med' ,'Initial Jobless Claims',     {weekly:4},     8,30,'Weekly labour pulse'],
 [ET,'USD','low' ,'Continuing Jobless Claims',  {weekly:4},     8,30,''],
 [ET,'USD','med' ,'Crude Oil Inventories',      {weekly:3},    10,30,'Weekly EIA build or draw, drives oil and CAD'],
@@ -704,7 +769,6 @@ var SPEC = [
 [ET,'USD','med' ,'CB Consumer Confidence',     {last:2},      10,0 ,'Confidence leads spending'],
 [ET,'USD','med' ,'Michigan Consumer Sentiment',{nth:[5,2]},   10,0 ,'Survey read on the consumer'],
 [ET,'USD','med' ,'Michigan Inflation Expectations',{nth:[5,2]},10,0,'The Fed has said outright that it watches this'],
-[ET,'USD','high','Advance GDP q/q',            {day:28},       8,30,'Quarterly growth, first estimate',1],
 [ET,'USD','high','Core PCE Price Index m/m',   {day:27},       8,30,'The inflation gauge the Fed actually targets',1],
 [ET,'USD','med' ,'Personal Spending m/m',      {day:27},       8,30,'',1],
 [ET,'USD','med' ,'Personal Income m/m',        {day:27},       8,30,'',1],
@@ -769,8 +833,8 @@ var SPEC = [
 [NZ,'NZD','low' ,'ANZ Business Confidence',    {last:4},      13,0 ,'',1],
 
 /* ---------------- CANADA ---------------- */
-[ET,'CAD','high','Canada Employment Change',   {nth:[5,1]},    8,30,'Often lands the same minute as US payrolls'],
-[ET,'CAD','high','Canada Unemployment Rate',   {nth:[5,1]},    8,30,''],
+[ET,'CAD','high','Canada Employment Change',   {nthOpen:[5,1],cur:'CAD'},    8,30,'Often lands the same minute as US payrolls'],
+[ET,'CAD','high','Canada Unemployment Rate',   {nthOpen:[5,1],cur:'CAD'},    8,30,''],
 [ET,'CAD','high','Canada CPI m/m',             {day:17},       8,30,'Bank of Canada inflation read',1],
 [ET,'CAD','high','Canada Median CPI y/y',      {day:17},       8,30,'One of the core measures the Bank of Canada targets',1],
 [ET,'CAD','high','Canada Trimmed CPI y/y',     {day:17},       8,30,'',1],
@@ -802,6 +866,12 @@ var SPEC = [
 
 /* quarterly and meeting based events, kept separate because they need month filters */
 var SPEC_Q = [
+/* Advance GDP is the first estimate of the PREVIOUS quarter, so it lands late
+   in January, April, July and October. It sat in the monthly table with no
+   month filter, which published a high impact US GDP print every single month,
+   eight of which do not exist. That is the bug that showed a USD Advance GDP
+   on 1 December 2026. */
+[ET,'USD','high','Advance GDP q/q',            {day:28, months:[1,4,7,10]},8,30,'First estimate of the quarter just ended',1],
 [ET,'USD','med' ,'FOMC Meeting Minutes',       {fomcMinutes:1},14,0,'Three weeks after the decision, often moves price'],
 [NZ,'NZD','high','RBNZ Rate Decision',         {nth:[3,4], months:[2,4,5,7,8,10,11]},14,0,'Reserve Bank of New Zealand',1],
 [NZ,'NZD','high','New Zealand CPI q/q',        {day:17, months:[1,4,7,10]},10,45,'Quarterly inflation, drives RBNZ pricing',1],
@@ -810,24 +880,22 @@ var SPEC_Q = [
 [CH,'CHF','high','SNB Policy Rate',            {nth:[4,3], months:[3,6,9,12]},9,30,'The Swiss National Bank meets quarterly',1],
 [CN,'CNY','high','China GDP y/y',              {day:17, months:[1,4,7,10]},10,0,'Quarterly growth in the second largest economy',1],
 [SY,'AUD','high','Australia CPI q/q',          {day:28, months:[1,4,7,10]},11,30,'Quarterly inflation',1],
-[SY,'AUD','high','Australia GDP q/q',          {day:3, months:[3,6,9,12]},11,30,'Quarterly growth',1],
+[SY,'AUD','high','Australia GDP q/q',          {nth:[3,1], months:[3,6,9,12]},11,30,'Quarterly growth',1],  /* ABS publishes quarterly GDP on the first Wednesday of the month after the quarter, not the 3rd. */
 [SY,'AUD','med' ,'Australia Wage Price Index q/q',{day:19, months:[2,5,8,11]},11,30,'',1],
 [TK,'JPY','med' ,'Japan GDP q/q',              {day:16, months:[2,5,8,11]},8,50,'',1],
 [TK,'JPY','med' ,'Tankan Manufacturing Index', {bd:1, months:[1,4,7,10]},8,50,'',1],
 [LN,'GBP','med' ,'UK GDP q/q',                 {day:12, months:[2,5,8,11]},7,0,'',1]
 ];
 
-/* central bank decisions that follow their own calendars */
+/* Central bank decisions. Dates come from CB_BY_YEAR, never from a rule.
+   est is 0: these are published dates, not estimates, so they must not carry
+   the "est" badge that tells a reader the day might move. */
 var CB = [
-  {cur:'EUR',tz:FR,name:'ECB Rate Decision',imp:'high',rule:{nth:[4,2]},H:14,M:15,note:'Followed by the press conference at 14:45 CET',
+  {bank:'ecb',cur:'EUR',tz:FR,name:'ECB Rate Decision',imp:'high',H:14,M:15,note:'Followed by the press conference at 14:45 CET',
    extra:[{name:'ECB Press Conference',imp:'high',H:14,M:45,note:'Where the real volatility usually shows up'}]},
-  {cur:'GBP',tz:LN,name:'BoE Rate Decision',imp:'high',rule:{nth:[4,1]},H:12,M:0,note:'Bank Rate and the vote split',
+  {bank:'boe',cur:'GBP',tz:LN,name:'BoE Rate Decision',imp:'high',H:12,M:0,note:'Bank Rate and the vote split',
    extra:[{name:'BoE Monetary Policy Summary',imp:'high',H:12,M:0,note:'The vote split is the real signal'}]},
-  {cur:'JPY',tz:TK,name:'BoJ Policy Rate',imp:'high',rule:{day:19},H:12,M:0,note:'Moves yen pairs hard when it surprises',
-   extra:[{name:'BoJ Press Conference',imp:'high',H:15,M:30,note:''}]},
-  {cur:'AUD',tz:SY,name:'RBA Rate Decision',imp:'high',rule:{nth:[2,1]},H:14,M:30,note:'Reserve Bank of Australia',
-   extra:[{name:'RBA Governor Press Conference',imp:'high',H:15,M:30,note:''}]},
-  {cur:'CAD',tz:ET,name:'BoC Rate Decision',imp:'high',rule:{nth:[3,2]},H:9,M:45,note:'Bank of Canada policy rate',
+  {bank:'boc',cur:'CAD',tz:ET,name:'BoC Rate Decision',imp:'high',H:9,M:45,note:'Bank of Canada policy rate',
    extra:[{name:'BoC Press Conference',imp:'high',H:10,M:30,note:'The tone here often reverses the decision move'}]}
 ];
 
@@ -992,31 +1060,31 @@ var CB_COMMS = [
   {cur:'EUR',tz:FR,name:'ECB Economic Bulletin',imp:'low',off:14,from:'ecb',H:10,M:0,note:''},
 
   /* United Kingdom */
-  {cur:'GBP',tz:LN,name:'BoE Monetary Policy Report',imp:'high',rule:{nth:[4,1],months:[2,5,8,11]},H:12,M:0,
+  {cur:'GBP',tz:LN,name:'BoE Monetary Policy Report',imp:'high',off:0,from:'boe',onlyMonths:[2,5,8,11],H:12,M:0,
    note:'Quarterly forecasts, published alongside the decision'},
 
   /* Japan */
   {cur:'JPY',tz:TK,name:'BoJ Summary of Opinions',imp:'med',off:10,from:'boj',H:8,M:50,
    note:'Early read on what the board actually argued about'},
-  {cur:'JPY',tz:TK,name:'BoJ Outlook Report',imp:'high',rule:{day:19,months:[1,4,7,10]},H:12,M:0,
+  {cur:'JPY',tz:TK,name:'BoJ Outlook Report',imp:'high',off:0,from:'boj',onlyMonths:[1,4,7,10],H:12,M:0,
    note:'Quarterly growth and inflation forecasts'},
   {cur:'JPY',tz:TK,name:'BoJ Monetary Policy Meeting Minutes',imp:'low',off:55,from:'boj',H:8,M:50,note:''},
 
   /* Australia */
   {cur:'AUD',tz:SY,name:'RBA Meeting Minutes',imp:'med',off:14,from:'rba',H:11,M:30,
    note:'Two weeks after the decision, often shifts rate expectations'},
-  {cur:'AUD',tz:SY,name:'RBA Statement on Monetary Policy',imp:'high',rule:{nth:[5,1],months:[2,5,8,11]},H:11,M:30,
+  {cur:'AUD',tz:SY,name:'RBA Statement on Monetary Policy',imp:'high',off:2,from:'rba',onlyMonths:[2,5,8,11],H:11,M:30,
    note:'Quarterly forecasts'},
-  {cur:'AUD',tz:SY,name:'RBA Governor Testimony',imp:'med',rule:{nth:[5,2],months:[2,8]},H:9,M:30,note:''},
+  {cur:'AUD',tz:SY,name:'RBA Governor Testimony',imp:'med',off:9,from:'rba',onlyMonths:[2,8],H:9,M:30,note:''},
 
   /* Canada */
   {cur:'CAD',tz:ET,name:'BoC Summary of Deliberations',imp:'med',off:13,from:'boc',H:13,M:30,
    note:'Canada version of the minutes'},
-  {cur:'CAD',tz:ET,name:'BoC Monetary Policy Report',imp:'high',rule:{nth:[3,2],months:[1,4,7,10]},H:9,M:45,
+  {cur:'CAD',tz:ET,name:'BoC Monetary Policy Report',imp:'high',off:0,from:'boc',onlyMonths:[1,4,7,10],H:9,M:45,
    note:'Quarterly forecasts, released with the decision'},
 
   /* New Zealand */
-  {cur:'NZD',tz:NZ,name:'RBNZ Monetary Policy Statement',imp:'high',rule:{nth:[3,4],months:[2,5,8,11]},H:14,M:0,
+  {cur:'NZD',tz:NZ,name:'RBNZ Monetary Policy Statement',imp:'high',off:0,from:'rbnz',onlyMonths:[2,5,8,11],H:14,M:0,
    note:'Quarterly forecasts and the projected rate track'},
 
   /* Switzerland */
@@ -1029,15 +1097,12 @@ function commsBase(y, m, from){
   if (from === 'fomc'){
     fomcFor(y).forEach(function(f){ out.push(Date.UTC(y, f.m-1, f.d)); });
   } else {
-    var rule = { ecb:{nth:[4,2]}, boj:{day:19}, rba:{nth:[2,1]}, boc:{nth:[3,2]} }[from];
-    if (!rule) return out;
-    /* look at the surrounding months so an offset can cross a boundary */
-    for (var k=-2;k<=2;k++){
-      var mm = m + k, yy = y;
-      while (mm < 1){ mm += 12; yy--; }
-      while (mm > 12){ mm -= 12; yy++; }
-      daysForRule(yy, mm, rule).forEach(function(d){ out.push(Date.UTC(yy, mm-1, d)); });
-    }
+    /* Minutes, accounts and reports hang off a decision, so they can only be
+       as real as the decision. Reading the same published table means a bank
+       with no published dates produces no phantom minutes either. */
+    [y-1, y, y+1].forEach(function(yy){
+      cbDates(from, yy).forEach(function(md){ out.push(Date.UTC(yy, md[0]-1, md[1])); });
+    });
   }
   return out;
 }
@@ -1053,6 +1118,7 @@ function addComms(y, m, out){
     commsBase(y, m, c.from).forEach(function(baseMs){
       var d = new Date(baseMs + c.off*86400000);
       if (d.getUTCFullYear() !== y || d.getUTCMonth() !== m-1) return;
+      if (c.onlyMonths && c.onlyMonths.indexOf(m) === -1) return;
       out.push(ev(c.tz, y, m, d.getUTCDate(), c.H, c.M, c.cur, c.imp, c.name, c.note, 1));
     });
   });
@@ -1070,6 +1136,20 @@ function daysForRule(y, m, r){
     return ds;
   }
   if (r.nth) return [ nthWeekdayOfMonth(y, m, r.nth[0], r.nth[1]).getUTCDate() ];
+  /* nth occurrence of a weekday that is not a holiday. The jobs report is the
+     first Friday the agency is actually open, which is why the December 2026
+     report lands on 8 January 2027 and not on New Year's Day. */
+  if (r.nthOpen){
+    var wdW = r.nthOpen[0], want = r.nthOpen[1], seen = 0;
+    for (var dd=1; dd<=31; dd++){
+      var dtO = new Date(Date.UTC(y, m-1, dd));
+      if (dtO.getUTCMonth() !== m-1) break;
+      if (dtO.getUTCDay() !== wdW) continue;
+      if (isHoliday(r.cur || 'USD', y, m, dd)) continue;
+      if (++seen === want) return [dd];
+    }
+    return [];
+  }
   if (r.last !== undefined) return [ lastWeekdayOfMonth(y, m, r.last).getUTCDate() ];
   if (r.bd) return [ nthBusinessDay(y, m, r.bd).getUTCDate() ];
   if (r.lastDay) return [ new Date(Date.UTC(y, m, 0)).getUTCDate() ];
@@ -1099,12 +1179,14 @@ function buildMonth(y, m){
   addSpec(SPEC);
   addSpec(SPEC_Q);
 
-  /* central bank decisions */
+  /* central bank decisions, from the published tables only */
   CB.forEach(function(c){
-    daysForRule(y, m, c.rule).forEach(function(d){
-      out.push(ev(c.tz, y, m, d, c.H, c.M, c.cur, c.imp, c.name, c.note, 1));
+    cbDates(c.bank, y).forEach(function(md){
+      if (md[0] !== m) return;
+      var d = md[1];
+      out.push(ev(c.tz, y, m, d, c.H, c.M, c.cur, c.imp, c.name, c.note, 0));
       (c.extra||[]).forEach(function(x){
-        out.push(ev(c.tz, y, m, d, x.H, x.M, c.cur, x.imp, x.name, x.note, 1));
+        out.push(ev(c.tz, y, m, d, x.H, x.M, c.cur, x.imp, x.name, x.note, 0));
       });
     });
   });
