@@ -1,0 +1,427 @@
+{
+  "_README": "Release dates transcribed from the agency that sets them. Never generated from a rule. Each block names its source URL and the date it was read. Refresh annually when agencies publish the next year.",
+  "_readOn": "2026-12-01",
+  "_timeFieldNote": "timeLocal is the announcement time in the issuing body's own timezone, named in tz. Where a block carries timeVerified:false the source page published the DATE but not the TIME; the time shown is the body's customary announcement time and must be confirmed before it is displayed. Dates in every block are transcribed, never computed.",
+
+  "USD_NFP": {
+    "name": "Non Farm Payrolls",
+    "alsoReleases": ["Unemployment Rate", "Average Hourly Earnings m/m", "Labour Force Participation Rate"],
+    "impact": "high",
+    "timeET": "08:30",
+    "source": "https://www.bls.gov/schedule/news_release/empsit.htm",
+    "dates": [
+      "2026-11-06","2026-12-04",
+      "2027-01-08","2027-02-05","2027-03-05","2027-04-02","2027-05-07","2027-06-04",
+      "2027-07-02","2027-08-06","2027-09-03","2027-10-08","2027-11-05","2027-12-03"
+    ]
+  },
+
+  "USD_CPI": {
+    "name": "Consumer Price Index m/m",
+    "alsoReleases": ["Core CPI m/m", "Consumer Price Index y/y"],
+    "impact": "high",
+    "timeET": "08:30",
+    "source": "https://www.bls.gov/schedule/news_release/cpi.htm",
+    "dates": [
+      "2026-11-10","2026-12-10",
+      "2027-01-13","2027-02-11","2027-03-10","2027-04-13","2027-05-12","2027-06-10",
+      "2027-07-14","2027-08-11","2027-09-14","2027-10-14","2027-11-10","2027-12-10"
+    ]
+  },
+
+  "USD_PPI": {
+    "name": "Producer Price Index m/m",
+    "alsoReleases": ["Core PPI m/m"],
+    "impact": "med",
+    "timeET": "08:30",
+    "source": "https://www.bls.gov/schedule/news_release/ppi.htm",
+    "dates": [
+      "2026-11-13","2026-12-15",
+      "2027-01-14","2027-02-12","2027-03-12","2027-04-14","2027-05-13","2027-06-11",
+      "2027-07-15","2027-08-10","2027-09-10","2027-10-15","2027-11-12","2027-12-15"
+    ]
+  },
+
+  "USD_ADV_GDP": {
+    "name": "Advance GDP q/q",
+    "impact": "high",
+    "timeET": "08:30",
+    "source": "https://www.bea.gov/news/schedule",
+    "note": "Advance estimate only. Second and third estimates are separate, lower impact releases.",
+    "dates": ["2027-01-28","2027-04-29","2027-07-29","2027-10-28"]
+  },
+
+  "USD_PCE": {
+    "name": "Core PCE Price Index m/m",
+    "alsoReleases": ["Personal Spending m/m", "Personal Income m/m"],
+    "impact": "high",
+    "timeET": "08:30",
+    "source": "https://www.bea.gov/news/schedule",
+    "note": "BEA calls this Personal Income and Outlays.",
+    "dates": [
+      "2026-12-23",
+      "2027-01-28","2027-02-25","2027-03-31","2027-04-29","2027-05-27","2027-06-25",
+      "2027-07-29","2027-08-25","2027-09-30","2027-10-28","2027-11-24","2027-12-22"
+    ]
+  },
+
+  "USD_JOLTS": {
+    "name": "JOLTS Job Openings",
+    "alsoReleases": [],
+    "impact": "med",
+    "timeLocal": "10:00",
+    "tz": "America/New_York",
+    "timeVerified": true,
+    "source": "https://www.bls.gov/schedule/news_release/jolts.htm",
+    "icsFeed": "https://www.bls.gov/schedule/news_release/bls.ics",
+    "readOn": "2026-12-01",
+    "note": "BLS schedule is irregular by design: two releases in March 2027, none in April 2027, two in June and two in August 2027. Transcribed exactly as published. Do not fill the April gap.",
+    "dates": [
+      "2026-12-01",
+      "2027-01-05","2027-02-02","2027-03-09","2027-03-30","2027-05-04","2027-06-02",
+      "2027-06-29","2027-08-03","2027-08-31","2027-10-05","2027-11-02","2027-12-01"
+    ]
+  },
+
+  "USD_ISM_MFG": {
+    "name": "ISM Manufacturing PMI",
+    "alsoReleases": [],
+    "impact": "high",
+    "timeLocal": "10:00",
+    "tz": "America/New_York",
+    "timeVerified": true,
+    "source": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
+    "readOn": "2026-12-01",
+    "nextYearNotPublished": true,
+    "note": "ISM posts one calendar year at a time. As of 2026-12-01 only the 2026 calendar is published; 2027 dates do not exist on the page. Re-read this page once ISM posts 2027.",
+    "dates": ["2026-12-01"]
+  },
+
+  "USD_ISM_SERVICES": {
+    "name": "ISM Services PMI",
+    "alsoReleases": [],
+    "impact": "high",
+    "timeLocal": "10:00",
+    "tz": "America/New_York",
+    "timeVerified": true,
+    "source": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
+    "readOn": "2026-12-01",
+    "nextYearNotPublished": true,
+    "note": "ISM posts one calendar year at a time. As of 2026-12-01 only the 2026 calendar is published; 2027 dates do not exist on the page. Re-read this page once ISM posts 2027.",
+    "dates": ["2026-12-03"]
+  },
+
+  "USD_RETAIL_SALES": {
+    "name": "Retail Sales m/m",
+    "alsoReleases": ["Core Retail Sales m/m"],
+    "impact": "high",
+    "timeLocal": "08:30",
+    "tz": "America/New_York",
+    "timeVerified": true,
+    "source": "https://www.census.gov/economic-indicators/calendar-listview.html",
+    "source2026": "https://www.census.gov/economic-indicators/calendar-listview-2026.html",
+    "readOn": "2026-12-01",
+    "note": "Census titles this Advance Monthly Sales for Retail and Food Services.",
+    "dates": [
+      "2026-12-16",
+      "2027-01-15","2027-02-17","2027-03-16","2027-04-16","2027-05-14","2027-06-16",
+      "2027-07-16","2027-08-16","2027-09-16","2027-10-15","2027-11-16","2027-12-15"
+    ]
+  },
+
+  "USD_DURABLE_GOODS": {
+    "name": "Durable Goods Orders m/m",
+    "alsoReleases": ["Core Durable Goods Orders m/m"],
+    "impact": "med",
+    "timeLocal": "08:30",
+    "tz": "America/New_York",
+    "timeVerified": true,
+    "source": "https://www.census.gov/economic-indicators/calendar-listview.html",
+    "source2026": "https://www.census.gov/economic-indicators/calendar-listview-2026.html",
+    "readOn": "2026-12-01",
+    "note": "Census titles this Advance Report on Durable Goods -- Manufacturers' Shipments, Inventories, and Orders.",
+    "dates": [
+      "2026-12-23",
+      "2027-01-27","2027-02-25","2027-03-25","2027-04-27","2027-05-27","2027-06-25",
+      "2027-07-28","2027-08-25","2027-09-27","2027-10-27","2027-11-24","2027-12-22"
+    ]
+  },
+
+  "USD_HOUSING_STARTS": {
+    "name": "Housing Starts",
+    "alsoReleases": ["Building Permits"],
+    "impact": "med",
+    "timeLocal": "08:30",
+    "tz": "America/New_York",
+    "timeVerified": true,
+    "source": "https://www.census.gov/economic-indicators/calendar-listview.html",
+    "source2026": "https://www.census.gov/economic-indicators/calendar-listview-2026.html",
+    "readOn": "2026-12-01",
+    "note": "Census titles this New Residential Construction (Building Permits, Housing Starts, and Housing Completions).",
+    "dates": [
+      "2026-12-17",
+      "2027-01-20","2027-02-18","2027-03-17","2027-04-20","2027-05-18","2027-06-17",
+      "2027-07-20","2027-08-17","2027-09-21","2027-10-19","2027-11-17","2027-12-16"
+    ]
+  },
+
+  "GBP_BOE": {
+    "name": "BOE Bank Rate decision",
+    "alsoReleases": ["MPC Summary and minutes"],
+    "impact": "high",
+    "timeLocal": "12:00",
+    "tz": "Europe/London",
+    "timeVerified": false,
+    "source": "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates",
+    "readOn": "2026-12-01",
+    "note": "BoE calls these confirmed dates. February, April, July and November decisions also carry the Monetary Policy Report. The dates page does not state the announcement time.",
+    "dates": [
+      "2026-12-17",
+      "2027-02-04","2027-03-18","2027-04-29","2027-06-17","2027-07-29","2027-09-16",
+      "2027-11-04","2027-12-16"
+    ]
+  },
+
+  "JPY_BOJ": {
+    "name": "BOJ Policy Rate decision",
+    "alsoReleases": ["BOJ Statement on Monetary Policy"],
+    "impact": "high",
+    "timeLocal": null,
+    "tz": "Asia/Tokyo",
+    "timeVerified": false,
+    "source": "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm",
+    "readOn": "2026-12-01",
+    "note": "Two day Monetary Policy Meetings; the DECISION DAY (day two) is recorded here. BOJ publishes no fixed announcement time for the statement, so no time is asserted. Dates are Tokyo dates.",
+    "dates": [
+      "2026-12-18",
+      "2027-01-22","2027-03-18","2027-04-28","2027-06-11","2027-07-22","2027-09-22",
+      "2027-10-29","2027-12-17"
+    ]
+  },
+
+  "AUD_RBA": {
+    "name": "RBA Cash Rate decision",
+    "alsoReleases": [],
+    "impact": "high",
+    "timeLocal": "14:30",
+    "tz": "Australia/Sydney",
+    "timeVerified": false,
+    "source": "https://www.rba.gov.au/schedules-events/board-meeting-schedules.html",
+    "readOn": "2026-12-01",
+    "note": "Monetary Policy Board meets over two days; the DECISION DAY (day two) is recorded here. The schedule page does not state the announcement time. 2028 dates included because RBA publishes them.",
+    "dates": [
+      "2026-12-08",
+      "2027-02-09","2027-03-23","2027-05-04","2027-06-22","2027-08-10","2027-09-28",
+      "2027-11-02","2027-12-14",
+      "2028-02-08","2028-03-28","2028-05-02","2028-06-20","2028-08-01","2028-09-19",
+      "2028-11-07","2028-12-12"
+    ]
+  },
+
+  "NZD_RBNZ": {
+    "name": "RBNZ Official Cash Rate decision",
+    "alsoReleases": ["Monetary Policy Statement or Monetary Policy Review"],
+    "impact": "high",
+    "timeLocal": "14:00",
+    "tz": "Pacific/Auckland",
+    "timeVerified": true,
+    "source": "https://www.rbnz.govt.nz/news-and-events/how-we-release-information/ocr-decision-dates-and-financial-stability-report-dates-to-feb-2028",
+    "readOn": "2026-12-01",
+    "note": "RBNZ moves from 7 to 8 scheduled decisions a year from 2027. Time confirmed by the RBNZ OCR page, which states the next update as 2:00pm on 9 December 2026.",
+    "dates": [
+      "2026-12-09",
+      "2027-02-10","2027-03-17","2027-05-05","2027-06-16","2027-08-04","2027-09-15",
+      "2027-10-27","2027-12-08",
+      "2028-02-09"
+    ]
+  },
+
+  "CAD_BOC": {
+    "name": "BOC Overnight Rate decision",
+    "alsoReleases": [],
+    "impact": "high",
+    "timeLocal": "09:45",
+    "tz": "America/Toronto",
+    "timeVerified": false,
+    "source": "https://www.bankofcanada.ca/core-functions/monetary-policy/key-interest-rate/",
+    "readOn": "2026-12-01",
+    "note": "Eight fixed announcement dates a year. January, April, July and October announcements also carry the Monetary Policy Report. The schedule page does not state the announcement time.",
+    "dates": [
+      "2026-12-09",
+      "2027-01-27","2027-03-03","2027-04-28","2027-06-02","2027-07-21","2027-09-08",
+      "2027-10-27","2027-12-08"
+    ]
+  },
+
+  "CHF_SNB": {
+    "name": "SNB Policy Rate decision",
+    "alsoReleases": ["SNB monetary policy assessment press release"],
+    "impact": "high",
+    "timeLocal": "09:30",
+    "tz": "Europe/Zurich",
+    "timeVerified": true,
+    "source": "https://www.snb.ch/en/services-events/digital-services/event-schedule",
+    "readOn": "2026-12-01",
+    "note": "Quarterly in-depth monetary policy assessment. Press release at 09:30, news conference at 10:00; the page states all times are local Swiss time (CET/CEST).",
+    "dates": [
+      "2026-12-10",
+      "2027-03-18","2027-06-24","2027-09-23","2027-12-16",
+      "2028-03-23","2028-06-15","2028-09-21","2028-12-14"
+    ]
+  },
+
+  "GBP_CPI": {
+    "name": "UK Consumer Price Index y/y",
+    "alsoReleases": ["Core CPI y/y", "UK Producer Price Index"],
+    "impact": "high",
+    "timeLocal": "07:00",
+    "tz": "Europe/London",
+    "timeVerified": true,
+    "source": "https://www.ons.gov.uk/releasecalendar",
+    "apiFeed": "https://api.beta.ons.gov.uk/v1/search/releases?release-type=type-upcoming&limit=50&offset=0&sort=release_date_asc",
+    "readOn": "2026-12-01",
+    "note": "Read from the ONS release calendar API, which returns release_date in UTC: 07:00Z in GMT months and 06:00Z in BST months, i.e. 07:00 London local throughout. ONS publishes no May 2028 CPI release, so there is a deliberate gap between 2028-04-19 and 2028-06-21. Do not fill it.",
+    "dates": [
+      "2026-12-16",
+      "2027-01-20","2027-02-17","2027-03-24","2027-04-21","2027-05-19","2027-06-16",
+      "2027-07-21","2027-08-18","2027-09-15","2027-10-20","2027-11-17","2027-12-15",
+      "2028-01-19","2028-02-16","2028-03-22","2028-04-19","2028-06-21","2028-07-19",
+      "2028-08-16","2028-09-20","2028-10-18","2028-11-15","2028-12-20",
+      "2029-01-17"
+    ]
+  },
+
+  "GBP_LABOUR": {
+    "name": "UK Labour Market report",
+    "alsoReleases": ["Average Earnings Index 3m/y", "Claimant Count Change", "ILO Unemployment Rate"],
+    "impact": "high",
+    "timeLocal": "07:00",
+    "tz": "Europe/London",
+    "timeVerified": true,
+    "source": "https://www.ons.gov.uk/releasecalendar",
+    "apiFeed": "https://api.beta.ons.gov.uk/v1/search/releases?release-type=type-upcoming&limit=50&offset=0&sort=release_date_asc",
+    "readOn": "2026-12-01",
+    "note": "ONS titles this UK Labour Market. Read from the ONS release calendar API; times are 07:00Z in GMT months and 06:00Z in BST months, i.e. 07:00 London local throughout.",
+    "dates": [
+      "2026-12-15",
+      "2027-01-19","2027-02-16","2027-03-16","2027-04-20","2027-05-18","2027-06-15",
+      "2027-07-20","2027-08-17","2027-09-14","2027-10-19","2027-11-16","2027-12-14"
+    ]
+  },
+
+  "EUR_FLASH_CPI": {
+    "name": "Euro area Flash CPI Estimate y/y",
+    "alsoReleases": ["Core CPI Flash Estimate y/y"],
+    "impact": "high",
+    "timeLocal": "11:00",
+    "tz": "Europe/Luxembourg",
+    "timeVerified": false,
+    "source": "https://ec.europa.eu/eurostat/news/release-calendar",
+    "readOn": "2026-12-01",
+    "note": "Eurostat euro indicators flash estimate. Dates taken from the calendar's day placement, which was verified against a published release: the October 2026 flash estimate sits under 2026-11-04 and Eurostat's own news item states PUBLISHED 4 November 2026. The per-item date text inside the calendar runs one day earlier and must NOT be used. The calendar page states it uses Europe/Luxembourg time; it does not state the release time.",
+    "dates": [
+      "2026-12-01",
+      "2027-01-06","2027-02-02","2027-03-02","2027-04-01","2027-05-03","2027-06-01",
+      "2027-07-01","2027-08-03","2027-09-01","2027-10-01","2027-11-04","2027-12-01"
+    ]
+  },
+
+  "AUD_CPI": {
+    "name": "Australia Consumer Price Index",
+    "alsoReleases": [],
+    "impact": "high",
+    "timeLocal": "11:30",
+    "tz": "Australia/Sydney",
+    "timeVerified": true,
+    "source": "https://www.abs.gov.au/release-calendar/future-releases",
+    "readOn": "2026-12-01",
+    "horizonEnds": "2027-05",
+    "note": "ABS publishes only the next six months, so this list ends in May 2027 and must be refreshed. ABS lists NO CPI release in December 2026 and TWO in January 2027 (6 and 27 January); transcribed as published. All times are Canberra time per the ABS page.",
+    "dates": [
+      "2027-01-06","2027-01-27","2027-02-24","2027-03-24","2027-04-28","2027-05-26"
+    ]
+  },
+
+  "AUD_LABOUR_FORCE": {
+    "name": "Australia Labour Force",
+    "alsoReleases": ["Employment Change", "Unemployment Rate"],
+    "impact": "high",
+    "timeLocal": "11:30",
+    "tz": "Australia/Sydney",
+    "timeVerified": true,
+    "source": "https://www.abs.gov.au/release-calendar/future-releases",
+    "readOn": "2026-12-01",
+    "horizonEnds": "2027-05",
+    "note": "ABS publishes only the next six months, so this list ends in May 2027 and must be refreshed. All times are Canberra time per the ABS page.",
+    "dates": [
+      "2026-12-17",
+      "2027-01-21","2027-02-18","2027-03-25","2027-04-15","2027-05-20"
+    ]
+  },
+
+  "CAD_CPI": {
+    "name": "Canada Consumer Price Index",
+    "alsoReleases": ["Core CPI m/m"],
+    "impact": "high",
+    "timeLocal": "08:30",
+    "tz": "America/Toronto",
+    "timeVerified": true,
+    "source": "https://www150.statcan.gc.ca/n1/release-diffusion/2026-eng.pdf",
+    "sourceIndex": "https://www150.statcan.gc.ca/n1/dai-quo/cal1-eng.htm",
+    "readOn": "2026-12-01",
+    "horizonEnds": "2027-03",
+    "note": "StatCan's 2026-2027 major economic releases schedule runs only to March 2027 and must be refreshed. Time confirmed by StatCan's upcoming releases page, which states The Daily publishes at 8:30 a.m. Eastern.",
+    "dates": ["2026-12-14","2027-01-18","2027-02-15","2027-03-15"]
+  },
+
+  "CAD_LABOUR_FORCE": {
+    "name": "Canada Labour Force Survey",
+    "alsoReleases": ["Employment Change", "Unemployment Rate"],
+    "impact": "high",
+    "timeLocal": "08:30",
+    "tz": "America/Toronto",
+    "timeVerified": true,
+    "source": "https://www150.statcan.gc.ca/n1/release-diffusion/2026-eng.pdf",
+    "sourceIndex": "https://www150.statcan.gc.ca/n1/dai-quo/cal1-eng.htm",
+    "readOn": "2026-12-01",
+    "horizonEnds": "2027-03",
+    "note": "StatCan's 2026-2027 major economic releases schedule runs only to March 2027 and must be refreshed. Time confirmed by StatCan's upcoming releases page, which states The Daily publishes at 8:30 a.m. Eastern.",
+    "dates": ["2026-12-04","2027-01-08","2027-02-05","2027-03-12"]
+  },
+
+  "CHF_CPI": {
+    "name": "Swiss Consumer Price Index m/m",
+    "alsoReleases": [],
+    "impact": "med",
+    "timeLocal": "08:30",
+    "tz": "Europe/Zurich",
+    "timeVerified": true,
+    "source": "https://statistik.admin.ch/de/aktuell/agenda",
+    "rssFeed": "https://statistik.admin.ch/de/rss/agenda",
+    "readOn": "2026-12-01",
+    "note": "BFS calls this Landesindex der Konsumentenpreise. Read from the Swiss Statistics Portal agenda, which lists each entry with its time; every CPI entry is 08:30 Swiss local time. The English bfs.admin.ch pages now redirect to a language chooser, so the German portal is the live source.",
+    "dates": [
+      "2026-12-02",
+      "2027-01-05","2027-02-12","2027-03-04","2027-04-02","2027-05-04","2027-06-03",
+      "2027-07-02","2027-08-03","2027-09-02","2027-10-04","2027-11-02","2027-12-02",
+      "2028-01-04"
+    ]
+  },
+
+  "_STILL_NEEDED": {
+    "USD": [],
+    "centralBanks": [],
+    "nonUSD": [],
+    "alreadyInNewsHtml": ["FOMC_BY_YEAR 2026 and 2027, official", "CB_BY_YEAR.ecb 2026 to 2028, official", "CB_BY_YEAR.boe 2026-12-17 only, superseded by GBP_BOE above", "CB_BY_YEAR.boc 2026-12-09 only, superseded by CAD_BOC above"],
+    "status": "Source gathering COMPLETE as of 2026-12-01. Nothing was skipped; every source in the original queue was read at its primary site."
+  },
+
+  "_REFRESH_WHEN_PUBLISHED": [
+    "ISM 2027 calendar: ismworld.org publishes one calendar year at a time and had not posted 2027 as of 2026-12-01.",
+    "ABS (AUD_CPI, AUD_LABOUR_FORCE): six month rolling horizon, currently ends 2027-05.",
+    "StatCan (CAD_CPI, CAD_LABOUR_FORCE): schedule PDF currently ends 2027-03.",
+    "Eurostat flash CPI: 2028 dates not yet in the release calendar.",
+    "BoE, BoJ, RBA, BoC: next-year dates appear roughly 12 to 18 months ahead; re-read each autumn.",
+    "Unverified announcement TIMES (dates are sound): GBP_BOE, JPY_BOJ, AUD_RBA, CAD_BOC, EUR_FLASH_CPI."
+  ]
+}
