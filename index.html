@@ -3,18 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>EdgeMatrix — Your trading day, in one place</title>
-<meta name="description" content="Live trading sessions, the economic release schedule, and tools traders actually use. Know what is open and what is coming before the market moves.">
+<title>EdgeMatrix: know where to trade and how much to risk</title>
+<meta name="description" content="Two TradingView indicators that work as one system. NOLIMIT shows the session, the key levels and how much price is moving. Pro checks your rules and sizes the trade.">
 <link rel="canonical" href="https://edgematrixhq.com/">
 <link rel="icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#0A0A0C">
-<meta property="og:title" content="EdgeMatrix — Your trading day, in one place">
-<meta property="og:description" content="Live sessions, the release schedule, and tools traders actually use.">
+<meta name="theme-color" content="#09090C">
+<meta property="og:title" content="EdgeMatrix: know where to trade and how much to risk">
+<meta property="og:description" content="NOLIMIT reads the chart. Pro checks the trade and sizes it. Both run on TradingView.">
 <meta property="og:image" content="https://edgematrixhq.com/og-image.png">
 <meta property="og:url" content="https://edgematrixhq.com/">
 <meta name="twitter:card" content="summary_large_image">
-
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7GQBYWNHT3"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -22,372 +21,409 @@
   gtag('js', new Date());
   gtag('config', 'G-7GQBYWNHT3');
 </script>
-
 <style>
+/* =============================================================
+   EdgeMatrix homepage, glass design language
+   ============================================================= */
 :root{
-  --surface:rgba(20,20,24,.82); --surface-2:rgba(15,15,18,.86);
-  --line:#26262E; --line-soft:#1C1C22;
-  --text:#E8E8EC; --dim:#C8C8D2; --muted:#888899; --faint:#666677;
-  --accent:#D42B40; --accent-deep:#A61E2E; --open:#1DB954; --gold:#D4A017;
-  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --bg:#09090C;
+  --fg:#F4F4F7; --muted:#A3A3B3; --dim:#74748A; --faint:#55556A;
+  --accent:#E6334A; --accent-2:#FF5C6E; --accent-deep:#A61E2E;
+  --teal:#2FC7C0; --up:#30D98A; --down:#FF5A6A; --gold:#E0B23A;
+  --glass:rgba(255,255,255,.055); --glass-2:rgba(255,255,255,.032);
+  --rim:rgba(255,255,255,.11); --rim-2:rgba(255,255,255,.065); --spec:rgba(255,255,255,.15);
   --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased;
-  line-height:1.55;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1060px;margin:0 auto;padding:0 26px}
-@media(max-width:1000px){.wrap{padding:0 18px}}
+body{background:var(--bg) !important;color:var(--fg)}
+/* the drifting colour field the glass sits on */
+body::after{
+  content:'';position:fixed;inset:-30%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(44% 38% at 18% 10%, rgba(230,51,74,.30), transparent 66%),
+    radial-gradient(40% 36% at 88% 16%, rgba(132,74,255,.20), transparent 66%),
+    radial-gradient(46% 40% at 78% 90%, rgba(0,180,190,.16), transparent 66%),
+    radial-gradient(38% 34% at 22% 86%, rgba(212,160,23,.11), transparent 66%);
+  filter:blur(80px) saturate(150%);
+  animation:drift 34s ease-in-out infinite alternate;
+}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2.5%,-2%,0) scale(1.06)}100%{transform:translate3d(-2%,2.5%,0) scale(1.02)}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
+/* let the shell's rail and top bar show the glass field */
+.ems-rail{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012)) !important;
+  backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);
+  border-right:1px solid var(--rim-2) !important}
+#ems-bg{display:none !important}
+.ems-top{background:rgba(9,9,12,.55) !important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 
-.tag{font-size:9.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
-  padding:3px 7px;border-radius:3px;vertical-align:middle;margin-left:8px}
-.tag.soon{background:rgba(212,160,23,.14);color:var(--gold)}
-.tag.free{background:rgba(29,185,84,.13);color:#5FD98C}
+.g{background:var(--glass);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);
+  border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--spec),0 22px 60px rgba(0,0,0,.42)}
+.g2{background:var(--glass-2);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid var(--rim-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.085)}
 
-/* HERO */
-.hero{padding:58px 0 8px}
-.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;
-  color:var(--accent);margin-bottom:14px}
-h1{font-size:clamp(31px,4.6vw,50px);line-height:1.06;letter-spacing:-1.5px;font-weight:800}
-h1 .soft{color:var(--muted)}
-.hero p{margin-top:16px;max-width:540px;font-size:16.5px;color:var(--dim)}
+.hm{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:46px 40px 40px}
+@media(max-width:820px){.hm{padding:28px 18px 32px}}
+.hm a{text-decoration:none;color:inherit}
+.hm a:focus-visible,.hm button:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px;border-radius:12px}
 
-/* LIVE */
-.live{margin:32px 0 0;border:1px solid rgba(166,30,46,.22);border-radius:12px;
-  background:linear-gradient(180deg,rgba(15,15,18,.88),rgba(10,10,12,.88));backdrop-filter:blur(8px);overflow:hidden;position:relative}
-.live::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 50%,rgba(166,30,46,.10),transparent 60%)}
-.live-head,.live-grid{position:relative;z-index:2}
-.live-head{display:flex;align-items:center;gap:9px;padding:12px 18px;border-bottom:1px solid var(--line-soft)}
-.pulse{width:7px;height:7px;border-radius:50%;background:var(--open);flex:none;
-  box-shadow:0 0 0 0 rgba(29,185,84,.6);animation:p 2.4s infinite}
+/* ---- hero ---- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}
+@media(max-width:1040px){.hero{grid-template-columns:1fr;gap:34px}}
+.hero h1{font-size:clamp(34px,3.5vw,50px);line-height:1.02;letter-spacing:-2px;font-weight:800;color:var(--fg)}
+.hero h1 span{display:block}
+@media(min-width:1041px){.hero h1 span{white-space:nowrap}}
+.lede{margin-top:20px;font-size:17px;line-height:1.65;color:var(--muted);max-width:30em}
+.lede b{color:var(--fg);font-weight:650}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:14px;font-weight:700;font-size:15px;line-height:1;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-p{background:linear-gradient(180deg,var(--accent-2),var(--accent));color:#fff;box-shadow:0 10px 30px rgba(230,51,74,.38),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-p:hover{transform:translateY(-1px);box-shadow:0 14px 36px rgba(230,51,74,.48),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn-g{background:rgba(255,255,255,.06);border:1px solid var(--rim);color:var(--fg)}
+.btn-g:hover{background:rgba(255,255,255,.1)}
+.trust{margin-top:22px;font-size:13px;color:var(--dim)}
+
+/* ---- the chart: the one loud thing on the page ---- */
+.chart{border-radius:26px;padding:16px;position:relative}
+.chart-bar{display:flex;align-items:center;gap:10px;padding:2px 6px 12px;font-size:12.5px;color:var(--muted)}
+.chart-bar b{color:var(--fg);font-weight:700}
+.chart-bar .tf{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--dim)}
+.chart-body{position:relative;border-radius:16px;overflow:hidden;background:rgba(0,0,0,.28);border:1px solid var(--rim-2)}
+.chart-body svg{display:block;width:100%;height:auto}
+.pro-panel{position:absolute;right:14px;top:14px;width:208px;border-radius:14px;padding:12px 13px;
+  background:rgba(14,14,18,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--rim);box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 14px 34px rgba(0,0,0,.5);font-size:12px}
+.pro-panel .ph{display:flex;justify-content:space-between;font-weight:700;color:var(--fg);padding-bottom:8px;border-bottom:1px solid var(--rim-2);margin-bottom:6px}
+.pro-panel .ph span{color:var(--accent-2);font-weight:700}
+.pro-panel ul{list-style:none;margin:0;padding:0}
+.pro-panel li{display:flex;gap:8px;align-items:center;padding:3.5px 0;color:#D4D4DE}
+.pro-panel li i{width:14px;height:14px;border-radius:4px;flex:none;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800}
+.pro-panel li i.y{background:rgba(48,217,138,.18);color:var(--up)}
+.pro-panel li i.n{background:rgba(255,90,106,.16);color:var(--down)}
+.pro-panel .score{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px;padding-top:8px;border-top:1px solid var(--rim-2)}
+.pro-panel .score b{font-size:20px;color:var(--up);font-variant-numeric:tabular-nums}
+.pro-panel .size{margin-top:6px;padding:8px 9px;border-radius:9px;background:rgba(255,255,255,.05);color:var(--muted);line-height:1.45}
+.pro-panel .size b{color:var(--fg)}
+.chart-note{font-size:12px;color:var(--dim);padding:10px 6px 2px}
+.tag{position:absolute;font-size:11px;font-weight:700;padding:4px 8px;border-radius:7px;white-space:nowrap;pointer-events:none}
+@media(max-width:560px){.pro-panel{position:static;width:auto;margin:10px 0 0}.tag{display:none}}
+
+/* ---- live session strip ---- */
+.live{margin-top:44px;border-radius:20px;display:grid;grid-template-columns:auto repeat(3,1fr);align-items:stretch;overflow:hidden}
+.live .lh{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:18px 22px;border-right:1px solid var(--rim-2);min-width:170px}
+.live .lh .st{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 rgba(48,217,138,.6);animation:pl 2s infinite}
 .pulse.shut{background:var(--faint);animation:none;box-shadow:none}
-@keyframes p{0%{box-shadow:0 0 0 0 rgba(29,185,84,.55)}70%{box-shadow:0 0 0 9px rgba(29,185,84,0)}100%{box-shadow:0 0 0 0 rgba(29,185,84,0)}}
-.live-head b{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
-.live-head #liveStamp{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--faint);
-  font-variant-numeric:tabular-nums}
-.live-grid{display:grid}
-.cell{padding:19px 18px;border-right:1px solid var(--line-soft)}
-.cell:last-child{border-right:0}
-.cell .k{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
-  color:var(--faint);margin-bottom:8px}
-.cell .v{font-size:18.5px;font-weight:700;letter-spacing:-.4px;line-height:1.25}
-.cell .v.on{color:var(--open)}
-.cell .s{margin-top:5px;font-family:var(--mono);font-size:12.5px;color:var(--muted);
-  font-variant-numeric:tabular-nums}
-@media(max-width:860px){
-  .live-grid{grid-template-columns:1fr 1fr !important}
-  .cell{border-bottom:1px solid var(--line-soft)}
-  .cell:nth-child(2n){border-right:0}
-}
-@media(max-width:470px){
-  .live-grid{grid-template-columns:1fr !important}
-  .cell{border-right:0}
-}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(48,217,138,.55)}70%{box-shadow:0 0 0 8px rgba(48,217,138,0)}100%{box-shadow:0 0 0 0 rgba(48,217,138,0)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+.live .lh .clk{font-family:var(--mono);font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
+.cell{padding:18px 22px;border-right:1px solid var(--rim-2)}
+.cell:last-child{border-right:none}
+.cell .k{font-size:12px;color:var(--dim)}
+.cell .v{font-size:19px;font-weight:750;margin-top:3px;letter-spacing:-.3px}
+.cell .v.on{color:var(--up)}
+.cell .s{font-size:12.5px;color:var(--muted);margin-top:2px}
+@media(max-width:860px){.live{grid-template-columns:1fr 1fr}.live .lh{grid-column:1/-1;border-right:none;border-bottom:1px solid var(--rim-2);flex-direction:row;justify-content:space-between;align-items:center}.cell:nth-child(3){border-right:none}.cell:nth-child(4){grid-column:1/-1;border-top:1px solid var(--rim-2)}}
 
-/* SECTIONS */
-section{padding:54px 0}
-.sec-head{margin-bottom:20px;display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
-.sec-head .t{flex:1;min-width:230px}
-.sec-head h2{font-size:clamp(22px,3vw,29px);letter-spacing:-.8px;font-weight:800}
-.sec-head p{margin-top:8px;color:var(--muted);font-size:14.5px;max-width:560px}
-.sec-head .link{font-size:12.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
-  color:var(--accent);white-space:nowrap;padding-bottom:4px}
-.sec-head .link:hover{color:var(--text)}
+/* ---- section heads ---- */
+.sec{margin-top:96px}
+@media(max-width:820px){.sec{margin-top:68px}}
+.sec h2{font-size:clamp(28px,3.2vw,38px);letter-spacing:-1.2px;line-height:1.1;font-weight:800;max-width:22em}
+.sec .sub{margin-top:12px;color:var(--muted);font-size:16px;line-height:1.65;max-width:38em}
 
-.sessions{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
-@media(max-width:1180px){.sessions{grid-template-columns:1fr 1fr}}
-@media(max-width:470px){.sessions{grid-template-columns:1fr}}
-.scard{border:1px solid rgba(166,30,46,.22);border-radius:10px;background:linear-gradient(180deg,rgba(15,15,18,.88),rgba(10,10,12,.88));
-  backdrop-filter:blur(8px);padding:18px;position:relative;overflow:hidden;
-  transition:border-color .25s,transform .2s}
-.scard::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 50%,rgba(166,30,46,.10),transparent 60%)}
-.scard > *{position:relative;z-index:2}
-.scard:hover{transform:translateY(-2px)}
-.scard.live-on{border-color:rgba(29,185,84,.35);box-shadow:0 8px 40px rgba(29,185,84,.06)}
-.scard .bar{position:absolute;top:0;left:0;height:2px}
-.scard .nm{display:flex;align-items:center;gap:8px;font-size:16.5px;font-weight:700;letter-spacing:-.3px}
-.scard .tz{margin-top:3px;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--faint)}
-.scard .st{margin-top:14px;font-size:12px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase}
-.scard .st.on{color:var(--open)} .scard .st.off{color:var(--faint)}
-.scard .ct{margin-top:6px;font-family:var(--mono);font-size:13.5px;color:var(--dim);
-  font-variant-numeric:tabular-nums}
-.dot{width:7px;height:7px;border-radius:50%;flex:none;background:var(--faint)}
-.dot.on{background:var(--open)}
+/* ---- the two tools ---- */
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:34px}
+@media(max-width:900px){.tools{grid-template-columns:1fr}}
+.tool{border-radius:24px;padding:30px 30px 28px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.tool::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.9}
+.tool.nl::before{background:radial-gradient(80% 60% at 0% 0%,rgba(47,199,192,.16),transparent 70%)}
+.tool.pr::before{background:radial-gradient(80% 60% at 100% 0%,rgba(230,51,74,.18),transparent 70%)}
+.tool > *{position:relative}
+.tool .who{font-size:13px;color:var(--dim)}
+.tool h3{font-size:30px;font-weight:800;letter-spacing:-1px;margin-top:4px}
+.tool .job{font-size:17px;font-weight:650;margin-top:8px}
+.tool.nl .job{color:var(--teal)}
+.tool.pr .job{color:var(--accent-2)}
+.tool p.d{margin-top:10px;color:var(--muted);font-size:15px;line-height:1.65}
+.tool ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.tool li{display:flex;gap:11px;font-size:14.5px;line-height:1.5;color:#D6D6DF}
+.tool li svg{flex:none;width:18px;height:18px;margin-top:1px}
+.tool .price{margin-top:auto;padding-top:26px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.tool .price .p{font-size:14px;color:var(--muted);line-height:1.5}
+.tool .price .p b{color:var(--fg);font-size:18px}
+.both{margin-top:20px;border-radius:18px;padding:18px 24px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;font-size:15px;color:var(--muted)}
+.both b{color:var(--fg)}
 
-.panel{border:1px solid rgba(166,30,46,.22);border-radius:12px;background:linear-gradient(180deg,rgba(15,15,18,.88),rgba(10,10,12,.88));
-  backdrop-filter:blur(8px);padding:30px;text-align:center;position:relative;overflow:hidden}
-.panel::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 50%,rgba(166,30,46,.10),transparent 60%)}
-.panel > *{position:relative;z-index:2}
-.panel .lbl{font-size:9.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;
-  color:var(--accent);margin-bottom:12px}
-.panel h3{font-size:19px;font-weight:700;letter-spacing:-.4px;margin-bottom:8px}
-.panel p{max-width:460px;margin:0 auto;font-size:14.5px;color:var(--muted);line-height:1.65}
+/* ---- how a trade goes: a real sequence ---- */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:38px}
+.steps::before{content:'';position:absolute;left:24px;right:24px;top:23px;height:1px;background:linear-gradient(90deg,var(--teal),var(--teal) 50%,var(--accent-2) 50%,var(--accent-2));opacity:.55}
+@media(max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:28px 18px}.steps::before{display:none}}
+@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step .n{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:16px;
+  background:rgba(14,14,18,.9);border:1px solid var(--rim);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+.step.a .n{color:var(--teal)} .step.b .n{color:var(--accent-2)}
+.step h4{margin-top:16px;font-size:17px;font-weight:750;letter-spacing:-.3px}
+.step p{margin-top:6px;font-size:14.5px;color:var(--muted);line-height:1.6}
+.step .by{display:inline-block;margin-top:10px;font-size:12px;color:var(--dim)}
 
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
-@media(max-width:1000px){.grid3{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.grid3{grid-template-columns:1fr}}
-.tile{border:1px solid rgba(166,30,46,.22);border-radius:10px;background:linear-gradient(180deg,rgba(15,15,18,.88),rgba(10,10,12,.88));
-  backdrop-filter:blur(8px);padding:22px;display:flex;flex-direction:column;gap:7px;
-  position:relative;overflow:hidden;transition:border-color .25s,transform .2s,box-shadow .25s}
-.tile::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 50%,rgba(166,30,46,.10),transparent 60%)}
-.tile > *{position:relative;z-index:2}
-.tile:hover{border-color:rgba(166,30,46,.45);transform:translateY(-2px);
-  box-shadow:0 10px 44px rgba(166,30,46,.07)}
-.tile.dim{opacity:.52;pointer-events:none}
-.tile .ic{width:26px;height:26px;margin-bottom:4px;stroke:var(--accent);stroke-width:1.7;
-  fill:none;stroke-linecap:round;stroke-linejoin:round}
-.tile h3{font-size:16px;font-weight:700;letter-spacing:-.3px}
-.tile p{font-size:13.5px;color:var(--muted);line-height:1.5}
-.tile .go{margin-top:auto;padding-top:10px;font-size:11.5px;font-weight:700;letter-spacing:1px;
-  text-transform:uppercase;color:var(--faint)}
-.tile:hover .go{color:var(--accent)}
+/* ---- free to start ---- */
+.free{margin-top:30px;border-radius:22px;overflow:hidden}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:22px 26px;border-bottom:1px solid var(--rim-2);transition:background .15s}
+.frow:last-child{border-bottom:none}
+.frow:hover{background:rgba(255,255,255,.035)}
+.frow h4{font-size:17px;font-weight:750}
+.frow p{margin-top:4px;font-size:14.5px;color:var(--muted);line-height:1.55;max-width:44em}
+.frow .go{font-size:14px;font-weight:700;color:var(--accent-2);white-space:nowrap}
+@media(max-width:600px){.frow{grid-template-columns:1fr}}
 
-.cre{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-@media(max-width:860px){.cre{grid-template-columns:1fr}}
-.ccard{border:1px solid rgba(166,30,46,.22);border-radius:10px;background:linear-gradient(180deg,rgba(15,15,18,.88),rgba(10,10,12,.88));
-  backdrop-filter:blur(8px);padding:22px;position:relative;overflow:hidden;
-  transition:border-color .25s,transform .2s,box-shadow .25s}
-.ccard::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 12% 50%,rgba(166,30,46,.10),transparent 60%)}
-.ccard > *{position:relative;z-index:2}
-.ccard:hover{border-color:rgba(166,30,46,.45);transform:translateY(-2px);
-  box-shadow:0 10px 44px rgba(166,30,46,.07)}
-.ccard h4{font-size:17px;font-weight:700;letter-spacing:-.3px}
-.ccard .by{font-size:11.5px;letter-spacing:1.1px;text-transform:uppercase;color:var(--faint);margin-top:3px}
-.ccard p{margin-top:10px;font-size:13.5px;color:var(--muted);line-height:1.6}
-
-.close{text-align:center;padding:64px 0 78px;border-top:1px solid var(--line-soft);margin-top:20px}
-.close h2{font-size:clamp(26px,4vw,38px);letter-spacing:-1.2px;font-weight:800}
-.close p{margin:12px auto 0;max-width:460px;color:var(--muted);font-size:15.5px}
-.close-cta{margin-top:26px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-@media(max-width:560px){.close-cta .em-btn{width:100%;text-align:center}}
+/* ---- close ---- */
+.close{margin-top:96px;border-radius:28px;padding:54px 40px;text-align:center}
+.close h2{font-size:clamp(30px,3.6vw,44px);font-weight:800;letter-spacing:-1.4px}
+.close p{margin:12px auto 0;color:var(--muted);font-size:16px;max-width:32em;line-height:1.65}
+.close .ctas{justify-content:center}
+.fine{margin-top:26px;text-align:center;font-size:12.5px;color:var(--faint);line-height:1.6}
+.fine a{color:var(--dim);text-decoration:underline !important}
 </style>
 </head>
 <body>
 <script src="em-shared.js?v=20261004a"></script>
-<script src="em-sessions.js?v=20261004a"></script>
 <script>EM.injectGlobalStyles();</script>
+<script src="em-sessions.js?v=20261004a"></script>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="eyebrow">Build your edge</div>
-    <h1>Your trading day,<br><span class="soft">in one place.</span></h1>
-    <p>What is open, what is coming, and what moves price. Checked before you take a trade, not after.</p>
+<div class="hm">
 
-    <div class="live">
-      <div class="live-head">
-        <span class="pulse" id="pulse"></span>
-        <b id="liveLabel">Live</b>
-        <span id="liveStamp">&nbsp;</span>
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <h1><span>Know where to trade.</span><span>Know how much to risk.</span></h1>
+      <p class="lede">EdgeMatrix is two TradingView indicators that work as one system. <b>NOLIMIT</b> shows you the session, the key levels and how much price is moving. <b>Pro</b> checks your rules before you enter and works out your exact position size.</p>
+      <div class="ctas">
+        <a class="btn btn-p" href="#tools">See the indicators</a>
+        <a class="btn btn-g" href="free.html">Get Sessions free</a>
       </div>
-      <div class="live-grid" id="liveGrid"></div>
+      <p class="trust">Runs on TradingView, on any market you trade. Pro has a 7 day free trial.</p>
     </div>
-  </div>
-</header>
 
-<section>
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="t"><h2>Sessions</h2>
-        <p>Four sessions in your local time. Opening hours follow each city, so daylight saving takes care of itself.</p></div>
-      <a href="sessions.html" class="link">Open sessions →</a>
-    </div>
-    <div class="sessions" id="sessionCards"></div>
-  </div>
-</section>
+    <figure class="chart g" aria-label="Illustration of NOLIMIT and Pro on one TradingView chart">
+      <div class="chart-bar"><b>MNQ</b> Micro Nasdaq futures <span class="tf">5m</span></div>
+      <div class="chart-body">
+        <svg viewBox="0 0 640 408" role="img" aria-hidden="true">
+          <defs>
+            <linearGradient id="nybox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A61E2E" stop-opacity=".22"/><stop offset="1" stop-color="#A61E2E" stop-opacity=".06"/></linearGradient>
+            <linearGradient id="ldbox" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1DB954" stop-opacity=".16"/><stop offset="1" stop-color="#1DB954" stop-opacity=".04"/></linearGradient>
+          </defs>
+          <!-- grid -->
+          <g stroke="rgba(255,255,255,.045)">
+            <line x1="0" y1="70" x2="640" y2="70"/><line x1="0" y1="150" x2="640" y2="150"/><line x1="0" y1="230" x2="640" y2="230"/><line x1="0" y1="310" x2="640" y2="310"/>
+          </g>
+          <!-- NOLIMIT: session boxes -->
+          <rect x="16" y="150" width="134" height="140" rx="4" fill="url(#ldbox)" stroke="#1DB954" stroke-opacity=".5"/>
+          <rect x="150" y="88" width="250" height="226" rx="4" fill="url(#nybox)" stroke="#E6334A" stroke-opacity=".6"/>
+          <rect x="150" y="88" width="44" height="226" fill="#E0B23A" fill-opacity=".08"/>
+          <!-- NOLIMIT: previous day high / low -->
+          <line x1="0" y1="62" x2="640" y2="62" stroke="#E0B23A" stroke-width="1.2" stroke-dasharray="6 5" opacity=".9"/>
+          <line x1="0" y1="300" x2="640" y2="300" stroke="#E0B23A" stroke-width="1.2" stroke-dasharray="6 5" opacity=".9"/>
+          <!-- NOLIMIT: three smoothed MAs -->
+          <path d="M0 268 C70 266 130 262 180 252 S280 190 330 160 S390 120 640 112" fill="none" stroke="#2FC7C0" stroke-width="2"/>
+          <path d="M0 256 C90 258 170 254 230 238 S340 190 640 170" fill="none" stroke="#8B6CFF" stroke-width="1.8" opacity=".9"/>
+          <path d="M0 236 C160 238 320 232 640 220" fill="none" stroke="#F4F4F7" stroke-width="1.4" opacity=".45"/>
+          <!-- candles -->
+          <g id="candles"></g>
+        </svg>
+        <span class="tag" style="left:2.5%;top:40.0%;background:rgba(29,185,84,.16);color:#5BE08F">London</span>
+        <span class="tag" style="left:24.5%;top:23.3%;background:rgba(230,51,74,.18);color:#FF8A97">New York</span>
+        <span class="tag" style="left:24.5%;top:30.7%;background:rgba(224,178,58,.14);color:#F0CB6A">Power Hour</span>
+        <span class="tag" style="left:2.5%;top:11.2%;background:rgba(224,178,58,.12);color:#F0CB6A">Previous day high</span>
+        <span class="tag" style="left:2.5%;top:75.0%;background:rgba(224,178,58,.12);color:#F0CB6A">Previous day low</span>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="t"><h2>News</h2>
-        <p>The releases that actually move price, and when they land.</p></div>
-      <a href="news.html" class="link">Open news →</a>
-    </div>
-    <div class="panel">
-      <div class="lbl">Being rebuilt</div>
-      <h3>Every scheduled release, on your clock</h3>
-      <p>The calendar is being rebuilt directly on the published schedules of the Federal Reserve, the ECB, the Bank of England and the Bureau of Labor Statistics. Fewer releases than a general calendar, and every date traceable to the body that sets it.</p>
-      <a href="free.html" class="em-btn em-btn-primary" style="margin-top:18px;display:inline-block;">Get EdgeMatrix Sessions free &rarr;</a>
-    </div>
-  </div>
-</section>
+        <div class="pro-panel">
+          <div class="ph">Pro checklist <span>Long</span></div>
+          <ul>
+            <li><i class="y">&#10003;</i>Inside New York session</li>
+            <li><i class="y">&#10003;</i>With the 4H trend</li>
+            <li><i class="y">&#10003;</i>Swept previous day low</li>
+            <li><i class="y">&#10003;</i>5m candle closed my way</li>
+            <li><i class="n">&#10005;</i>No big news within 30 min</li>
+          </ul>
+          <div class="score"><span>Trade score</span><b>80%</b></div>
+          <div class="size">Risk <b>$100</b>, stop <b>25 points</b><br>Size: <b>2 MNQ contracts</b></div>
+        </div>
+      </div>
+      <figcaption class="chart-note">Illustration. NOLIMIT draws the sessions, levels and averages. Pro is the panel on the right: your rules, your score, your size.</figcaption>
+    </figure>
+  </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head"><div class="t"><h2>Everything here</h2>
-      <p>Each one has its own page. Nothing lives only on this screen.</p></div></div>
-    <div class="grid3" id="tiles"></div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="t"><h2>Creators</h2>
-        <p>Traders who build and publish their tools on EdgeMatrix.</p></div>
-      <a href="creators.html" class="link">See creators →</a>
+  <!-- LIVE -->
+  <section class="live g" aria-label="Trading sessions right now">
+    <div class="lh">
+      <div class="st"><span class="pulse" id="pulse"></span><span id="liveLabel">Checking sessions</span></div>
+      <div class="clk" id="liveStamp">&nbsp;</div>
     </div>
-    <div class="cre" id="creators"></div>
-  </div>
-</section>
+    <div class="cell"><div class="k">Current session</div><div class="v" id="curName">&nbsp;</div><div class="s" id="curSub">&nbsp;</div></div>
+    <div class="cell"><div class="k">Next session</div><div class="v" id="nextName">&nbsp;</div><div class="s" id="nextSub">&nbsp;</div></div>
+    <div class="cell"><div class="k">London and New York overlap</div><div class="v" id="olapName">&nbsp;</div><div class="s" id="olapSub">&nbsp;</div></div>
+  </section>
 
-<div class="close">
-  <div class="wrap">
-    <h2>Build your edge.</h2>
-    <p>Open EdgeMatrix before you trade. Know what's running and what's coming.</p>
-    <div class="close-cta">
-      <a href="free.html" class="em-btn em-btn-primary">Get EdgeMatrix Sessions free &rarr;</a>
+  <!-- TOOLS -->
+  <section class="sec" id="tools">
+    <h2>Two indicators. One decision.</h2>
+    <p class="sub">Most losing trades come from two mistakes: trading at the wrong time, and risking the wrong amount. NOLIMIT handles the first. Pro handles the second.</p>
+
+    <div class="tools">
+      <article class="tool nl g">
+        <div class="who">Built with Luca</div>
+        <h3>NOLIMIT</h3>
+        <div class="job">Reads the chart: where and when.</div>
+        <p class="d">Everything you mark up by hand each morning, drawn for you and kept up to date.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#2FC7C0" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg>Session boxes for each session, plus a Power Hour marker</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#2FC7C0" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg>Previous day high and low, drawn automatically</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#2FC7C0" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg>Three smoothed moving averages: 8, 50 and 200</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#2FC7C0" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg>ATR readout and an ATR-based position size calculator</li>
+        </ul>
+        <div class="price">
+          <div class="p"><b>$9.99</b> a month, or $97 once</div>
+          <a class="btn btn-g" href="creators.html">Get NOLIMIT</a>
+        </div>
+      </article>
+
+      <article class="tool pr g">
+        <div class="who">By NiicksFX</div>
+        <h3>EdgeMatrix Pro</h3>
+        <div class="job">Checks the trade: whether, and how big.</div>
+        <p class="d">Your own trading plan on the chart, scored live, with the size worked out before you click buy.</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#FF5C6E" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg>A checklist of up to 10 rules that you write yourself</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#FF5C6E" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg>A live trade score out of 100 as you tick them off</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#FF5C6E" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg>Exact contracts or lots for the dollar amount you want to risk</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="#FF5C6E" stroke-width="2"><path d="M4 10.5l4 4 8-9"/></svg>14 futures contracts, 12 forex pairs and 5 CFDs</li>
+        </ul>
+        <div class="price">
+          <div class="p"><b>7 days free</b>, then $9.99 a month, or $97 once</div>
+          <a class="btn btn-p" href="pro.html">Start the free trial</a>
+        </div>
+      </article>
     </div>
-  </div>
+
+    <div class="both g2"><b>Use them together.</b> NOLIMIT finds the setup. Pro decides if it meets your plan and how much to put on it.</div>
+  </section>
+
+  <!-- HOW A TRADE GOES -->
+  <section class="sec">
+    <h2>How a trade goes with EdgeMatrix</h2>
+    <p class="sub">The same four checks on every trade, so a good day and a bad day get the same discipline.</p>
+    <ol class="steps" style="list-style:none;padding:0">
+      <li class="step a"><div class="n">1</div><h4>Check the session</h4><p>Trade when the market is actually moving. NOLIMIT boxes the session you are in and marks Power Hour.</p><span class="by">NOLIMIT</span></li>
+      <li class="step a"><div class="n">2</div><h4>Find your levels</h4><p>Yesterday's high and low are already on the chart, with the averages showing which way price is leaning.</p><span class="by">NOLIMIT</span></li>
+      <li class="step b"><div class="n">3</div><h4>Run your checklist</h4><p>Tick your rules as they come true. The score tells you if this setup meets your own plan.</p><span class="by">Pro</span></li>
+      <li class="step b"><div class="n">4</div><h4>Size the trade</h4><p>Enter what you want to risk and your stop. Pro gives you the contracts or lots, so one loss never becomes a disaster.</p><span class="by">Pro</span></li>
+    </ol>
+  </section>
+
+  <!-- FREE -->
+  <section class="sec">
+    <h2>Free to start</h2>
+    <p class="sub">No card needed. Start here if you are new.</p>
+    <div class="free g">
+      <a class="frow" href="plan.html">
+        <div><h4>Trading Plan Builder</h4><p>Never written a trading plan? Answer ten plain-English questions and get ten rules you can check before every trade. They paste straight into Pro.</p></div>
+        <span class="go">Build my plan</span>
+      </a>
+      <a class="frow" href="free.html">
+        <div><h4>EdgeMatrix Sessions indicator</h4><p>Live range boxes for Tokyo, London, New York and Sydney on your TradingView chart. Free and open source.</p></div>
+        <span class="go">Get it free</span>
+      </a>
+      <a class="frow" href="sessions.html">
+        <div><h4>Session clock</h4><p>Which session is open right now, when the next one starts, and when London and New York overlap, all in your own time zone.</p></div>
+        <span class="go">Open the clock</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="close g">
+    <h2>Trade with a plan.</h2>
+    <p>Know the session, know your levels, check your rules, size it right. That is the whole system.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="pro.html">Try Pro free for 7 days</a>
+      <a class="btn btn-g" href="plan.html">Build my plan</a>
+    </div>
+  </section>
+
+  <p class="fine">EdgeMatrix makes software and education. Nothing on this site is financial advice, and trading carries a real risk of loss. <a href="disclaimer.html">Disclaimer</a></p>
 </div>
 
 <script>
 (function(){
-
-var TILES = [
-  { href:'sessions.html', icon:'sessions', t:'Sessions',
-    b:'Which session is live, when the next one opens, and how the four overlap through your day.' },
-  { href:'news.html', icon:'news', t:'News',
-    b:'Scheduled releases across nine currencies, with a plain explanation of what each one measures.' },
-  { href:'creators.html', icon:'creators', t:'Creators',
-    b:'Indicators built by traders who publish here. Free and paid, running on TradingView.' },
-  { href:'resources.html', icon:'resources', t:'Resources',
-    b:'Brokers, prop firms and the tools worth a place in a daily routine.' },
-  { href:'about.html', icon:'about', t:'About',
-    b:'Why EdgeMatrix exists and who builds it.' },
-  { icon:'today', t:'Alerts', soon:true,
-    b:'Pick the sessions and releases that matter to you and get a heads up before they land.' }
+/* ---- illustrative candles for the hero chart (drawn once, not live data) ---- */
+var C = [
+ [258,266,252,270],[266,262,256,272],[262,270,258,276],[270,264,260,274],[264,258,254,268],[258,262,250,266],[262,268,258,272],[268,276,262,282],[276,284,272,290],
+ [284,292,280,298],[292,288,282,296],[288,282,278,294],[282,290,276,295],[290,296,286,299],[296,288,284,299],[288,276,272,292],[276,268,262,280],
+ [268,240,236,272],[240,214,208,246],[214,196,190,220],[196,180,172,202],[180,170,160,186],[170,152,146,176],[152,160,140,166],[160,142,136,164],[142,128,122,148],
+ [128,136,120,140],[136,124,118,140],[124,112,104,128],[112,120,106,126],[120,108,100,124],[108,116,102,120],[116,104,98,120],[104,110,96,114],[110,98,92,114]
 ];
+var g = document.getElementById('candles'), w = 10.6, x0 = 18, h = '';
+C.forEach(function(c, i){
+  var o = c[0], cl = c[1], lo = c[3], hi = c[2], up = cl < o; /* svg y grows down: lower y = higher price */
+  var x = x0 + i*w, top = Math.min(o, cl), bh = Math.max(3, Math.abs(o - cl)), col = up ? '#30D98A' : '#FF5A6A';
+  h += '<line x1="'+(x+3.5)+'" y1="'+hi+'" x2="'+(x+3.5)+'" y2="'+lo+'" stroke="'+col+'" stroke-width="1.2" opacity=".85"/>' +
+       '<rect x="'+x+'" y="'+top+'" width="7" height="'+bh+'" rx="1.5" fill="'+col+'"/>';
+});
+g.innerHTML = h;
 
-var CREATORS = [
-  { n:'NiicksFX', r:'Founder, EdgeMatrix',
-    b:'EdgeMatrix Sessions, free and open source, and EdgeMatrix Pro for risk sizing and plan enforcement.' },
-  { n:'Luca', r:'Creator',
-    b:'NOLIMIT, co-built with NiicksFX. Five tools in one overlay including an ATR-based position sizer.' }
-];
-
-function e2(s){ return String(s==null?'':s)
-  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-
-function icon(k){
-  var I = (window.EMShell && EMShell.ICONS) || {};
-  return (I[k] || '').replace('<svg ', '<svg class="ic" ');
-}
-
-/* tiles + creators render after the shell so the icon set is available */
-function renderStatic(){
-  document.getElementById('tiles').innerHTML = TILES.map(function(t){
-    var inner = icon(t.icon) +
-      '<h3>' + e2(t.t) + (t.soon ? '<span class="tag soon">Soon</span>' : '') + '</h3>' +
-      '<p>' + e2(t.b) + '</p>' +
-      (t.href ? '<div class="go">Open →</div>' : '');
-    return (t.href && !t.soon)
-      ? '<a class="tile" href="' + t.href + '">' + inner + '</a>'
-      : (t.href ? '<a class="tile" href="' + t.href + '">' + inner + '</a>'
-                : '<div class="tile dim">' + inner + '</div>');
-  }).join('');
-
-  document.getElementById('creators').innerHTML = CREATORS.map(function(c){
-    return '<a class="ccard" href="creators.html"><h4>' + e2(c.n) + '</h4>' +
-      '<div class="by">' + e2(c.r) + '</div><p>' + e2(c.b) + '</p></a>';
-  }).join('');
-}
-
-/* ---- live strip ---- */
-var CELLS = [
-  { k:'Current session', id:'cur' },
-  { k:'Next session',    id:'next' },
-  { k:'Next overlap',    id:'olap' }
-];
-var grid = document.getElementById('liveGrid');
-grid.innerHTML = CELLS.map(function(c){
-  return '<div class="cell"><div class="k">' + e2(c.k) + '</div>' +
-    '<div class="v" id="' + c.id + 'Name">—</div>' +
-    '<div class="s" id="' + c.id + 'Sub">&nbsp;</div></div>';
-}).join('');
-grid.style.gridTemplateColumns = 'repeat(' + CELLS.length + ',1fr)';
-
-function setCell(id, v, s, cls){
-  var vn = document.getElementById(id + 'Name'), sn = document.getElementById(id + 'Sub');
-  if (!vn) return;
-  vn.textContent = v; vn.className = 'v' + (cls ? ' ' + cls : '');
-  if (sn) sn.textContent = s || '';
-}
+/* ---- live sessions, same engine as the Sessions page ---- */
 function two(n){ return n < 10 ? '0' + n : '' + n; }
 function localTime(ts){
-  var d = new Date(ts), h = d.getHours(), m = d.getMinutes(), ap = h >= 12 ? 'PM' : 'AM';
-  var hh = h % 12; if (hh === 0) hh = 12;
+  var d = new Date(ts), H = d.getHours(), m = d.getMinutes(), ap = H >= 12 ? 'PM' : 'AM', hh = H % 12 || 12;
   return hh + ':' + two(m) + ' ' + ap;
 }
-
+function setCell(id, v, s, on){
+  var a = document.getElementById(id + 'Name'), b = document.getElementById(id + 'Sub');
+  a.textContent = v; a.className = 'v' + (on ? ' on' : ''); b.textContent = s || '';
+}
 function render(now){
   if (typeof computeSessions !== 'function') return;
   var st = computeSessions(now), open = st.filter(function(x){ return x.isOpen; });
-  var pulse = document.getElementById('pulse');
-
+  var pulse = document.getElementById('pulse'), lbl = document.getElementById('liveLabel');
   if (open.length){
-    setCell('cur', open.map(function(x){ return x.s.name; }).join(' + '),
-            'closes ' + localTime(open[0].close), 'on');
-    pulse.className = 'pulse';
-    document.getElementById('liveLabel').textContent = 'Market open';
+    setCell('cur', open.map(function(x){ return x.s.name; }).join(' + '), 'closes ' + localTime(open[0].close), true);
+    pulse.className = 'pulse'; lbl.textContent = 'Market open';
   } else {
-    setCell('cur', 'Closed', 'no session running');
-    pulse.className = 'pulse shut';
-    document.getElementById('liveLabel').textContent = 'Markets closed';
+    setCell('cur', 'None open', 'between sessions');
+    pulse.className = 'pulse shut'; lbl.textContent = 'Quiet right now';
   }
-
-  var up = st.filter(function(x){ return !x.isOpen && x.nextOpen; })
-             .sort(function(a,b){ return a.nextOpen - b.nextOpen; });
+  var up = st.filter(function(x){ return !x.isOpen && x.nextOpen; }).sort(function(a,b){ return a.nextOpen - b.nextOpen; });
   if (up.length) setCell('next', up[0].s.name, 'opens in ' + fmtDur(up[0].nextOpen - now.getTime()));
-  else setCell('next', '—', '');
-
+  else setCell('next', 'Weekend', 'markets reopen Sunday evening');
   var L = null, N = null;
   st.forEach(function(x){ if (x.s.key === 'london') L = x; if (x.s.key === 'ny') N = x; });
   if (L && N){
     var nOpen = N.isOpen ? N.open : N.nextOpen;
-    if (L.isOpen && N.isOpen)
-      setCell('olap', 'London + NY', 'running, ends in ' + fmtDur(Math.min(L.close, N.close) - now.getTime()), 'on');
-    else if (nOpen && L.isOpen && nOpen < L.close)
-      setCell('olap', 'London + NY', 'starts in ' + fmtDur(nOpen - now.getTime()));
-    else if (nOpen)
-      setCell('olap', 'London + NY', 'next on ' + new Date(nOpen).toLocaleDateString(undefined, { weekday:'short' }));
-    else
-      setCell('olap', 'London + NY', 'weekend');
+    if (L.isOpen && N.isOpen) setCell('olap', 'Running now', 'ends in ' + fmtDur(Math.min(L.close, N.close) - now.getTime()), true);
+    else if (nOpen && L.isOpen && nOpen < L.close) setCell('olap', 'Starts soon', 'in ' + fmtDur(nOpen - now.getTime()));
+    else if (nOpen) setCell('olap', new Date(nOpen).toLocaleDateString(undefined, { weekday:'long' }), 'starts ' + localTime(nOpen));
+    else setCell('olap', 'Weekend', '');
   }
-
-  document.getElementById('sessionCards').innerHTML = st.map(function(x){
-    var on = x.isOpen, pct = on ? Math.min(100, Math.max(0, (now.getTime() - x.open) / (x.close - x.open) * 100)) : 0;
-    var line = on ? 'closes in ' + fmtDur(x.close - now.getTime())
-                  : (x.nextOpen ? 'opens in ' + fmtDur(x.nextOpen - now.getTime()) : 'weekend');
-    return '<div class="scard' + (on ? ' live-on' : '') + '">' +
-      (on ? '<div class="bar" style="width:' + pct.toFixed(1) + '%;background:' + x.s.color + '"></div>' : '') +
-      '<div class="nm"><span class="dot' + (on ? ' on' : '') + '"></span>' + e2(x.s.name) + '</div>' +
-      '<div class="tz">' + e2(x.s.label) + '</div>' +
-      '<div class="st ' + (on ? 'on' : 'off') + '">' + (on ? 'Open' : 'Closed') + '</div>' +
-      '<div class="ct">' + line + '</div></div>';
-  }).join('');
 }
-
 function stamp(){
   var n = new Date();
-  document.getElementById('liveStamp').textContent =
-    two(n.getHours()) + ':' + two(n.getMinutes()) + ':' + two(n.getSeconds()) + ' local';
+  document.getElementById('liveStamp').textContent = two(n.getHours()) + ':' + two(n.getMinutes()) + ':' + two(n.getSeconds()) + ' your time';
 }
-
-window.EMHome = { renderStatic: renderStatic };
-
 stamp(); render(new Date());
 setInterval(stamp, 1000);
 setInterval(function(){ render(new Date()); }, 20000);
 
+/* clicks that matter, for the funnel numbers */
+document.querySelectorAll('.hm a[href]').forEach(function(a){
+  a.addEventListener('click', function(){
+    try { if (typeof gtag === 'function') gtag('event', 'home_click', { target: a.getAttribute('href') }); } catch(e){}
+  });
+});
+
 EM.buildFooter();
-EM.initReveal();
 })();
 </script>
-
 <script src="em-shell.js?v=20261004a"></script>
-<script>
-  EMShell.build('today','Today');
-  if (window.EMHome) EMHome.renderStatic();
-</script>
+<script>EMShell.build('today','Today');</script>
 </body>
 </html>

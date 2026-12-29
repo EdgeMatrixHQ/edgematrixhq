@@ -91,10 +91,13 @@
     "tz": "America/New_York",
     "timeVerified": true,
     "source": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
-    "readOn": "2026-12-01",
-    "nextYearNotPublished": true,
-    "note": "ISM posts one calendar year at a time. As of 2026-12-01 only the 2026 calendar is published; 2027 dates do not exist on the page. Re-read this page once ISM posts 2027.",
-    "dates": ["2026-12-01"]
+    "readOn": "2026-12-05",
+    "note": "ISM posts one calendar year at a time. The 2027 table was published and transcribed on 2026-12-05; the 2026 table is no longer on the page, so the 2026-12-01 entry is retained as read on 2026-12-01. The page states the Manufacturing PMI is released on the first business day of the month at 10:00 a.m. EST, which confirms timeLocal. Jan 5 2027 carries the page's own footnote: adjusted for the New Year holiday. The page's separate SC Planning Forecast entries (2027-05-17, 2027-12-16) are a different report and are deliberately NOT included. Re-read once ISM posts 2028.",
+    "dates": [
+      "2026-12-01",
+      "2027-01-05","2027-02-01","2027-03-01","2027-04-01","2027-05-03","2027-06-01",
+      "2027-07-01","2027-08-02","2027-09-01","2027-10-01","2027-11-01","2027-12-01"
+    ]
   },
 
   "USD_ISM_SERVICES": {
@@ -105,10 +108,13 @@
     "tz": "America/New_York",
     "timeVerified": true,
     "source": "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
-    "readOn": "2026-12-01",
-    "nextYearNotPublished": true,
-    "note": "ISM posts one calendar year at a time. As of 2026-12-01 only the 2026 calendar is published; 2027 dates do not exist on the page. Re-read this page once ISM posts 2027.",
-    "dates": ["2026-12-03"]
+    "readOn": "2026-12-05",
+    "note": "ISM posts one calendar year at a time. The 2027 table was published and transcribed on 2026-12-05; the 2026 table is no longer on the page, so the 2026-12-03 entry is retained as read on 2026-12-01. The page states the Services PMI is released on the third business day of the month at 10:00 a.m. EST, which confirms timeLocal. The page's separate SC Planning Forecast entries (2027-05-17, 2027-12-16) are a different report and are deliberately NOT included. Re-read once ISM posts 2028.",
+    "dates": [
+      "2026-12-03",
+      "2027-01-07","2027-02-03","2027-03-03","2027-04-05","2027-05-05","2027-06-03",
+      "2027-07-06","2027-08-04","2027-09-03","2027-10-05","2027-11-03","2027-12-03"
+    ]
   },
 
   "USD_RETAIL_SALES": {
@@ -417,7 +423,7 @@
   },
 
   "_REFRESH_WHEN_PUBLISHED": [
-    "ISM 2027 calendar: ismworld.org publishes one calendar year at a time and had not posted 2027 as of 2026-12-01.",
+    "ISM 2028 calendar: ismworld.org publishes one calendar year at a time. 2027 was posted and transcribed on 2026-12-05; 2028 should not be expected before roughly December 2027.",
     "ABS (AUD_CPI, AUD_LABOUR_FORCE): six month rolling horizon, currently ends 2027-05.",
     "StatCan (CAD_CPI, CAD_LABOUR_FORCE): schedule PDF currently ends 2027-03.",
     "Eurostat flash CPI: 2028 dates not yet in the release calendar.",

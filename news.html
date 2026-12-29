@@ -33,6 +33,17 @@
 .tl-rebuild h2 { font-size:clamp(26px,3.4vw,38px); font-weight:700; letter-spacing:-1px; line-height:1.1; margin-bottom:16px; }
 .tl-rebuild p { font-size:16px; color:#888899; line-height:1.75; margin-bottom:14px; max-width:620px; }
 @media (max-width:640px){ .tl-rebuild { padding:28px 22px; } }
+.tl-ev-src { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.4px; color:#666677; margin-top:3px; }
+.tl-ev-src a, .tl-srcline a { color:#9A9AAB; text-decoration:underline; text-underline-offset:2px; }
+.tl-ev-src a:hover, .tl-srcline a:hover { color:#E8E8EE; }
+.tl-srcline { font-size:12px; color:#777788; margin-top:14px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.06); }
+.tl-next-src { display:block; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.6px; color:#777788; margin-top:4px; font-weight:400; }
+.tl-unpub { margin-top:26px; border:1px dashed rgba(229,130,10,0.45); border-radius:12px; padding:20px 22px; background:rgba(229,130,10,0.04); }
+.tl-unpub-h { font-family:'Space Mono',monospace; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#E5820A; margin-bottom:8px; }
+.tl-unpub-p { font-size:13px; color:#888899; line-height:1.6; margin-bottom:12px; max-width:640px; }
+.tl-unpub-row { display:grid; grid-template-columns:52px 22px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-top:1px solid rgba(255,255,255,0.05); }
+.tl-unpub-when { font-family:'Space Mono',monospace; font-size:11px; color:#E5820A; text-align:right; }
+@media (max-width:640px){ .tl-unpub-row { grid-template-columns:44px 18px 1fr; } .tl-unpub-when { grid-column:3; text-align:left; } }
 .tl-hero-glow { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:760px; height:420px; background:radial-gradient(ellipse,rgba(166,30,46,0.12),transparent 65%); pointer-events:none; }
 .tl-hero-content { position:relative; z-index:2; max-width:720px; margin:0 auto; }
 .tl-hero h1 { font-size:clamp(36px,5.2vw,66px); font-weight:700; letter-spacing:-3px; line-height:1.02; margin-bottom:22px; }
@@ -327,21 +338,7 @@
     <!-- Next high impact release, live countdown.
          renderNext() and the .tl-next styles were already in this file and
          running on a one second interval, they just had no markup to fill. -->
-    <!-- Calendar is offline while it is rebuilt on primary sources. The rule
-         engine could not produce reliable dates for anything that follows a
-         committee calendar, so it is being replaced by published agency
-         schedules. Internal note only, the panel copy stays forward looking.
-         To bring it back: NEWS_LIVE = true, delete .tl-rebuild, drop the
-         display:none from #tl-next-card and #tl-cal-shell. -->
-    <div class="tl-rebuild em-reveal">
-      <div class="tl-rebuild-lbl">Coming back</div>
-      <h2>The calendar is being rebuilt.</h2>
-      <p>Every release is being wired straight to the schedule its issuing agency publishes: the Federal Reserve, the ECB, the Bank of England, the Bureau of Labor Statistics and the Bureau of Economic Analysis.</p>
-      <p>Fewer releases than a general calendar, and every date traceable to the body that sets it. The ones that actually move price, and nothing else.</p>
-      <a href="free.html" class="em-btn em-btn-primary" style="margin-top:22px;display:inline-block;">Get EdgeMatrix Sessions free &rarr;</a>
-    </div>
-
-    <div class="tl-next em-reveal" id="tl-next-card" style="display:none">
+    <div class="tl-next em-reveal" id="tl-next-card">
       <div class="tl-next-l">
         <div class="tl-next-label">Next high impact</div>
         <div class="tl-next-ev" id="tl-next-ev">Checking the calendar…</div>
@@ -353,19 +350,17 @@
     </div>
 
     <!-- The live calendar. -->
-    <div id="tl-cal-shell" style="display:none">
+    <div id="tl-cal-shell">
       <div class="tl-cal-bar">
         <div class="tl-tabs" id="tl-tabs">
           <button class="tl-tab" data-view="day"><span class="lg">Today</span><span class="sm">Today</span></button>
           <button class="tl-tab active" data-view="week"><span class="lg">Next 7 Days</span><span class="sm">7 Days</span></button>
           <button class="tl-tab" data-view="month"><span class="lg">Rest of Month</span><span class="sm">Month</span></button>
-          <button class="tl-tab" data-view="year"><span class="lg">Rest of Year</span><span class="sm">Year</span></button>
+          <button class="tl-tab" data-view="year"><span class="lg">Next 12 Months</span><span class="sm">12 Mo</span></button>
         </div>
         <div class="tl-filters" id="tl-filters">
           <div class="tl-chip on" data-imp="high"><i style="background:#D42B40"></i> High</div>
           <div class="tl-chip on" data-imp="med"><i style="background:#E5820A"></i> Medium</div>
-          <div class="tl-chip on" data-imp="low"><i style="background:#555566"></i> Low</div>
-          <div class="tl-chip on" data-imp="hol"><i style="background:transparent;border:1px solid #666677"></i> Holidays</div>
           <div class="tl-cur-wrap">
             <button class="tl-cur-btn" id="tl-cur-btn">Currencies <span class="tl-cur-count" id="tl-cur-count">All</span> <span class="caret">▼</span></button>
             <div class="tl-cur-panel" id="tl-cur-panel">
@@ -382,15 +377,13 @@
       <div class="tl-legend-row">
         <span class="lg-key"><i class="lg-dot high"></i> High, expect a sharp move</span>
         <span class="lg-key"><i class="lg-dot med"></i> Medium, expect a spike</span>
-        <span class="lg-key"><i class="lg-dot low"></i> Low, background noise</span>
-        <span class="lg-key"><i class="lg-dot hol"></i> Bank holiday, thin liquidity</span>
         <span class="lg-hint">Tap any row for what moves price</span>
       </div>
 
       <div id="tl-cal"></div>
 
       <div class="tl-note">
-        <b>How to read this.</b> Every release is converted to your device clock automatically, so what you see is when it lands for you and there is no maths to do at three in the morning. Filter by currency and by how hard a print actually moves things, then tap any row to see what it measures and what a beat or a miss usually does. Dates marked <span class="tl-est">est</span> follow the normal monthly pattern for that release and the agency confirms the exact day closer to the time, so treat those as a heads up rather than a fixed appointment. Everything else runs on a fixed rule or a published schedule. Central bank rate decisions are never generated from a rule: they are taken from each bank's own published meeting calendar, and a bank that has not published a date yet simply does not appear, because an invented rate decision is worse than a gap. Federal Reserve meeting dates come from the Fed calendar, ECB dates from the ECB's Governing Council schedule, Bank of England dates from the MPC schedule, and US inflation dates from the Bureau of Labor Statistics.
+        <b>How to read this.</b> Every release is converted to your device clock automatically, so what you see is when it lands for you. Filter by currency and by how hard a print usually moves things, then tap any row to see what it measures and what a beat or a miss tends to do. <b>Every date on this page was copied by hand from the agency that sets it</b>, and each row names that agency and links to its schedule. Nothing is generated from a pattern. Where an agency publishes the date but not the time, the row says <span class="tl-allday">time tbc</span> instead of guessing one. Where an agency has not published its next date yet, the release is listed under <b>date not yet published</b> until it does. This calendar covers the releases below and nothing else; Federal Reserve and ECB rate decisions are not listed yet.
       </div>
 
       <!-- The page had no call to action at all once the coming soon panel came
@@ -573,732 +566,190 @@ function renderLive(){
 }
 
 /* =========================================================
-   ECONOMIC CALENDAR ENGINE
-   Everything is generated from a rule or a published schedule.
+   ECONOMIC CALENDAR: ONE SOURCE
+   Every row on this calendar comes from calendar-sources.json,
+   where each date was transcribed by hand from the agency that
+   sets it. Nothing here generates, infers or rolls a date.
+   If a series has no forward date, it is shown as "date not yet
+   published", never hidden and never guessed.
+   If the file fails to load, the calendar says so and shows
+   nothing, because a gap is better than an invented release.
    ========================================================= */
-var ET = 'America/New_York', LN = 'Europe/London', TK = 'Asia/Tokyo', SY = 'Australia/Sydney',
-    FR = 'Europe/Berlin', NZ = 'Pacific/Auckland', CH = 'Europe/Zurich', CN = 'Asia/Shanghai';
+var CAL_SRC = 'calendar-sources.json';
 
-function nthWeekdayOfMonth(y, m, weekday, n){        /* m 1-12, weekday 0=Sun */
-  var d = new Date(Date.UTC(y, m-1, 1));
-  var add = (weekday - d.getUTCDay() + 7) % 7;
-  return new Date(Date.UTC(y, m-1, 1 + add + (n-1)*7));
-}
-function lastWeekdayOfMonth(y, m, weekday){
-  var d = new Date(Date.UTC(y, m, 0));
-  var back = (d.getUTCDay() - weekday + 7) % 7;
-  return new Date(Date.UTC(y, m-1, d.getUTCDate() - back));
-}
-function nthBusinessDay(y, m, n){
-  var count = 0, day = 1, dt;
-  while (day <= 31){
-    dt = new Date(Date.UTC(y, m-1, day));
-    if (dt.getUTCMonth() !== m-1) break;
-    var w = dt.getUTCDay();
-    if (w !== 0 && w !== 6){ count++; if (count === n) return dt; }
-    day++;
+/* Who publishes each source, named from the source URL's host so the label
+   can never drift from the link it sits next to. An unknown host is shown
+   as the bare host name rather than dropped. */
+var AGENCY_BY_HOST = [
+  ['bls.gov',              'US Bureau of Labor Statistics'],
+  ['bea.gov',              'US Bureau of Economic Analysis'],
+  ['census.gov',           'US Census Bureau'],
+  ['ismworld.org',         'Institute for Supply Management'],
+  ['bankofengland.co.uk',  'Bank of England'],
+  ['boj.or.jp',            'Bank of Japan'],
+  ['rba.gov.au',           'Reserve Bank of Australia'],
+  ['rbnz.govt.nz',         'Reserve Bank of New Zealand'],
+  ['bankofcanada.ca',      'Bank of Canada'],
+  ['snb.ch',               'Swiss National Bank'],
+  ['ons.gov.uk',           'UK Office for National Statistics'],
+  ['ec.europa.eu',         'Eurostat'],
+  ['abs.gov.au',           'Australian Bureau of Statistics'],
+  ['statcan.gc.ca',        'Statistics Canada'],
+  ['statistik.admin.ch',   'Swiss Federal Statistical Office']
+];
+function agencyFor(url){
+  var host = '';
+  try { host = new URL(url).hostname.replace(/^www[0-9]*\./,''); } catch(e){ return ''; }
+  for (var i=0;i<AGENCY_BY_HOST.length;i++){
+    var h = AGENCY_BY_HOST[i][0];
+    if (host === h || host.slice(-(h.length+1)) === '.'+h) return AGENCY_BY_HOST[i][1];
   }
-  return new Date(Date.UTC(y, m-1, 1));
-}
-/* Nothing is ever released on a weekend, so any fixed calendar date that
-   lands on Saturday or Sunday rolls forward to the Monday. */
-/* Is that date a market holiday for that currency. Reuses the HOLIDAYS table
-   the page already carries, so there is one source of truth for closures. */
-function isHoliday(cur, y, m, d){
-  for (var i=0;i<HOLIDAYS.length;i++){
-    var h = HOLIDAYS[i];
-    if (h.cur !== cur) continue;
-    if (holidayDay(y, m, h) === d) return true;
-  }
-  return false;
+  return host;
 }
 
-function ev(tz, y, m, d, H, M, cur, imp, name, note, est){
-  var dt = new Date(Date.UTC(y, m-1, d));
-  /* Roll off weekends AND off that currency's market holidays. Without the
-     holiday half, the first-Friday rule put Non Farm Payrolls on 1 January. */
-  for (var guard=0; guard<12; guard++){
-    var wd = dt.getUTCDay();
-    if (wd === 6){ dt = new Date(dt.getTime() + 2*86400000); continue; }
-    if (wd === 0){ dt = new Date(dt.getTime() + 86400000); continue; }
-    if (isHoliday(cur, dt.getUTCFullYear(), dt.getUTCMonth()+1, dt.getUTCDate())){
-      dt = new Date(dt.getTime() + 86400000); continue;
-    }
-    break;
-  }
-  return {
-    ts: zonedToUTC(tz, dt.getUTCFullYear(), dt.getUTCMonth()+1, dt.getUTCDate(), H, M),
-    cur:cur, imp:imp, name:name, note:note||'', est:!!est
-  };
-}
-
-/* FOMC decision days, from the Federal Reserve's published meeting calendar.
-   Every meeting runs two days and the decision lands on the second, which is the
-   date stored here. sep marks a meeting that also carries a Summary of Economic
-   Projections, which the Fed flags on its own calendar.
-
-   2027 has NO December meeting, it has November instead, so it is not a repeat
-   of this year's pattern. The Fed has not yet flagged which 2027 meetings carry
-   projections, so every 2027 entry stays sep:false until they publish that.
-   Each date is tentative until confirmed at the meeting before it.
-   When the Fed posts 2028, add a year here and nothing else needs touching. */
-var FOMC_BY_YEAR = {
-  2026: [
-    { m:1,  d:28, sep:false }, { m:3,  d:18, sep:true },
-    { m:4,  d:29, sep:false }, { m:6,  d:17, sep:true },
-    { m:7,  d:29, sep:false }, { m:9,  d:16, sep:true },
-    { m:10, d:28, sep:false }, { m:12, d:9,  sep:true }
-  ],
-  2027: [
-    { m:1,  d:27, sep:false }, { m:3,  d:17, sep:false },
-    { m:4,  d:28, sep:false }, { m:6,  d:9,  sep:false },
-    { m:7,  d:28, sep:false }, { m:9,  d:15, sep:false },
-    { m:10, d:27, sep:false }, { m:11, d:17, sep:false }
-  ]
-};
-function fomcFor(y){ return FOMC_BY_YEAR[y] || []; }
-
-/* Central bank decision dates, as published by each bank.
-
-   These do NOT follow a monthly rule. Every one of these banks meets about
-   eight times a year on a calendar its own board publishes, so generating them
-   from "second Thursday of every month" invents four or five high impact rate
-   decisions a year that will never happen. That is exactly what this file was
-   doing: it put an ECB decision on 10 December 2026 when the real one is the
-   17th, and a Bank of England decision on 3 December when the real one is also
-   the 17th.
-
-   A year with no entry here produces NO decision for that bank. That is the
-   safe failure. A gap in the calendar is honest. A fabricated high impact rate
-   decision is not, and it is worse than showing nothing.
-
-   Each entry is [month, day] of the ANNOUNCEMENT, in that bank's own timezone. */
-var CB_BY_YEAR = {
-  /* ecb.europa.eu/press/calendars/mgcgc, read 2026-11-30. Day two of each
-     monetary policy meeting, the day followed by the press conference. */
-  ecb: {
-    2026: [[12,17]],
-    2027: [[2,4],[3,18],[4,29],[6,10],[7,22],[9,9],[10,28],[12,16]],
-    2028: [[2,3],[3,23],[5,4],[6,8],[7,20],[9,7],[10,12],[12,7]]
-  },
-  /* bankofengland.co.uk/monetary-policy/upcoming-mpc-dates, read 2026-11-30.
-     The page has a "2027 confirmed dates" heading with nothing under it, so
-     the Bank has not published 2027. No entry, therefore no event. */
-  boe: {
-    2026: [[12,17]]
-  },
-  /* December confirmed against Forex Factory. The Bank of Canada announces at
-     09:45 Eastern, so there is no timezone ambiguity in that row. The rest of
-     the schedule still has to be read off bankofcanada.ca. */
-  boc: {
-    2026: [[12,9]]
-  }
-  /* boj, rba and rbnz are deliberately absent. Forex Factory renders every row
-     in the viewer's own timezone, so an "AUD Cash Rate" row on Monday the 7th
-     does not tell you the date in Sydney without checking the RBA directly.
-     Guessing that is how the wrong dates got here. They stay out until the
-     official calendars are read. */
-};
-function cbDates(bank, y){
-  var t = CB_BY_YEAR[bank];
-  return (t && t[y]) || [];
-}
-
-/* US CPI release dates, published by the Bureau of Labor Statistics, so exact.
-   A year with no entry falls back to the generated estimate and shows as est. */
-var CPI_BY_YEAR = {
-  2026: { 9:11, 10:14, 11:10, 12:10 },
-  2027: { 1:13, 2:11, 3:10, 4:13, 5:12, 6:10, 7:14, 8:11, 9:14, 10:14, 11:10, 12:10 }
+/* Explainer copy for each banked series. Content only, no dates. */
+var WHY_BY_SERIES = {
+  USD_NFP:'Non Farm Payrolls', USD_CPI:'Consumer Price Index', USD_PPI:'Producer Price Index',
+  USD_ADV_GDP:'GDP', USD_PCE:'Core PCE Price Index', USD_JOLTS:'JOLTS Job Openings',
+  USD_ISM_MFG:'ISM Manufacturing PMI', USD_ISM_SERVICES:'ISM Services PMI',
+  USD_RETAIL_SALES:'Retail Sales', USD_DURABLE_GOODS:'Durable Goods Orders',
+  USD_HOUSING_STARTS:'Housing Starts and Building Permits',
+  GBP_BOE:'BoE Rate Decision', JPY_BOJ:'BoJ Policy Rate', AUD_RBA:'RBA Rate Decision',
+  NZD_RBNZ:'RBNZ Rate Decision', CAD_BOC:'BoC Rate Decision', CHF_SNB:'SNB Policy Rate',
+  GBP_CPI:'UK Consumer Price Index', GBP_LABOUR:'Claimant Count Change',
+  EUR_FLASH_CPI:'Euro Area CPI Flash', AUD_LABOUR_FORCE:'Australia Employment Change',
+  CAD_CPI:'Canada CPI', CAD_LABOUR_FORCE:'Canada Employment Change', CHF_CPI:'Swiss CPI'
 };
 
-/* =========================================================
-   SPEECHES
-   Central bank appearances are announced days ahead rather
-   than following a rule, so they cannot be generated. The
-   speech agent writes speeches.json from the official bank
-   calendars and this merges it in. Missing file is fine, the
-   page simply shows the scheduled events on their own.
-   ========================================================= */
-var SPEECHES = [];
-function loadSpeeches(){
-  return fetch('speeches.json?v=' + Math.floor(Date.now()/900000))
-    .then(function(r){ if (!r.ok) throw 0; return r.json(); })
-    .then(function(j){
-      if (!j || !j.events) throw 0;
-      SPEECHES = j.events.map(function(e){
-        return { ts: typeof e.ts === 'number' ? e.ts : Date.parse(e.ts),
-                 cur: e.cur || '', imp: e.imp || 'med',
-                 name: e.name || '', note: e.note || '', est:false, speech:true };
-      }).filter(function(e){ return e.ts && e.name && e.cur; });
-      CAL_CACHE = {};
-      return SPEECHES.length;
-    })
-    .catch(function(){ SPEECHES = []; return 0; });
+var SERIES = null;     /* [{key,name,cur,imp,agency,src,readOn,dates,lastDate}] */
+var EVENTS = null;     /* null = still loading, [] = loaded */
+var CAL_ERROR = false;
+
+function todayKeyIn(tz){
+  var p = partsIn(tz, new Date());
+  return p.y + '-' + pad(p.m) + '-' + pad(p.d);
+}
+function prettyDate(iso){
+  var p = iso.split('-');
+  return (+p[2]) + ' ' + MONNAMES[(+p[1])-1].slice(0,3) + ' ' + p[0];
 }
 
-/* =========================================================
-   SCHEDULE ENGINE
-   Every release is one row in SPEC. Rules mirror how the
-   agencies actually publish, so a month generates itself.
-
-   rule kinds
-     {nth:[wd,n]}  nth weekday, wd 0=Sun
-     {last:wd}     last weekday of the month
-     {day:n}       calendar day, rolled off weekends
-     {bd:n}        nth business day
-     {weekly:wd}   every one of that weekday
-     {lastDay:1}   final day of the month
-   optional  months:[..]  restricts to those months
-   ========================================================= */
-var SPEC = [
-/* ---------------- UNITED STATES ---------------- */
-[ET,'USD','med' ,'ISM Manufacturing PMI',      {bd:1},        10,0,'First real read on the new month'],
-[ET,'USD','med' ,'ISM Manufacturing Prices',   {bd:1},        10,0,'Input cost gauge inside the ISM report'],
-[ET,'USD','med' ,'ISM Services PMI',           {bd:3},        10,0,'Services carry most of the US economy'],
-[ET,'USD','med' ,'ISM Services Prices',        {bd:3},        10,0,'Services inflation signal'],
-[ET,'USD','med' ,'JOLTS Job Openings',         {bd:2},        10,0,'Labour demand, watched closely by the Fed',1],
-[ET,'USD','med' ,'ADP Non Farm Employment Change',{nth:[3,1]}, 8,15,'Private payrolls, two days before the official number',1],
-[ET,'USD','high','Non Farm Payrolls',          {nthOpen:[5,1],cur:'USD'},    8,30,'The single biggest scheduled mover of the month'],
-[ET,'USD','high','Unemployment Rate',          {nthOpen:[5,1],cur:'USD'},    8,30,'Released alongside payrolls'],
-[ET,'USD','high','Average Hourly Earnings m/m',{nthOpen:[5,1],cur:'USD'},    8,30,'Wage growth, feeds the inflation picture'],
-[ET,'USD','low' ,'Labour Force Participation Rate',{nthOpen:[5,1],cur:'USD'},8,30,''],
-[ET,'USD','med' ,'Initial Jobless Claims',     {weekly:4},     8,30,'Weekly labour pulse'],
-[ET,'USD','low' ,'Continuing Jobless Claims',  {weekly:4},     8,30,''],
-[ET,'USD','med' ,'Crude Oil Inventories',      {weekly:3},    10,30,'Weekly EIA build or draw, drives oil and CAD'],
-[ET,'USD','low' ,'Natural Gas Storage',        {weekly:4},    10,30,''],
-[ET,'USD','high','Consumer Price Index m/m',   {day:12},       8,30,'Headline inflation, the Fed reacts to this',1],
-[ET,'USD','high','Core CPI m/m',               {day:12},       8,30,'Strips food and energy, the number that matters most',1],
-[ET,'USD','med' ,'Consumer Price Index y/y',   {day:12},       8,30,'',1],
-[ET,'USD','med' ,'Producer Price Index m/m',   {day:13},       8,30,'Factory gate inflation, lands just after CPI',1],
-[ET,'USD','low' ,'Core PPI m/m',               {day:13},       8,30,'',1],
-[ET,'USD','med' ,'Retail Sales m/m',           {day:15},       8,30,'Consumer spending, drives GDP expectations',1],
-[ET,'USD','med' ,'Core Retail Sales m/m',      {day:15},       8,30,'Excludes autos, the cleaner signal',1],
-[ET,'USD','low' ,'Industrial Production m/m',  {day:15},       9,15,'Factory output',1],
-[ET,'USD','low' ,'Capacity Utilisation Rate',  {day:15},       9,15,'',1],
-[ET,'USD','med' ,'Empire State Manufacturing Index',{day:15},  8,30,'First regional factory survey of the month',1],
-[ET,'USD','med' ,'Philly Fed Manufacturing Index',{nth:[4,3]}, 8,30,'The other closely watched regional survey'],
-[ET,'USD','med' ,'Housing Starts',             {day:17},       8,30,'Construction pipeline',1],
-[ET,'USD','med' ,'Building Permits',           {day:17},       8,30,'Leads housing starts by a month or two',1],
-[ET,'USD','med' ,'Existing Home Sales',        {day:21},      10,0 ,'Largest slice of the housing market',1],
-[ET,'USD','med' ,'US Flash Manufacturing PMI', {day:23},       9,45,'S&P Global read, lands before ISM',1],
-[ET,'USD','med' ,'US Flash Services PMI',      {day:23},       9,45,'',1],
-[ET,'USD','med' ,'Durable Goods Orders m/m',   {day:25},       8,30,'Business investment appetite',1],
-[ET,'USD','med' ,'Core Durable Goods Orders m/m',{day:25},     8,30,'Excludes aircraft, the honest version',1],
-[ET,'USD','low' ,'New Home Sales',             {day:25},      10,0 ,'',1],
-[ET,'USD','med' ,'CB Consumer Confidence',     {last:2},      10,0 ,'Confidence leads spending'],
-[ET,'USD','med' ,'Michigan Consumer Sentiment',{nth:[5,2]},   10,0 ,'Survey read on the consumer'],
-[ET,'USD','med' ,'Michigan Inflation Expectations',{nth:[5,2]},10,0,'The Fed has said outright that it watches this'],
-[ET,'USD','high','Core PCE Price Index m/m',   {day:27},       8,30,'The inflation gauge the Fed actually targets',1],
-[ET,'USD','med' ,'Personal Spending m/m',      {day:27},       8,30,'',1],
-[ET,'USD','med' ,'Personal Income m/m',        {day:27},       8,30,'',1],
-[ET,'USD','med' ,'Trade Balance',              {bd:4},         8,30,'Goods and services deficit',1],
-[ET,'USD','low' ,'Factory Orders m/m',         {bd:5},        10,0 ,'',1],
-[ET,'USD','low' ,'Wholesale Inventories m/m',  {day:9},       10,0 ,'',1],
-[ET,'USD','low' ,'Pending Home Sales m/m',     {day:29},      10,0 ,'',1],
-
-/* ---------------- EURO AREA ---------------- */
-[FR,'EUR','med' ,'German Flash Manufacturing PMI',{day:23},    9,30,'Germany reports minutes before the bloc',1],
-[FR,'EUR','med' ,'German Flash Services PMI', {day:23},        9,30,'',1],
-[FR,'EUR','med' ,'French Flash Manufacturing PMI',{day:23},    9,15,'',1],
-[FR,'EUR','med' ,'Euro Area Flash Manufacturing PMI',{day:23},10,0 ,'First look at activity this month',1],
-[FR,'EUR','med' ,'Euro Area Flash Services PMI',{day:23},     10,0 ,'',1],
-[FR,'EUR','med' ,'CPI Flash Estimate y/y',     {lastDay:1},   11,0 ,'First inflation estimate for the bloc',1],
-[FR,'EUR','med' ,'Core CPI Flash Estimate y/y',{lastDay:1},   11,0 ,'Strips energy and food',1],
-[FR,'EUR','med' ,'German Preliminary CPI m/m', {day:29},      14,0 ,'Leaks the bloc number a day early',1],
-[FR,'EUR','med' ,'German Factory Orders m/m',  {bd:4},         8,0 ,'',1],
-[FR,'EUR','med' ,'German Industrial Production m/m',{bd:6},    8,0 ,'',1],
-[FR,'EUR','med' ,'German ZEW Economic Sentiment',{nth:[2,2]}, 11,0 ,'Investor expectations survey'],
-[FR,'EUR','med' ,'German Ifo Business Climate',{day:25},      10,0 ,'The bellwether German survey',1],
-[FR,'EUR','med' ,'Euro Area Retail Sales m/m', {bd:3},        11,0 ,'',1],
-[FR,'EUR','low' ,'Euro Area Unemployment Rate',{bd:2},        11,0 ,'',1],
-[FR,'EUR','med' ,'Euro Area GDP q/q',          {day:14},      11,0 ,'',1],
-[FR,'EUR','low' ,'Euro Area Trade Balance',    {day:16},      11,0 ,'',1],
-[FR,'EUR','low' ,'Sentix Investor Confidence', {bd:1},        10,30,'',1],
-
-/* ---------------- UNITED KINGDOM ---------------- */
-[LN,'GBP','high','Consumer Price Index y/y',   {day:16},       7,0 ,'Sets the tone for Bank of England pricing',1],
-[LN,'GBP','med' ,'Core CPI y/y',               {day:16},       7,0 ,'',1],
-[LN,'GBP','low' ,'PPI Input m/m',              {day:16},       7,0 ,'',1],
-[LN,'GBP','high','Claimant Count Change',      {day:11},       7,0 ,'Monthly jobless claims',1],
-[LN,'GBP','med' ,'Average Earnings Index 3m/y',{day:11},       7,0 ,'UK wage growth',1],
-[LN,'GBP','low' ,'UK Unemployment Rate',       {day:11},       7,0 ,'',1],
-[LN,'GBP','med' ,'UK GDP m/m',                 {day:12},       7,0 ,'Monthly growth print',1],
-[LN,'GBP','med' ,'UK Retail Sales m/m',        {day:20},       7,0 ,'Consumer spending on the high street',1],
-[LN,'GBP','med' ,'UK Flash Manufacturing PMI', {day:23},       9,30,'',1],
-[LN,'GBP','med' ,'UK Flash Services PMI',      {day:23},       9,30,'Services dominate the UK economy',1],
-[LN,'GBP','low' ,'UK Construction PMI',        {bd:4},         9,30,'',1],
-[LN,'GBP','low' ,'Nationwide House Prices m/m',{bd:1},         7,0 ,'',1],
-[LN,'GBP','low' ,'Public Sector Net Borrowing',{day:21},       7,0 ,'',1],
-
-/* ---------------- JAPAN ---------------- */
-[TK,'JPY','med' ,'Tokyo Core CPI y/y',         {nth:[5,4]},    8,30,'Leads the national number by three weeks'],
-[TK,'JPY','med' ,'National Core CPI y/y',      {day:19},       8,30,'Inflation read that shapes BoJ pricing',1],
-[TK,'JPY','med' ,'Japan Retail Sales y/y',     {day:28},       8,50,'',1],
-[TK,'JPY','low' ,'Japan Unemployment Rate',    {last:5},       8,30,'',1],
-[TK,'JPY','med' ,'Japan Industrial Production m/m',{last:5},   8,50,'',1],
-[TK,'JPY','med' ,'Japan Flash Manufacturing PMI',{day:23},     9,30,'',1],
-[TK,'JPY','low' ,'Japan Trade Balance',        {day:18},       8,50,'',1],
-
-/* ---------------- AUSTRALIA ---------------- */
-[SY,'AUD','high','Australia Employment Change',{day:18},      11,30,'Aussie jobs data',1],
-[SY,'AUD','med' ,'Australia Unemployment Rate',{day:18},      11,30,'',1],
-[SY,'AUD','med' ,'Australia Monthly CPI y/y',  {day:26},      11,30,'',1],
-[SY,'AUD','med' ,'Australia Retail Sales m/m', {bd:3},        11,30,'',1],
-[SY,'AUD','low' ,'Australia Trade Balance',    {bd:5},        11,30,'',1],
-[SY,'AUD','low' ,'Australia Building Approvals m/m',{bd:2},   11,30,'',1],
-
-/* ---------------- NEW ZEALAND ---------------- */
-[NZ,'NZD','low' ,'NZ Trade Balance',           {day:24},      10,45,'',1],
-[NZ,'NZD','low' ,'ANZ Business Confidence',    {last:4},      13,0 ,'',1],
-
-/* ---------------- CANADA ---------------- */
-[ET,'CAD','high','Canada Employment Change',   {nthOpen:[5,1],cur:'CAD'},    8,30,'Often lands the same minute as US payrolls'],
-[ET,'CAD','high','Canada Unemployment Rate',   {nthOpen:[5,1],cur:'CAD'},    8,30,''],
-[ET,'CAD','high','Canada CPI m/m',             {day:17},       8,30,'Bank of Canada inflation read',1],
-[ET,'CAD','high','Canada Median CPI y/y',      {day:17},       8,30,'One of the core measures the Bank of Canada targets',1],
-[ET,'CAD','high','Canada Trimmed CPI y/y',     {day:17},       8,30,'',1],
-[ET,'CAD','med' ,'Canada Common CPI y/y',      {day:17},       8,30,'',1],
-[ET,'CAD','med' ,'Canada GDP m/m',             {last:5},       8,30,'',1],
-[ET,'CAD','med' ,'Canada Retail Sales m/m',    {day:22},       8,30,'',1],
-[ET,'CAD','low' ,'Ivey PMI',                   {bd:5},        10,0 ,'',1],
-[ET,'CAD','low' ,'Canada Trade Balance',       {bd:4},         8,30,'',1],
-
-/* ---------------- SWITZERLAND ---------------- */
-[CH,'CHF','med' ,'CPI m/m',                    {day:3},        8,30,'Swiss inflation',1],
-[CH,'CHF','low' ,'Swiss Retail Sales y/y',     {last:4},       8,30,'',1],
-[CH,'CHF','low' ,'Swiss Unemployment Rate',    {bd:5},         6,45,'',1],
-[CH,'CHF','low' ,'KOF Economic Barometer',     {day:30},       9,0 ,'Leading indicator for the Swiss economy',1],
-[CH,'CHF','low' ,'Swiss Trade Balance',        {day:18},       8,0 ,'',1],
-
-/* ---------------- CHINA ---------------- */
-[CN,'CNY','high','China Manufacturing PMI',    {lastDay:1},    9,30,'Official NBS survey, above 50 is expansion',1],
-[CN,'CNY','med' ,'China Non Manufacturing PMI',{lastDay:1},    9,30,'',1],
-[CN,'CNY','med' ,'Caixin Manufacturing PMI',   {bd:1},         9,45,'Private sector factory survey',1],
-[CN,'CNY','med' ,'Caixin Services PMI',        {bd:3},         9,45,'',1],
-[CN,'CNY','med' ,'China CPI y/y',              {day:9},        9,30,'Chinese inflation',1],
-[CN,'CNY','low' ,'China PPI y/y',              {day:9},        9,30,'',1],
-[CN,'CNY','med' ,'China Trade Balance',        {day:7},       10,0 ,'Exports and imports, a global demand read',1],
-[CN,'CNY','med' ,'China Retail Sales y/y',     {day:15},      10,0 ,'Monthly activity data',1],
-[CN,'CNY','med' ,'China Industrial Production y/y',{day:15},  10,0 ,'Drives iron ore and coal demand',1],
-[CN,'CNY','low' ,'China New Loans',            {day:12},      10,0 ,'',1]
-];
-
-/* quarterly and meeting based events, kept separate because they need month filters */
-var SPEC_Q = [
-/* Advance GDP is the first estimate of the PREVIOUS quarter, so it lands late
-   in January, April, July and October. It sat in the monthly table with no
-   month filter, which published a high impact US GDP print every single month,
-   eight of which do not exist. That is the bug that showed a USD Advance GDP
-   on 1 December 2026. */
-[ET,'USD','high','Advance GDP q/q',            {day:28, months:[1,4,7,10]},8,30,'First estimate of the quarter just ended',1],
-[ET,'USD','med' ,'FOMC Meeting Minutes',       {fomcMinutes:1},14,0,'Three weeks after the decision, often moves price'],
-[NZ,'NZD','high','RBNZ Rate Decision',         {nth:[3,4], months:[2,4,5,7,8,10,11]},14,0,'Reserve Bank of New Zealand',1],
-[NZ,'NZD','high','New Zealand CPI q/q',        {day:17, months:[1,4,7,10]},10,45,'Quarterly inflation, drives RBNZ pricing',1],
-[NZ,'NZD','high','New Zealand Employment Change q/q',{day:5, months:[2,5,8,11]},10,45,'Quarterly jobs and unemployment rate',1],
-[NZ,'NZD','high','New Zealand GDP q/q',        {day:19, months:[3,6,9,12]},10,45,'Quarterly growth',1],
-[CH,'CHF','high','SNB Policy Rate',            {nth:[4,3], months:[3,6,9,12]},9,30,'The Swiss National Bank meets quarterly',1],
-[CN,'CNY','high','China GDP y/y',              {day:17, months:[1,4,7,10]},10,0,'Quarterly growth in the second largest economy',1],
-[SY,'AUD','high','Australia CPI q/q',          {day:28, months:[1,4,7,10]},11,30,'Quarterly inflation',1],
-[SY,'AUD','high','Australia GDP q/q',          {nth:[3,1], months:[3,6,9,12]},11,30,'Quarterly growth',1],  /* ABS publishes quarterly GDP on the first Wednesday of the month after the quarter, not the 3rd. */
-[SY,'AUD','med' ,'Australia Wage Price Index q/q',{day:19, months:[2,5,8,11]},11,30,'',1],
-[TK,'JPY','med' ,'Japan GDP q/q',              {day:16, months:[2,5,8,11]},8,50,'',1],
-[TK,'JPY','med' ,'Tankan Manufacturing Index', {bd:1, months:[1,4,7,10]},8,50,'',1],
-[LN,'GBP','med' ,'UK GDP q/q',                 {day:12, months:[2,5,8,11]},7,0,'',1]
-];
-
-/* Central bank decisions. Dates come from CB_BY_YEAR, never from a rule.
-   est is 0: these are published dates, not estimates, so they must not carry
-   the "est" badge that tells a reader the day might move. */
-var CB = [
-  {bank:'ecb',cur:'EUR',tz:FR,name:'ECB Rate Decision',imp:'high',H:14,M:15,note:'Followed by the press conference at 14:45 CET',
-   extra:[{name:'ECB Press Conference',imp:'high',H:14,M:45,note:'Where the real volatility usually shows up'}]},
-  {bank:'boe',cur:'GBP',tz:LN,name:'BoE Rate Decision',imp:'high',H:12,M:0,note:'Bank Rate and the vote split',
-   extra:[{name:'BoE Monetary Policy Summary',imp:'high',H:12,M:0,note:'The vote split is the real signal'}]},
-  {bank:'boc',cur:'CAD',tz:ET,name:'BoC Rate Decision',imp:'high',H:9,M:45,note:'Bank of Canada policy rate',
-   extra:[{name:'BoC Press Conference',imp:'high',H:10,M:30,note:'The tone here often reverses the decision move'}]}
-];
-
-/* Easter Sunday by the anonymous Gregorian algorithm. Good Friday and
-   Easter Monday close markets across the UK, Europe, Australia, New
-   Zealand, Canada and Switzerland, and they move every year. */
-function easterSunday(y){
-  var a=y%19, b=Math.floor(y/100), c=y%100, d=Math.floor(b/4), e=b%4,
-      f=Math.floor((b+8)/25), g=Math.floor((b-f+1)/3), h=(19*a+b-d-g+15)%30,
-      i=Math.floor(c/4), k=c%4, l=(32+2*e+2*i-h-k)%7,
-      m=Math.floor((a+11*h+22*l)/451),
-      mo=Math.floor((h+l-7*m+114)/31), da=((h+l-7*m+114)%31)+1;
-  return new Date(Date.UTC(y, mo-1, da));
-}
-function offsetFromEaster(y, days){
-  return new Date(easterSunday(y).getTime() + days*86400000);
-}
-
-var HOLIDAYS = [
-  /* United States */
-  {cur:'USD',tz:ET,m:1,d:1,n:'New Year Day'},
-  {cur:'USD',tz:ET,m:1,rule:{nth:[1,3]},n:'Martin Luther King Day'},
-  {cur:'USD',tz:ET,m:2,rule:{nth:[1,3]},n:'Presidents Day'},
-  {cur:'USD',tz:ET,easter:-2,n:'Good Friday'},
-  {cur:'USD',tz:ET,m:5,rule:{last:1},n:'Memorial Day'},
-  {cur:'USD',tz:ET,m:6,d:19,n:'Juneteenth'},
-  {cur:'USD',tz:ET,m:7,d:4,n:'Independence Day'},
-  {cur:'USD',tz:ET,m:9,rule:{nth:[1,1]},n:'Labor Day'},
-  {cur:'USD',tz:ET,m:11,rule:{nth:[4,4]},n:'Thanksgiving'},
-  {cur:'USD',tz:ET,m:12,d:25,n:'Christmas Day'},
-
-  /* United Kingdom */
-  {cur:'GBP',tz:LN,m:1,d:1,n:'New Year Day'},
-  {cur:'GBP',tz:LN,easter:-2,n:'Good Friday'},
-  {cur:'GBP',tz:LN,easter:1,n:'Easter Monday'},
-  {cur:'GBP',tz:LN,m:5,rule:{nth:[1,1]},n:'Early May Bank Holiday'},
-  {cur:'GBP',tz:LN,m:5,rule:{last:1},n:'Spring Bank Holiday'},
-  {cur:'GBP',tz:LN,m:8,rule:{last:1},n:'Summer Bank Holiday'},
-  {cur:'GBP',tz:LN,m:12,d:25,n:'Christmas Day'},
-  {cur:'GBP',tz:LN,m:12,d:26,n:'Boxing Day'},
-
-  /* Euro area */
-  {cur:'EUR',tz:FR,m:1,d:1,n:'New Year Day'},
-  {cur:'EUR',tz:FR,easter:-2,n:'Good Friday'},
-  {cur:'EUR',tz:FR,easter:1,n:'Easter Monday'},
-  {cur:'EUR',tz:FR,m:5,d:1,n:'Labour Day'},
-  {cur:'EUR',tz:FR,easter:39,n:'Ascension Day'},
-  {cur:'EUR',tz:FR,easter:50,n:'Whit Monday'},
-  {cur:'EUR',tz:FR,m:10,d:3,n:'German Unity Day'},
-  {cur:'EUR',tz:FR,m:12,d:25,n:'Christmas Day'},
-  {cur:'EUR',tz:FR,m:12,d:26,n:'Boxing Day'},
-
-  /* Canada */
-  {cur:'CAD',tz:ET,m:1,d:1,n:'New Year Day'},
-  {cur:'CAD',tz:ET,easter:-2,n:'Good Friday'},
-  {cur:'CAD',tz:ET,m:5,rule:{lastMonBefore25:1},n:'Victoria Day'},
-  {cur:'CAD',tz:ET,m:7,d:1,n:'Canada Day'},
-  {cur:'CAD',tz:ET,m:8,rule:{nth:[1,1]},n:'Civic Holiday'},
-  {cur:'CAD',tz:ET,m:9,rule:{nth:[1,1]},n:'Labour Day'},
-  {cur:'CAD',tz:ET,m:10,rule:{nth:[1,2]},n:'Thanksgiving'},
-  {cur:'CAD',tz:ET,m:12,d:25,n:'Christmas Day'},
-  {cur:'CAD',tz:ET,m:12,d:26,n:'Boxing Day'},
-
-  /* Japan */
-  {cur:'JPY',tz:TK,m:1,d:1,n:'New Year Day'},
-  {cur:'JPY',tz:TK,m:1,rule:{nth:[1,2]},n:'Coming of Age Day'},
-  {cur:'JPY',tz:TK,m:2,d:11,n:'National Foundation Day'},
-  {cur:'JPY',tz:TK,m:2,d:23,n:'Emperor Birthday'},
-  {cur:'JPY',tz:TK,m:4,d:29,n:'Showa Day'},
-  {cur:'JPY',tz:TK,m:5,d:3,n:'Constitution Day'},
-  {cur:'JPY',tz:TK,m:5,d:4,n:'Greenery Day'},
-  {cur:'JPY',tz:TK,m:5,d:5,n:'Children Day'},
-  {cur:'JPY',tz:TK,m:7,rule:{nth:[1,3]},n:'Marine Day'},
-  {cur:'JPY',tz:TK,m:8,d:11,n:'Mountain Day'},
-  {cur:'JPY',tz:TK,m:9,rule:{nth:[1,3]},n:'Respect for the Aged Day'},
-  {cur:'JPY',tz:TK,m:10,rule:{nth:[1,2]},n:'Sports Day'},
-  {cur:'JPY',tz:TK,m:11,d:3,n:'Culture Day'},
-  {cur:'JPY',tz:TK,m:11,d:23,n:'Labour Thanksgiving Day'},
-
-  /* Australia */
-  {cur:'AUD',tz:SY,m:1,d:1,n:'New Year Day'},
-  {cur:'AUD',tz:SY,m:1,d:26,n:'Australia Day'},
-  {cur:'AUD',tz:SY,easter:-2,n:'Good Friday'},
-  {cur:'AUD',tz:SY,easter:1,n:'Easter Monday'},
-  {cur:'AUD',tz:SY,m:4,d:25,n:'Anzac Day'},
-  {cur:'AUD',tz:SY,m:6,rule:{nth:[1,2]},n:'King Birthday'},
-  {cur:'AUD',tz:SY,m:12,d:25,n:'Christmas Day'},
-  {cur:'AUD',tz:SY,m:12,d:26,n:'Boxing Day'},
-
-  /* New Zealand */
-  {cur:'NZD',tz:NZ,m:1,d:1,n:'New Year Day'},
-  {cur:'NZD',tz:NZ,m:1,d:2,n:'Day After New Year'},
-  {cur:'NZD',tz:NZ,m:2,d:6,n:'Waitangi Day'},
-  {cur:'NZD',tz:NZ,easter:-2,n:'Good Friday'},
-  {cur:'NZD',tz:NZ,easter:1,n:'Easter Monday'},
-  {cur:'NZD',tz:NZ,m:4,d:25,n:'Anzac Day'},
-  {cur:'NZD',tz:NZ,m:6,rule:{nth:[1,1]},n:'King Birthday'},
-  {cur:'NZD',tz:NZ,m:10,rule:{nth:[1,4]},n:'Labour Day'},
-  {cur:'NZD',tz:NZ,m:12,d:25,n:'Christmas Day'},
-  {cur:'NZD',tz:NZ,m:12,d:26,n:'Boxing Day'},
-
-  /* Switzerland */
-  {cur:'CHF',tz:CH,m:1,d:1,n:'New Year Day'},
-  {cur:'CHF',tz:CH,m:1,d:2,n:'Berchtold Day'},
-  {cur:'CHF',tz:CH,easter:-2,n:'Good Friday'},
-  {cur:'CHF',tz:CH,easter:1,n:'Easter Monday'},
-  {cur:'CHF',tz:CH,m:5,d:1,n:'Labour Day'},
-  {cur:'CHF',tz:CH,easter:39,n:'Ascension Day'},
-  {cur:'CHF',tz:CH,easter:50,n:'Whit Monday'},
-  {cur:'CHF',tz:CH,m:8,d:1,n:'Swiss National Day'},
-  {cur:'CHF',tz:CH,m:12,d:25,n:'Christmas Day'},
-  {cur:'CHF',tz:CH,m:12,d:26,n:'St Stephen Day'},
-
-  /* China. Lunar dates shift each year, so the two long weeks are
-     listed for the years we cover rather than computed. */
-  {cur:'CNY',tz:CN,m:1,d:1,n:'New Year Day'},
-  {cur:'CNY',tz:CN,m:5,d:1,n:'Labour Day'},
-  {cur:'CNY',tz:CN,m:10,d:1,n:'National Day, week long'},
-  {cur:'CNY',tz:CN,y:2026,m:2,d:17,n:'Lunar New Year, week long'},
-  {cur:'CNY',tz:CN,y:2027,m:2,d:6,n:'Lunar New Year, week long'},
-  {cur:'CNY',tz:CN,y:2026,m:6,d:19,n:'Dragon Boat Festival'},
-  {cur:'CNY',tz:CN,y:2027,m:6,d:9,n:'Dragon Boat Festival'},
-  {cur:'CNY',tz:CN,y:2026,m:9,d:25,n:'Mid Autumn Festival'},
-  {cur:'CNY',tz:CN,y:2027,m:9,d:15,n:'Mid Autumn Festival'}
-];
-
-function holidayDay(y, m, h){
-  if (h.y && h.y !== y) return null;
-  if (h.easter !== undefined){
-    var e = offsetFromEaster(y, h.easter);
-    return (e.getUTCMonth() === m-1) ? e.getUTCDate() : null;
-  }
-  if (h.m !== m) return null;
-  if (h.d) return h.d;
-  if (h.rule && h.rule.lastMonBefore25){
-    for (var d=24; d>=18; d--){
-      if (new Date(Date.UTC(y, m-1, d)).getUTCDay() === 1) return d;
-    }
-    return null;
-  }
-  if (h.rule) return daysForRule(y, m, h.rule)[0] || null;
-  return null;
-}
-
-/* ---------------------------------------------------------
-   CENTRAL BANK COMMUNICATIONS
-   Minutes, accounts, reports and testimony all run on fixed
-   offsets from the decision, so they generate from a rule the
-   same way the decisions do. These are the scheduled half of
-   what ForexFactory shows as speech rows.
-   --------------------------------------------------------- */
-var CB_COMMS = [
-  /* United States */
-  {cur:'USD',tz:ET,name:'Fed Beige Book',imp:'med',off:-14,from:'fomc',H:14,M:0,
-   note:'Anecdotal economic survey published two weeks before each decision'},
-  {cur:'USD',tz:ET,name:'Fed Chair Testimony',imp:'high',rule:{nth:[3,3],months:[2,7]},H:10,M:0,
-   note:'Semi annual monetary policy report to Congress, two days running'},
-
-  /* Euro area */
-  {cur:'EUR',tz:FR,name:'ECB Monetary Policy Meeting Accounts',imp:'med',off:28,from:'ecb',H:13,M:30,
-   note:'The eurozone equivalent of the Fed minutes'},
-  {cur:'EUR',tz:FR,name:'ECB Economic Bulletin',imp:'low',off:14,from:'ecb',H:10,M:0,note:''},
-
-  /* United Kingdom */
-  {cur:'GBP',tz:LN,name:'BoE Monetary Policy Report',imp:'high',off:0,from:'boe',onlyMonths:[2,5,8,11],H:12,M:0,
-   note:'Quarterly forecasts, published alongside the decision'},
-
-  /* Japan */
-  {cur:'JPY',tz:TK,name:'BoJ Summary of Opinions',imp:'med',off:10,from:'boj',H:8,M:50,
-   note:'Early read on what the board actually argued about'},
-  {cur:'JPY',tz:TK,name:'BoJ Outlook Report',imp:'high',off:0,from:'boj',onlyMonths:[1,4,7,10],H:12,M:0,
-   note:'Quarterly growth and inflation forecasts'},
-  {cur:'JPY',tz:TK,name:'BoJ Monetary Policy Meeting Minutes',imp:'low',off:55,from:'boj',H:8,M:50,note:''},
-
-  /* Australia */
-  {cur:'AUD',tz:SY,name:'RBA Meeting Minutes',imp:'med',off:14,from:'rba',H:11,M:30,
-   note:'Two weeks after the decision, often shifts rate expectations'},
-  {cur:'AUD',tz:SY,name:'RBA Statement on Monetary Policy',imp:'high',off:2,from:'rba',onlyMonths:[2,5,8,11],H:11,M:30,
-   note:'Quarterly forecasts'},
-  {cur:'AUD',tz:SY,name:'RBA Governor Testimony',imp:'med',off:9,from:'rba',onlyMonths:[2,8],H:9,M:30,note:''},
-
-  /* Canada */
-  {cur:'CAD',tz:ET,name:'BoC Summary of Deliberations',imp:'med',off:13,from:'boc',H:13,M:30,
-   note:'Canada version of the minutes'},
-  {cur:'CAD',tz:ET,name:'BoC Monetary Policy Report',imp:'high',off:0,from:'boc',onlyMonths:[1,4,7,10],H:9,M:45,
-   note:'Quarterly forecasts, released with the decision'},
-
-  /* New Zealand */
-  {cur:'NZD',tz:NZ,name:'RBNZ Monetary Policy Statement',imp:'high',off:0,from:'rbnz',onlyMonths:[2,5,8,11],H:14,M:0,
-   note:'Quarterly forecasts and the projected rate track'},
-
-  /* Switzerland */
-  {cur:'CHF',tz:CH,name:'SNB Quarterly Bulletin',imp:'low',rule:{nth:[4,3],months:[3,6,9,12]},H:9,M:30,note:''}
-];
-
-/* base dates each offset is measured from */
-function commsBase(y, m, from){
-  var out = [];
-  if (from === 'fomc'){
-    fomcFor(y).forEach(function(f){ out.push(Date.UTC(y, f.m-1, f.d)); });
-  } else {
-    /* Minutes, accounts and reports hang off a decision, so they can only be
-       as real as the decision. Reading the same published table means a bank
-       with no published dates produces no phantom minutes either. */
-    [y-1, y, y+1].forEach(function(yy){
-      cbDates(from, yy).forEach(function(md){ out.push(Date.UTC(yy, md[0]-1, md[1])); });
+function buildFromSources(j){
+  var series = [], events = [];
+  Object.keys(j).forEach(function(key){
+    if (key.charAt(0) === '_') return;
+    var b = j[key];
+    if (!b || !b.source || !b.name || !Array.isArray(b.dates)) return;   /* no source, no row */
+    var cur = key.split('_')[0];
+    var imp = (b.impact === 'high') ? 'high' : 'med';
+    var tz = b.tz || (b.timeET ? 'America/New_York' : null);
+    var hhmm = b.timeLocal || b.timeET || null;
+    /* A time the source page did not publish is never displayed. */
+    var timeOk = !!(tz && hhmm && b.timeVerified !== false);
+    var agency = agencyFor(b.source);
+    var dates = b.dates.filter(function(s){
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+      var p = s.split('-').map(Number), dt = new Date(Date.UTC(p[0], p[1]-1, p[2]));
+      return dt.getUTCFullYear()===p[0] && dt.getUTCMonth()===p[1]-1 && dt.getUTCDate()===p[2];
+    }).sort();
+    var s = { key:key, name:b.name, cur:cur, imp:imp, agency:agency, src:b.source,
+              readOn:b.readOn || j._readOn || '', dates:dates, tz:tz || 'UTC',
+              lastDate: dates.length ? dates[dates.length-1] : null };
+    series.push(s);
+    var also = (b.alsoReleases && b.alsoReleases.length) ? ('Also out: ' + b.alsoReleases.join(', ')) : '';
+    dates.forEach(function(iso){
+      var p = iso.split('-').map(Number), e;
+      if (timeOk){
+        var hm = hhmm.split(':').map(Number);
+        e = { ts: zonedToUTC(tz, p[0], p[1], p[2], hm[0], hm[1]), allday:false };
+      } else {
+        e = { ts: zonedToUTC(tz || 'UTC', p[0], p[1], p[2], 12, 0), allday:true, timeTbc:true,
+              cy:p[0], cm:p[1], cd:p[2] };
+      }
+      e.cur = cur; e.imp = imp; e.name = b.name; e.note = also; e.est = false;
+      e.series = key; e.agency = agency; e.src = b.source; e.iso = iso; e.readOn = s.readOn;
+      events.push(e);
     });
-  }
+  });
+  SERIES = series;
+  EVENTS = events;
+}
+
+function loadCalendar(){
+  return fetch(CAL_SRC + '?v=' + Math.floor(Date.now()/900000), { cache:'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(function(j){ buildFromSources(j); CAL_ERROR = false; })
+    .catch(function(err){
+      EVENTS = []; SERIES = []; CAL_ERROR = true;
+      try { console.error('[EM calendar] could not load ' + CAL_SRC, err); } catch(e){}
+    });
+}
+
+function rangeEvents(fromMs, toMs){
+  if (!EVENTS) return [];
+  var out = EVENTS.filter(function(e){
+    var t = e.allday ? evDate(e).getTime() : e.ts;
+    return t >= fromMs && t <= toMs;
+  });
+  return out.sort(function(a,b){
+    var da = evDate(a), db = evDate(b);
+    var ka = da.getFullYear()*10000 + (da.getMonth()+1)*100 + da.getDate();
+    var kb = db.getFullYear()*10000 + (db.getMonth()+1)*100 + db.getDate();
+    if (ka !== kb) return ka - kb;
+    var aa = a.allday ? 1 : 0, ab = b.allday ? 1 : 0;   /* timed releases first, date only rows after */
+    if (aa !== ab) return aa - ab;
+    return a.ts - b.ts;
+  });
+}
+
+/* Series with nothing left on their published schedule, plus (for the longer
+   views) series whose published schedule stops before the end of the range.
+   Both are shown, so a gap reads as "the agency has not said yet", not as
+   "nothing is happening". */
+function unpublishedFor(toMs){
+  if (!SERIES) return [];
+  var out = [];
+  SERIES.forEach(function(s){
+    if (CURS[s.cur] === false || !IMPS[s.imp]) return;
+    var today = todayKeyIn(s.tz);
+    var future = s.dates.filter(function(d){ return d >= today; });
+    if (!future.length){ out.push({ s:s, none:true }); return; }
+    /* Only flag a horizon when at least one normal release is missing from the
+       range, judged by the series' own median spacing. A monthly release whose
+       schedule ends nine days before the range does is not a gap. */
+    var last = future[future.length-1], p = last.split('-').map(Number);
+    var gaps = [];
+    for (var i=1;i<s.dates.length;i++){
+      var a = s.dates[i-1].split('-').map(Number), c = s.dates[i].split('-').map(Number);
+      gaps.push((Date.UTC(c[0],c[1]-1,c[2]) - Date.UTC(a[0],a[1]-1,a[2])) / 86400000);
+    }
+    gaps.sort(function(x,y){ return x-y; });
+    var typical = gaps.length ? gaps[Math.floor(gaps.length/2)] : 31;
+    var lastMs = Date.UTC(p[0], p[1]-1, p[2], 23, 59);
+    if (toMs - lastMs > typical * 86400000 * 1.15) out.push({ s:s, none:false, last:last });
+  });
+  out.sort(function(a,b){ return (a.none===b.none) ? a.s.name.localeCompare(b.s.name) : (a.none ? -1 : 1); });
   return out;
 }
 
-function addComms(y, m, out){
-  CB_COMMS.forEach(function(c){
-    if (c.rule){
-      daysForRule(y, m, c.rule).forEach(function(d){
-        out.push(ev(c.tz, y, m, d, c.H, c.M, c.cur, c.imp, c.name, c.note, 1));
-      });
-      return;
-    }
-    commsBase(y, m, c.from).forEach(function(baseMs){
-      var d = new Date(baseMs + c.off*86400000);
-      if (d.getUTCFullYear() !== y || d.getUTCMonth() !== m-1) return;
-      if (c.onlyMonths && c.onlyMonths.indexOf(m) === -1) return;
-      out.push(ev(c.tz, y, m, d.getUTCDate(), c.H, c.M, c.cur, c.imp, c.name, c.note, 1));
-    });
+function renderUnpublished(toMs, showHorizons){
+  var list = unpublishedFor(toMs).filter(function(x){ return x.none || showHorizons; });
+  if (!list.length) return '';
+  var html = '<div class="tl-unpub"><div class="tl-unpub-h">Date not yet published</div>' +
+    '<p class="tl-unpub-p">These releases are real and will happen, but the agency has not published the next date yet. They stay listed here until it does, rather than being hidden or guessed.</p>';
+  list.forEach(function(x){
+    var s = x.s;
+    html += '<div class="tl-unpub-row">' +
+      '<div class="tl-ev-cur">' + esc(s.cur) + '</div>' +
+      '<div><span class="tl-imp ' + s.imp + '"></span></div>' +
+      '<div><div class="tl-ev-name">' + esc(s.name) + '</div>' +
+        '<div class="tl-ev-src">Source: <a href="' + esc(s.src) + '" target="_blank" rel="noopener">' + esc(s.agency) + '</a></div></div>' +
+      '<div class="tl-unpub-when">' + (x.none
+          ? 'date not yet published'
+          : 'published through ' + esc(prettyDate(x.last)) + ', later dates not yet published') + '</div>' +
+    '</div>';
   });
-}
-
-/* resolve a rule to a list of days in the month */
-function daysForRule(y, m, r){
-  if (r.months && r.months.indexOf(m) === -1) return [];
-  if (r.weekly !== undefined){
-    var ds = [];
-    for (var k=1;k<=5;k++){
-      var d = nthWeekdayOfMonth(y, m, r.weekly, k);
-      if (d.getUTCMonth() === m-1) ds.push(d.getUTCDate());
-    }
-    return ds;
-  }
-  if (r.nth) return [ nthWeekdayOfMonth(y, m, r.nth[0], r.nth[1]).getUTCDate() ];
-  /* nth occurrence of a weekday that is not a holiday. The jobs report is the
-     first Friday the agency is actually open, which is why the December 2026
-     report lands on 8 January 2027 and not on New Year's Day. */
-  if (r.nthOpen){
-    var wdW = r.nthOpen[0], want = r.nthOpen[1], seen = 0;
-    for (var dd=1; dd<=31; dd++){
-      var dtO = new Date(Date.UTC(y, m-1, dd));
-      if (dtO.getUTCMonth() !== m-1) break;
-      if (dtO.getUTCDay() !== wdW) continue;
-      if (isHoliday(r.cur || 'USD', y, m, dd)) continue;
-      if (++seen === want) return [dd];
-    }
-    return [];
-  }
-  if (r.last !== undefined) return [ lastWeekdayOfMonth(y, m, r.last).getUTCDate() ];
-  if (r.bd) return [ nthBusinessDay(y, m, r.bd).getUTCDate() ];
-  if (r.lastDay) return [ new Date(Date.UTC(y, m, 0)).getUTCDate() ];
-  if (r.day) return [ r.day ];
-  if (r.fomcMinutes){
-    var out = [];
-    fomcFor(y).forEach(function(f){
-      var dt = new Date(Date.UTC(y, f.m-1, f.d));
-      dt = new Date(dt.getTime() + 21*86400000);
-      if (dt.getUTCFullYear() === y && dt.getUTCMonth() === m-1) out.push(dt.getUTCDate());
-    });
-    return out;
-  }
-  return [];
-}
-
-function buildMonth(y, m){
-  var out = [];
-
-  function addSpec(list){
-    list.forEach(function(s){
-      daysForRule(y, m, s[4]).forEach(function(d){
-        out.push(ev(s[0], y, m, d, s[5], s[6], s[1], s[2], s[3], s[7]||'', s[8]));
-      });
-    });
-  }
-  addSpec(SPEC);
-  addSpec(SPEC_Q);
-
-  /* central bank decisions, from the published tables only */
-  CB.forEach(function(c){
-    cbDates(c.bank, y).forEach(function(md){
-      if (md[0] !== m) return;
-      var d = md[1];
-      out.push(ev(c.tz, y, m, d, c.H, c.M, c.cur, c.imp, c.name, c.note, 0));
-      (c.extra||[]).forEach(function(x){
-        out.push(ev(c.tz, y, m, d, x.H, x.M, c.cur, x.imp, x.name, x.note, 0));
-      });
-    });
-  });
-
-  /* the Fed runs on its own published calendar, so it overrides any rule */
-  fomcFor(y).forEach(function(f){
-    if (f.m !== m) return;
-    out.push(ev(ET,y,m,f.d,14,0,'USD','high','FOMC Rate Decision', f.sep ? 'Decision plus updated projections' : 'Interest rate decision'));
-    out.push(ev(ET,y,m,f.d,14,30,'USD','high','Fed Press Conference','Where the real volatility usually shows up'));
-  });
-  /* CPI dates come from the Bureau of Labor Statistics, so these are exact and
-     replace the generated estimate for that month */
-  var CPI_Y = CPI_BY_YEAR[y];
-  if (CPI_Y && CPI_Y[m]){
-    out = out.filter(function(e){ return !/^(Consumer Price Index|Core CPI)/.test(e.name) || e.cur !== 'USD'; });
-    out.push(ev(ET,y,m,CPI_Y[m],8,30,'USD','high','Consumer Price Index m/m','Headline inflation, the Fed reacts to this'));
-    out.push(ev(ET,y,m,CPI_Y[m],8,30,'USD','high','Core CPI m/m','Strips food and energy, the number that matters most'));
-    out.push(ev(ET,y,m,CPI_Y[m],8,30,'USD','med','Consumer Price Index y/y',''));
-  }
-
-  addComms(y, m, out);
-
-  /* speeches and other ad hoc appearances, loaded from speeches.json if present */
-  if (SPEECHES.length){
-    SPEECHES.forEach(function(e){
-      var d = new Date(e.ts);
-      if (d.getFullYear() === y && d.getMonth() === m-1) out.push(e);
-    });
-  }
-
-  /* bank holidays, resolved in date order so substitute days can step over
-     each other, which is what Christmas and Boxing Day do on a weekend year */
-  var taken = {};
-  HOLIDAYS.map(function(h){ return { h:h, d:holidayDay(y, m, h) }; })
-    .filter(function(r){ return r.d; })
-    .sort(function(a,b){ return a.d - b.d; })
-    .forEach(function(r){
-      var obs = observedDate(r.h.cur, y, m, r.d, taken);
-      if (!obs) return;                     /* falls on a weekend with no substitute */
-      var k = obs.cur + '|' + obs.y + '|' + obs.m + '|' + obs.d;
-      taken[k] = 1;
-      var moved = (obs.y !== y || obs.m !== m || obs.d !== r.d);
-      /* a bank holiday is a calendar date, not an instant, so it carries its own
-         y/m/d and the renderer pins it to that date in the visitor's own clock.
-         ts is midday UTC purely so range filtering and past/future still work. */
-      out.push({ ts: Date.UTC(obs.y, obs.m-1, obs.d, 12, 0), cur:r.h.cur, imp:'hol',
-                 name:'Bank Holiday, ' + r.h.n + (moved ? ' observed' : ''),
-                 note:'Markets closed, thin liquidity in this currency all day',
-                 est:false, holiday:true, allday:true, cy:obs.y, cm:obs.m, cd:obs.d });
-    });
-
-  return out;
-}
-
-/* ---------------------------------------------------------
-   WEEKEND OBSERVANCE
-   Markets are already shut on a Saturday, so a holiday landing
-   there is either moved to a weekday the exchange actually
-   closes for, or it is not worth a row at all.
-     USD  Saturday closes the Friday before, Sunday the Monday after
-     GBP CAD AUD NZD  take a substitute weekday after the holiday
-     JPY  substitutes only for a Sunday
-     EUR CHF CNY  no substitute, the day simply falls in the weekend
-   --------------------------------------------------------- */
-var SUB_FORWARD = { GBP:1, CAD:1, AUD:1, NZD:1 };
-
-function shiftDate(y, m, d, delta){
-  var t = new Date(Date.UTC(y, m-1, d + delta));
-  return { y:t.getUTCFullYear(), m:t.getUTCMonth()+1, d:t.getUTCDate() };
-}
-
-function observedDate(cur, y, m, d, taken){
-  var wd = new Date(Date.UTC(y, m-1, d)).getUTCDay();
-  if (wd !== 0 && wd !== 6) return { cur:cur, y:y, m:m, d:d };
-
-  var o;
-  if (cur === 'USD'){
-    o = shiftDate(y, m, d, wd === 6 ? -1 : 1);
-  } else if (SUB_FORWARD[cur]){
-    o = shiftDate(y, m, d, wd === 6 ? 2 : 1);
-    /* step past a weekday another holiday already claimed */
-    for (var guard = 0; guard < 6; guard++){
-      var wd2 = new Date(Date.UTC(o.y, o.m-1, o.d)).getUTCDay();
-      if (wd2 !== 0 && wd2 !== 6 && !taken[cur+'|'+o.y+'|'+o.m+'|'+o.d]) break;
-      o = shiftDate(o.y, o.m, o.d, 1);
-    }
-  } else if (cur === 'JPY' && wd === 0){
-    o = shiftDate(y, m, d, 1);
-  } else {
-    return null;
-  }
-  o.cur = cur;
-  return o;
+  return html + '</div>';
 }
 
 var WHY = {
@@ -1909,39 +1360,9 @@ function whyFor(name){
   return null;
 }
 
-var CAL_CACHE = {};
-function monthEvents(y, m){
-  var k = y+'-'+m;
-  if (!CAL_CACHE[k]) CAL_CACHE[k] = buildMonth(y, m);
-  return CAL_CACHE[k];
-}
-
-function rangeEvents(fromMs, toMs){
-  var out = [], d = new Date(fromMs - 86400000*32);
-  var y = d.getFullYear(), m = d.getMonth()+1;
-  /* one month of slack either side, because a substitute bank holiday can be
-     generated by one month and land in the next, or the one before */
-  var end = new Date(toMs + 86400000*32), guard = 0;
-  while ((y < end.getFullYear() || (y === end.getFullYear() && m <= end.getMonth()+1)) && guard++ < 40){
-    monthEvents(y, m).forEach(function(e){
-      /* an all day row is judged on its own calendar date so it cannot fall out of
-         range for visitors far east or west of UTC */
-      var t = e.allday ? evDate(e).getTime() : e.ts;
-      if (t >= fromMs && t <= toMs) out.push(e);
-    });
-    m++; if (m > 12){ m = 1; y++; }
-  }
-  /* chronological, but an all day row, meaning a bank holiday, sits at the top of
-     its own day rather than in the middle of whatever session it converts into */
-  return out.sort(function(a,b){
-    var da = evDate(a), db = evDate(b);
-    var ka = da.getFullYear()*10000 + (da.getMonth()+1)*100 + da.getDate();
-    var kb = db.getFullYear()*10000 + (db.getMonth()+1)*100 + db.getDate();
-    if (ka !== kb) return ka - kb;
-    var aa = a.allday ? 0 : 1, ab = b.allday ? 0 : 1;
-    if (aa !== ab) return aa - ab;
-    return a.ts - b.ts;
-  });
+function whyForEv(e){
+  var k = WHY_BY_SERIES[e.series];
+  return (k && WHY[k]) ? WHY[k] : null;
 }
 
 /* the date a row belongs to in the visitor's own clock. A timed release converts
@@ -1953,11 +1374,8 @@ function evDate(e){
 
 /* ---- calendar rendering ---- */
 
-/* The economic calendar is finished but held back while the layout is reworked.
-   Everything below still exists and still works. Flipping this to true and
-   removing the coming soon panel plus the display:none on #tl-cal-shell brings
-   the whole calendar and the next high impact card back exactly as they were. */
-var NEWS_LIVE = false;   /* see tl-rebuild panel below */
+/* Live. Every row comes from calendar-sources.json (see loadCalendar). */
+var NEWS_LIVE = true;
 
 var VIEW = 'week';
 var IMPS = { high:true, med:true, low:true, hol:true }, SAVED_IMPS = null;
@@ -1967,6 +1385,9 @@ var MONNAMES = ['January','February','March','April','May','June','July','August
 function renderCal(){
   if (!document.getElementById('tl-cal')) return;
   if (!NEWS_LIVE) return;
+  var box0 = document.getElementById('tl-cal');
+  if (EVENTS === null){ box0.innerHTML = '<div class="tl-empty"><b>Loading the calendar</b>Reading the published agency schedules.</div>'; return; }
+  if (CAL_ERROR){ box0.innerHTML = '<div class="tl-empty"><b>The calendar could not load</b>Nothing is shown rather than a guess. Refresh the page to try again.</div>'; return; }
   var now = new Date();
   var from, to, groupBy = 'day', dayRolled = false;
 
@@ -1985,9 +1406,9 @@ function renderCal(){
     from = new Date(now); from.setHours(0,0,0,0);
     to = new Date(now.getFullYear(), now.getMonth()+1, 0, 23,59,59,999);
   } else {
-    /* rest of this year, from today forward */
+    /* the next twelve months, from today forward */
     from = new Date(now); from.setHours(0,0,0,0);
-    to = new Date(now.getFullYear(), 11, 31, 23,59,59,999);
+    to = new Date(from.getFullYear()+1, from.getMonth(), from.getDate(), 23,59,59,999);
     groupBy = 'month';
   }
 
@@ -2006,7 +1427,8 @@ function renderCal(){
     var fix = (VIEW === 'year')
       ? 'Turn a tier back on, or add a currency.'
       : 'Turn a tier back on, add a currency, or widen the range above.';
-    box.innerHTML = rolledNote + '<div class="tl-empty"><b>Nothing scheduled</b>No releases match your filters for this period. ' + fix + '</div>';
+    box.innerHTML = rolledNote + '<div class="tl-empty"><b>Nothing scheduled</b>No published releases match your filters for this period. ' + fix + '</div>' +
+      renderUnpublished(to.getTime(), VIEW === 'month' || VIEW === 'year');
     return;
   }
 
@@ -2044,10 +1466,10 @@ function renderCal(){
       : (e.ts < now.getTime());
     var timeStr = (groupBy === 'month')
       ? (MONNAMES[d.getMonth()].slice(0,3)+' '+pad(d.getDate()))
-      : (e.allday ? '<span class="tl-allday">all day</span>'
+      : (e.timeTbc ? '<span class="tl-allday" title="The agency published the date but not the time">time tbc</span>'
                   : (pad(d.getHours())+':'+pad(d.getMinutes())));
 
-    var info = whyFor(e.name);
+    var info = whyForEv(e);
     var rid = 'r' + (ROW_ID++);
 
     html += '<div class="tl-ev '+(past?'past ':'')+(e.holiday?'hol-row ':'')+(info?'has':'')+'" '+(info?'data-row="'+rid+'" data-name="'+esc(e.name)+'" data-cur="'+esc(e.cur)+'" data-imp="'+e.imp+'"':'')+'>'+
@@ -2055,7 +1477,8 @@ function renderCal(){
       '<div class="tl-ev-cur">'+esc(e.cur)+'</div>'+
       '<div><span class="tl-imp '+e.imp+'"></span></div>'+
       '<div><div class="tl-ev-name">'+esc(e.name)+(e.est?' <span class="tl-est">est</span>':'')+'</div>'+
-        (e.note?'<div class="tl-ev-note">'+esc(e.note)+'</div>':'')+'</div>'+
+        (e.note?'<div class="tl-ev-note">'+esc(e.note)+'</div>':'')+
+        '<div class="tl-ev-src">Source: <a href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc(e.agency)+'</a></div></div>'+
       '<div class="tl-chev">'+(info?'▶':'')+'</div>'+
     '</div>';
 
@@ -2067,10 +1490,12 @@ function renderCal(){
           '<div class="tl-rx down"><div class="tl-rx-h">▼ Comes in lower</div><p>'+info.down+'</p></div>'+
         '</div>'+
         '<div class="tl-watch"><b>What to watch</b>'+info.watch+'</div>'+
+        '<div class="tl-srcline">Date read from <a href="'+esc(e.src)+'" target="_blank" rel="noopener">'+esc(e.agency)+'</a>'+(e.readOn?' on '+esc(prettyDate(e.readOn)):'')+(e.timeTbc?'. The agency has not published a release time, so none is shown.':'.')+'</div>'+
       '</div></div>';
     }
   });
   html += '</div>';
+  html += renderUnpublished(to.getTime(), VIEW === 'month' || VIEW === 'year');
   box.innerHTML = html;
 }
 
@@ -2130,7 +1555,7 @@ function syncChips(){
 /* ---- currency filter ---- */
 var CUR_LIST = [
   ['USD','US Dollar'], ['EUR','Euro'], ['GBP','Pound'], ['JPY','Yen'],
-  ['AUD','Aussie'], ['NZD','Kiwi'], ['CAD','Loonie'], ['CHF','Franc'], ['CNY','Yuan']
+  ['AUD','Aussie'], ['NZD','Kiwi'], ['CAD','Loonie'], ['CHF','Franc']
 ];
 var CURS = {};
 CUR_LIST.forEach(function(c){ CURS[c[0]] = true; });
@@ -2220,6 +1645,7 @@ document.addEventListener('click', function(){
 
 /* expand and collapse the explainer under a row */
 (document.getElementById('tl-cal')||{addEventListener:function(){}}).addEventListener('click', function(e){
+  if (e.target.closest('a')) return;
   var row = e.target.closest('.tl-ev'); if (!row) return;
   var id = row.getAttribute('data-row'); if (!id) return;
   var panel = document.getElementById(id); if (!panel) return;
@@ -2249,7 +1675,7 @@ var NEXT_EV = null, NEXT_SCANNED = 0;
 function findNextHigh(now){
   var evs = rangeEvents(now, now + 14*86400000);
   for (var i=0;i<evs.length;i++){
-    if (evs[i].imp === 'high' && evs[i].ts > now) return evs[i];
+    if (evs[i].imp === 'high' && !evs[i].allday && evs[i].ts > now) return evs[i];
   }
   return null;
 }
@@ -2286,7 +1712,8 @@ function renderNext(){
 
   var left = NEXT_EV.ts - now;
   card.className = 'tl-next' + (left < 3600000 ? ' soon' : '');
-  evEl.innerHTML = '<span class="cur">' + esc(NEXT_EV.cur) + '</span>' + esc(NEXT_EV.name);
+  evEl.innerHTML = '<span class="cur">' + esc(NEXT_EV.cur) + '</span>' + esc(NEXT_EV.name) +
+    '<span class="tl-next-src">' + esc(NEXT_EV.agency) + '</span>';
   cEl.textContent = countdownText(left);
 
   var d = new Date(NEXT_EV.ts);
@@ -2304,11 +1731,10 @@ window.addEventListener('resize', function(){ renderLive(); renderCal(); });
 
 if (NEWS_LIVE){
   renderCal();
-  renderNext();
-  loadSpeeches().then(function(n){
-    if (n){ CAL_CACHE = {}; renderCal(); NEXT_EV = null; renderNext(); }
+  loadCalendar().then(function(){
+    NEXT_EV = null; renderCal(); renderNext();
+    setInterval(renderNext, 1000);
   });
-  setInterval(renderNext, 1000);
 }
 
 EM.buildFooter();

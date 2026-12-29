@@ -35,6 +35,7 @@
     { key: 'news',      href: 'news.html',      label: 'News',      icon: 'news',      tab: true },
     { key: 'creators',  href: 'creators.html',  label: 'Creators',  icon: 'creators',  tab: true },
     { key: 'resources', href: 'resources.html', label: 'Resources', icon: 'resources' },
+    { key: 'plan',      href: 'plan.html',      label: 'Trading Plan', icon: 'today' },
     { key: 'about',     href: 'about.html',     label: 'About',     icon: 'about' }
   ];
 
