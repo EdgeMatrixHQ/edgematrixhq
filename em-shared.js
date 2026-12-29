@@ -632,7 +632,6 @@ const EM = {
             <h5>Platform</h5>
             <ul>
               <li><a href="sessions.html">Sessions</a></li>
-              <li><a href="news.html">News</a></li>
               <li><a href="creators.html">Creators</a></li>
               <li><a href="resources.html">Resources</a></li>
             </ul>

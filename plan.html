@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<title>Free Trading Plan Builder: Write Your First Plan in 10 Steps | EdgeMatrix</title>
-<meta name="description" content="Never written a trading plan? Answer ten plain-English questions and get a ten-line plan you can tick off before every trade. Free."/>
+<title>Free Trading Plan Builder: Write Your Trading Plan in 10 Minutes | EdgeMatrix</title>
+<meta name="description" content="Answer plain-English questions about your style, risk and confluences, and get a clean one-page trading plan you can print, save, and check before every trade. Free."/>
 <link rel="canonical" href="https://edgematrixhq.com/plan.html"/>
 <meta name="robots" content="index, follow"/>
 <meta name="theme-color" content="#0A0A0C"/>
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="EdgeMatrix"/>
 <meta property="og:url" content="https://edgematrixhq.com/plan.html"/>
 <meta property="og:title" content="Free Trading Plan Builder | EdgeMatrix"/>
-<meta property="og:description" content="Ten plain-English questions. One ten-line trading plan you check before every trade."/>
+<meta property="og:description" content="Your style, your risk, your confluences. One clean page you check before every trade."/>
 <meta property="og:image" content="https://edgematrixhq.com/og-image.png"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png"/>
@@ -26,100 +26,131 @@
 </script>
 
 <style>
-.pb-wrap{max-width:860px;margin:0 auto;padding:0 26px}
-@media(max-width:700px){.pb-wrap{padding:0 18px}}
-.pb-hero{padding:62px 0 30px}
-.pb-eyebrow{font-size:11.5px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:#D42B40;margin-bottom:14px}
-.pb-hero h1{font-size:clamp(31px,4.6vw,46px);line-height:1.08;letter-spacing:-1.4px;font-weight:800;color:#E8E8EC}
-.pb-hero h1 em{font-style:normal;color:#888899}
-.pb-hero p{margin-top:16px;max-width:600px;font-size:16.5px;color:#C8C8D2;line-height:1.7}
-.pb-facts{display:flex;flex-wrap:wrap;gap:18px;margin-top:20px;font-size:13px;color:#888899}
-.pb-facts span::before{content:'> ';color:#A61E2E;font-weight:700}
+.pb{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:54px 28px 70px}
+@media(max-width:700px){.pb{padding:30px 16px 56px}}
+.pb a{color:inherit}
+.pb-hero h1{font-size:clamp(32px,4.6vw,48px);line-height:1.06;letter-spacing:-1.4px;font-weight:700;color:#F0F0F4}
+.pb-hero p{margin-top:16px;max-width:36em;font-size:16.5px;color:#B8B8C6;line-height:1.7}
+.pb-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px;font-size:13.5px;color:#888899}
+.pb-facts span{display:inline-flex;align-items:center;gap:8px}
+.pb-facts span::before{content:'';width:6px;height:6px;border-radius:50%;background:#D42B40}
 
-.pb-card{background:rgba(20,20,24,.86);border:1px solid #26262E;border-radius:14px;padding:30px 32px;margin-bottom:60px}
-@media(max-width:700px){.pb-card{padding:22px 18px}}
+.card{margin-top:34px;background:rgba(15,15,18,.92);border:1px solid rgba(166,30,46,.22);border-radius:12px;padding:30px 32px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+@media(max-width:700px){.card{padding:22px 18px}}
 
-.pb-progress{display:flex;gap:5px;margin-bottom:22px}
-.pb-progress i{flex:1;height:4px;border-radius:2px;background:#26262E;transition:background .2s}
-.pb-progress i.done{background:#A61E2E}
-.pb-progress i.now{background:#D42B40}
-.pb-stepno{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#888899;margin-bottom:10px}
-.pb-q{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.6px;color:#E8E8EC;line-height:1.2}
-.pb-why{margin-top:12px;font-size:15px;color:#A8A8B6;line-height:1.7;max-width:640px}
-.pb-why b{color:#E8E8EC}
-.pb-term{margin-top:12px;font-size:13px;color:#888899;line-height:1.6;border-left:2px solid #A61E2E;padding:4px 0 4px 12px}
-.pb-term b{color:#C8C8D2}
+/* progress */
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.prog .bar{flex:1;height:4px;border-radius:2px;background:#202027;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:linear-gradient(90deg,#A61E2E,#D42B40);transition:width .25s}
+.prog .of{font-family:'Space Mono',monospace;font-size:12px;color:#888899;white-space:nowrap}
+.sec-name{font-size:13px;color:#D42B40;font-weight:600;margin-bottom:6px}
+.q{font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.5px;color:#F0F0F4;line-height:1.2}
+.why{margin-top:10px;font-size:15px;color:#A8A8B8;line-height:1.7;max-width:40em}
+.why b{color:#E8E8EC}
 
-.pb-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.pb-opt{background:#141418;border:1px solid #2E2E38;color:#C8C8D2;border-radius:999px;padding:9px 15px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .15s}
-.pb-opt:hover{border-color:#555566;color:#fff}
-.pb-opt.on{background:rgba(166,30,46,.16);border-color:#D42B40;color:#fff}
+.field{margin-top:22px}
+.field > label{display:block;font-size:14px;font-weight:600;color:#E8E8EC;margin-bottom:8px}
+.field .opt{font-weight:400;color:#77778A}
+.field textarea,.field input[type=text],.field input[type=number],.field select{width:100%;box-sizing:border-box;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:13px 14px;color:#F0F0F4;font:inherit;font-size:15.5px;line-height:1.5}
+.field textarea{min-height:92px;resize:vertical}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#888899 50%),linear-gradient(135deg,#888899 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+.field textarea:focus,.field input:focus,.field select:focus{outline:none;border-color:#D42B40;background:rgba(255,255,255,.05)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+@media(max-width:620px){.row2,.row3{grid-template-columns:1fr}}
+.hint{margin-top:7px;font-size:12.5px;color:#77778A;line-height:1.5}
 
-.pb-linewrap{margin-top:22px}
-.pb-linelbl{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#888899;margin-bottom:8px;display:flex;justify-content:space-between}
-.pb-linelbl .cnt{font-family:'Space Mono',monospace;letter-spacing:0;text-transform:none;font-weight:400}
-.pb-linelbl .cnt.over{color:#D42B40}
-.pb-line{width:100%;box-sizing:border-box;background:#0E0E11;border:1px solid #2E2E38;border-radius:10px;padding:14px 16px;font-size:17px;color:#fff;font-family:'Space Mono',monospace}
-.pb-line:focus{outline:none;border-color:#D42B40}
-.pb-hint{margin-top:8px;font-size:12.5px;color:#666677;line-height:1.5}
-.pb-err{margin-top:8px;font-size:13px;color:#E5626F;min-height:1px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.chip{background:#141418;border:1px solid #2A2A33;color:#C8C8D4;border-radius:999px;padding:7px 13px;font:inherit;font-size:13.5px;cursor:pointer}
+.chip:hover{border-color:#555566;color:#fff}
+.chip.on{background:rgba(166,30,46,.2);border-color:#D42B40;color:#fff}
+.chips-lbl{margin-top:12px;font-size:12.5px;color:#77778A}
 
-.pb-nav{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:12px}
-.pb-back{background:none;border:none;color:#888899;font-size:14px;cursor:pointer;font-family:inherit;padding:10px 0}
-.pb-back:hover{color:#fff}
-.pb-back[disabled]{visibility:hidden}
+/* confluence list */
+.clist{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.clist li{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center}
+.clist .n{font-family:'Space Mono',monospace;font-size:13px;color:#D42B40;text-align:right}
+.clist input{width:100%;box-sizing:border-box;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:11px 12px;color:#F0F0F4;font:inherit;font-size:15px}
+.clist input:focus{outline:none;border-color:#D42B40}
+.x{background:none;border:none;color:#77778A;font-size:20px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:6px}
+.x:hover{color:#FF6B7A;background:rgba(255,255,255,.04)}
+.add{margin-top:10px;background:none;border:1px dashed #3A3A46;color:#C8C8D4;border-radius:8px;padding:10px 14px;font:inherit;font-size:14px;cursor:pointer;width:100%}
+.add:hover{border-color:#D42B40;color:#fff}
+.add[disabled]{opacity:.4;cursor:default}
 
-.pb-list{list-style:none;margin:20px 0 0;padding:0;counter-reset:pl}
-.pb-list li{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.06)}
-.pb-list li::before{counter-increment:pl;content:counter(pl);font-family:'Space Mono',monospace;font-size:13px;color:#D42B40;font-weight:700}
-.pb-list .txt{font-family:'Space Mono',monospace;font-size:15px;color:#E8E8EC;word-break:break-word}
-.pb-list .slot{display:block;font-family:inherit;font-size:11px;color:#666677;margin-bottom:2px;letter-spacing:.3px}
-.pb-mini{background:#141418;border:1px solid #2E2E38;color:#C8C8D2;border-radius:7px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.pb-mini:hover{border-color:#555566;color:#fff}
-.pb-mini.ok{border-color:#2E8B57;color:#5FD08F}
+.err{margin-top:10px;font-size:13.5px;color:#FF6B7A;min-height:1px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.back{background:none;border:none;color:#888899;font:inherit;font-size:14px;cursor:pointer;padding:10px 0}
+.back:hover{color:#fff}
+.back[disabled]{visibility:hidden}
+.skip{background:none;border:none;color:#888899;font:inherit;font-size:14px;cursor:pointer;margin-right:14px}
+.skip:hover{color:#fff}
 
-.pb-gate{margin-top:26px;border:1px solid rgba(166,30,46,.35);border-radius:12px;padding:24px;background:linear-gradient(180deg,#121216,#0D0D10)}
-.pb-gate h3{font-size:20px;font-weight:800;color:#E8E8EC;letter-spacing:-.4px}
-.pb-gate p{margin-top:8px;font-size:14px;color:#A8A8B6;line-height:1.65}
-.pb-gate .row{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:16px}
-@media(max-width:620px){.pb-gate .row{grid-template-columns:1fr}}
-.pb-gate .fine{font-size:12px;color:#666677;margin-top:12px}
-.pb-gate .fine a{color:#888899}
-.pb-blur{filter:blur(5px);user-select:none;pointer-events:none;opacity:.55}
+/* gate */
+.gate h3{font-size:22px;font-weight:700;color:#F0F0F4}
+.gate p{margin-top:8px;color:#A8A8B8;font-size:15px;line-height:1.65}
+.gate .fine{font-size:12.5px;color:#77778A;margin-top:12px}
 
-.pb-steps{margin-top:28px;counter-reset:hs}
-.pb-steps h3{font-size:19px;font-weight:800;color:#E8E8EC;margin-bottom:6px}
-.pb-steps ol{margin:10px 0 0;padding-left:20px;color:#C8C8D2;font-size:14.5px;line-height:1.75}
-.pb-steps li{margin-bottom:6px}
-.pb-steps b{color:#fff}
-.pb-score{margin-top:22px;padding:18px 20px;border-radius:10px;background:#101013;border:1px solid #26262E;font-size:14px;color:#A8A8B6;line-height:1.7}
-.pb-score b{color:#E8E8EC}
-.pb-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.pb-disc{margin-top:24px;font-size:12px;color:#555566;line-height:1.6}
-.pb-disc a{color:#777788}
+/* ===== the plan sheet ===== */
+.sheet{margin-top:34px;background:#101014;color:#E8E8EC;border:1px solid rgba(166,30,46,.35);border-top:3px solid #D42B40;border-radius:10px;padding:40px 44px 34px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+@media(max-width:700px){.sheet{padding:26px 20px}}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sheet-head h2{font-size:clamp(26px,3.6vw,34px);font-weight:700;letter-spacing:-.8px;line-height:1.1;color:#F4F4F7}
+.sheet-head .meta{font-family:'Space Mono',monospace;font-size:11.5px;color:#888899;text-align:right;line-height:1.6}
+.sheet-style{margin-top:18px;font-size:17px;line-height:1.6;color:#C8C8D4}
+.sheet-style b{color:#F4F4F7}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;margin-top:10px}
+@media(max-width:700px){.sgrid{grid-template-columns:1fr}}
+.sblock{padding:18px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.sblock.full{grid-column:1/-1}
+.sblock h4{font-size:13px;font-weight:700;color:#FF5C6E;margin-bottom:10px}
+.sblock p{font-size:15px;line-height:1.6;color:#D8D8E0;white-space:pre-wrap}
+.sblock .empty{color:#666677;font-style:italic}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:15px;margin:0}
+.kv dt{color:#888899}
+.kv dd{margin:0;font-weight:600;color:#F0F0F4}
+.conf{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 28px}
+@media(max-width:620px){.conf{grid-template-columns:1fr}}
+.conf li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:#F0F0F4}
+.conf li::before{content:'';flex:none;width:16px;height:16px;margin-top:2px;border:1.5px solid #D42B40;border-radius:4px}
+.rules{margin:0;padding-left:20px;font-size:15px;line-height:1.65;color:#D8D8E0}
+.sheet-foot{margin-top:22px;font-size:14px;color:#A8A8B8;line-height:1.6;font-weight:600}
+
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.prohow{margin-top:26px;padding:22px 24px;border:1px solid rgba(166,30,46,.25);border-radius:10px;background:rgba(15,15,18,.9)}
+.prohow h3{font-size:18px;color:#F0F0F4}
+.prohow p,.prohow li{font-size:14.5px;color:#B8B8C6;line-height:1.7}
+.prohow ol{margin:10px 0 0;padding-left:20px}
+.prohow b{color:#F0F0F4}
+.disc{margin-top:22px;font-size:12px;color:#666677;line-height:1.6}
+.disc a{color:#888899}
+.ok{color:#5FD08F !important;border-color:#2E8B57 !important}
+
+@media print{
+  body *{visibility:hidden !important}
+  .sheet,.sheet *{visibility:visible !important}
+  .sheet{position:absolute;left:0;top:0;width:100%;margin:0;box-shadow:none;border-radius:0;padding:24px;background:#fff !important;color:#111 !important;border:none !important}
+  .sheet *{color:#111 !important;border-color:#ccc !important}
+  .sheet .sblock h4{color:#A61E2E !important}
+  .conf li::before{border-color:#111 !important}
+  #ems-bg{display:none !important}
+}
 </style>
 </head>
 <body>
 <script src="em-shared.js?v=20261004a"></script>
 <script>EM.injectGlobalStyles();</script>
 
-<header class="pb-hero">
-  <div class="pb-wrap">
-    <div class="pb-eyebrow">Free tool</div>
-    <h1>Build your trading plan.<br/><em>Ten questions. Ten lines.</em></h1>
-    <p>A trading plan is a short list of things that must be true before you enter a trade. If one is not true, you skip it. That is the whole idea. Answer ten plain-English questions and you will have yours, written as ten yes or no checks you can run before every trade.</p>
-    <div class="pb-facts"><span>About 5 minutes</span><span>No experience needed</span><span>Free</span></div>
-  </div>
-</header>
+<div class="pb">
+  <header class="pb-hero">
+    <h1>Build your trading plan.</h1>
+    <p>A trading plan is a one-page rulebook: how you trade, what you need to see before you enter, and how much you will risk. Answer the questions in your own words and you get a clean plan you can print, save, and check before every trade.</p>
+    <div class="pb-facts"><span>About 10 minutes</span><span>No experience needed</span><span>Free</span></div>
+  </header>
 
-<main class="pb-wrap">
-  <div class="pb-card" id="pb-card">
-    <!-- filled by script -->
-    <noscript><p style="color:#C8C8D2">This builder needs JavaScript switched on.</p></noscript>
-  </div>
-</main>
+  <div id="app"><noscript><p class="card">This builder needs JavaScript switched on.</p></noscript></div>
+</div>
 
-<!-- Brevo submissions post into this hidden frame so the visitor never leaves the page. -->
 <iframe name="pb-brevo-sink" id="pb-brevo-sink" title="" style="display:none" aria-hidden="true" tabindex="-1"></iframe>
 
 <script src="em-shell.js?v=20261004a"></script>
@@ -129,247 +160,354 @@
 (function(){
 /* =========================================================
    TRADING PLAN BUILDER
-   Output is ten lines, one per "Confluence N Label" input in
-   EdgeMatrix Pro (edgematrix_pro.pine, inputs c1_label to
-   c10_label). Pro scores every filled line equally and shows
-   the label in its on-chart table, so each line must be a
-   short yes or no check.
-   Saved in this browser only. No account.
+   Questions with free-text answers and optional quick picks.
+   The result is a structured one-page plan. The confluences
+   also copy into EdgeMatrix Pro's "Confluence 1-10 Label"
+   inputs. Saved in this browser only, no account.
    ========================================================= */
 
-/* Brevo form. Same form as free.html, which lands contacts in
-   list #3, Edge Matrix Subscribers. To send plan builder leads
-   to their own list, make a new form in Brevo and swap this URL. */
+/* Same Brevo form as free.html (list #3, Edge Matrix Subscribers).
+   For a separate plan-builder list, make a new Brevo form and swap this URL. */
 var BREVO_FORM_ACTION = 'https://0b81c5db.sibforms.com/serve/MUIFAFBKG8R4bnmnCzYjayRyIuMUW48Vq3VC-I9NqVASnf8eoQc0tpE_Y6b_DfS_8Q9oV5D7oIJUOovhYOnjxUSrsDiL2r3Cg8fxJoYWfbcEX-rcX3z_G41c7kPQWrbWLPVva7ndPR3SKsjJe4tIzUbqalFpj9FYcBLo1CaOIyGtM_Y9K8xqst0KwnNSYj15QyX9LxVJxYtE3c1gsQ==';
+var STORE = 'em_plan_builder_v2';
+var MAX_CONF = 10, PRO_LEN = 32;
 
-var MAX = 32;   /* keeps a line readable in Pro's on-chart panel */
-var STORE = 'em_plan_builder_v1';
-
-var STEPS = [
-  { q:'What will you trade?',
-    why:'Pick one or two markets and stick to them. Every market moves in its own way, and you learn its habits much faster when you watch the same chart every day. <b>If a great looking trade shows up somewhere else, you skip it.</b>',
-    term:'<b>Market</b> means the thing you are trading, like a currency pair (EURUSD), gold (XAUUSD) or a stock index (NAS100).',
-    opts:[['EURUSD','Only trade EURUSD'],['GBPUSD','Only trade GBPUSD'],['Gold (XAUUSD)','Only trade XAUUSD'],['NAS100','Only trade NAS100'],['US30','Only trade US30'],['NQ / MNQ futures','Only trade NQ or MNQ'],['ES / MES futures','Only trade ES or MES']],
-    hint:'Trading two? Try "Only EURUSD or GBPUSD".' },
-  { q:'When will you trade?',
-    why:'Markets are busiest at certain hours, and quiet hours produce fake moves. Choose one window that fits your life and only trade inside it. <b>Outside your window, the answer is no.</b>',
-    term:'<b>Session</b> means the hours one big financial centre is open. London opens at 8am UK time, New York at 8am New York time. The overlap is when both are open.',
-    opts:[['London session','Inside London session'],['New York session','Inside New York session'],['London and New York overlap','Inside London/NY overlap'],['Asia session','Inside Asia session']],
-    hint:'Our free <a href="sessions.html">Sessions page</a> shows when each one opens on your clock.' },
-  { q:'What about big news?',
-    why:'Some economic reports, like US jobs or inflation numbers, can move price wildly in seconds. Beginners usually do best by simply staying out around them. <b>Check the calendar before you trade.</b>',
-    term:'<b>High impact news</b> means a scheduled report that often causes a big, fast move. Our <a href="news.html">News page</a> lists them on your clock.',
-    opts:[['Stay out 15 minutes either side','No big news within 15 min'],['Stay out 30 minutes either side','No big news within 30 min'],['Stay out 60 minutes either side','No big news within 60 min']],
-    hint:'' },
-  { q:'Which way is the bigger picture moving?',
-    why:'Before you zoom in, zoom out. If the bigger chart is going up, look for buys. If it is going down, look for sells. <b>Trading with the bigger trend is like swimming with the current.</b>',
-    term:'<b>Timeframe</b> means how much time one candle on your chart covers. On the 4 hour (4H) chart, each candle is 4 hours.',
-    opts:[['1 hour chart','Trade with the 1H trend'],['4 hour chart','Trade with the 4H trend'],['Daily chart','Trade with the Daily trend']],
-    hint:'Not sure? The 4 hour chart is a common starting point.' },
-  { q:'What do you need to see before you get in?',
-    why:'This is your setup: the picture on the chart that tells you a trade might be ready. Pick <b>one</b> to start. Most beginners lose money by taking a different kind of trade every day.',
-    term:'Not sure what these are yet? Pick the one you have heard of most and keep learning that one. You can change your plan any time.',
-    opts:[['Pullback to support or resistance','Pullback to a key level'],['Break of structure','Break of structure'],['Liquidity sweep','Liquidity sweep first'],['Fair value gap','Price taps a fair value gap'],['Moving average bounce','Bounce off moving average']],
-    hint:'Write your own if you already have a setup you like.' },
-  { q:'What tells you "now"?',
-    why:'Your setup says a trade might be coming. Your entry signal says it is time. Wait for a candle to <b>close</b> before acting, because a candle can change a lot before it finishes.',
-    term:'<b>Candle close</b> means the moment a candle finishes and its final shape is fixed.',
-    opts:[['A 1 minute candle closes my way','1m candle closed my way'],['A 5 minute candle closes my way','5m candle closed my way'],['A 15 minute candle closes my way','15m candle closed my way']],
-    hint:'' },
-  { q:'Where does your stop loss go?',
-    why:'A stop loss closes your trade automatically if you are wrong, so one bad trade can never become a disaster. <b>Decide where it goes before you enter, every time.</b>',
-    term:'<b>Stop loss</b> is an order that gets you out at a set price to cap your loss.',
-    opts:[['Just past the last swing high or low','Stop set past last swing'],['Just past the setup candle','Stop set past setup candle'],['A fixed distance I always use','Stop set at my fixed distance']],
-    hint:'' },
-  { q:'How much will you risk on one trade?',
-    why:'This is the most important line on the list. Losing streaks happen to every trader. Risking a small slice of your account on each trade means a streak hurts but does not end you.',
-    term:'<b>Risk</b> is how much you lose if your stop loss is hit. 1% of a $5,000 account is $50.',
-    opts:[['0.5% of my account','Risk 0.5% or less'],['1% of my account','Risk 1% or less'],['2% of my account','Risk 2% or less']],
-    hint:'Many traders never go above 1% while learning. EdgeMatrix Pro works out the position size for you.' },
-  { q:'Is the reward worth the risk?',
-    why:'Only take trades where you stand to win more than you could lose. If you aim to make at least twice your risk, you can be wrong more often than right and still come out ahead.',
-    term:'<b>R</b> is short for your risk. <b>2R</b> means the target is twice as far as your stop. Risk $50 to make $100.',
-    opts:[['At least 1.5 times my risk','Target is at least 1.5R'],['At least 2 times my risk','Target is at least 2R'],['At least 3 times my risk','Target is at least 3R']],
-    hint:'' },
-  { q:'When do you stop for the day?',
-    why:'Tired or frustrated traders make the worst decisions, often right after a loss. Set a daily limit now, while you are calm, so you do not have to decide later when you are not.',
-    term:'<b>Revenge trading</b> means jumping back in to win back a loss. It is the fastest way to turn one loss into five.',
-    opts:[['After 2 trades','Under 2 trades taken today'],['After 3 trades','Under 3 trades taken today'],['After 2 losses in a row','Not 2 losses in a row today'],['When I hit my daily loss limit','Daily loss limit not hit']],
-    hint:'"Under 3 trades taken today" means this would be your 1st, 2nd or 3rd. Never the 4th.' }
-];
-
-/* ---- state, kept in this browser only ---- */
-var S = { step:0, lines:new Array(10).fill(''), picks:new Array(10).fill(-1), unlocked:false };
+var BLANK = {
+  style:'', styleNote:'', markets:'', sessions:'', hours:'',
+  biasTf:'', entryTf:'', conf:['','',''], entry:'', stop:'', target:'', rr:'',
+  riskType:'percent', riskPer:'', dailyLoss:'', maxTrades:'', news:'', rules:'', name:''
+};
+var S = { step:0, a:JSON.parse(JSON.stringify(BLANK)), unlocked:false };
 try {
   var raw = localStorage.getItem(STORE);
   if (raw){ var p = JSON.parse(raw);
-    if (p && Array.isArray(p.lines) && p.lines.length === 10){ S.lines = p.lines.map(String); }
-    if (p && Array.isArray(p.picks) && p.picks.length === 10){ S.picks = p.picks; }
-    if (p && typeof p.step === 'number' && p.step >= 0 && p.step <= 10){ S.step = p.step; }
-    if (p && p.unlocked === true){ S.unlocked = true; }
+    if (p && p.a && typeof p.a === 'object'){ for (var k in BLANK) if (k in p.a) S.a[k] = p.a[k]; }
+    if (!Array.isArray(S.a.conf) || !S.a.conf.length) S.a.conf = ['','',''];
+    if (p && typeof p.step === 'number') S.step = Math.max(0, Math.min(p.step, 10));
+    if (p && p.unlocked === true) S.unlocked = true;
   }
 } catch(e){}
 function save(){ try { localStorage.setItem(STORE, JSON.stringify(S)); } catch(e){} }
-function track(n, params){ try { if (typeof gtag === 'function') gtag('event', n, params || {}); } catch(e){} }
+function track(n, o){ try { if (typeof gtag === 'function') gtag('event', n, o || {}); } catch(e){} }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function clean(s){ return String(s||'').replace(/\s+/g,' ').trim(); }
+function t(s){ return String(s||'').trim(); }
+function confs(){ return S.a.conf.map(t).filter(Boolean); }
 
-var card = document.getElementById('pb-card');
+/* Each step: section name, question, why it matters, fields, and whether it can be skipped. */
+var STEPS = [
+  { sec:'Your style', q:'What kind of trader are you?',
+    why:'Your style decides everything else: how long you hold, which charts you use, and how many trades you take. <b>Pick the one that fits your life right now</b>, not the one that sounds most exciting.',
+    fields:[
+      { type:'pick', key:'style', label:'Trading style', options:['Scalper (minutes)','Day trader (in and out the same day)','Swing trader (days to weeks)'] },
+      { type:'text', key:'styleNote', label:'In your own words', optional:true, ph:'e.g. I trade the New York open on NQ and look for one clean setup a day.' }
+    ], need:['style'] },
+  { sec:'Your markets', q:'What will you trade, and when?',
+    why:'Pick one or two markets and learn them well. Then pick a time window. <b>Outside that window, you do not trade.</b> Quiet hours produce fake moves.',
+    fields:[
+      { type:'text', key:'markets', label:'Markets', ph:'e.g. NQ and MNQ futures', small:true, picks:['NQ / MNQ','ES / MES','Gold (XAUUSD)','EURUSD','GBPUSD','US30','NAS100'] },
+      { type:'text', key:'sessions', label:'Sessions', ph:'e.g. New York open', small:true, picks:['London','New York','London and New York overlap','Asia'] },
+      { type:'text', key:'hours', label:'My trading hours', optional:true, ph:'e.g. 9:30 to 11:30 AM New York time', small:true }
+    ], need:['markets'] },
+  { sec:'Your charts', q:'Which timeframes do you use?',
+    why:'Most traders read direction on a bigger chart, then time the entry on a smaller one. <b>A 4 hour chart means each candle is 4 hours.</b>',
+    fields:[
+      { type:'select', key:'biasTf', label:'For direction (the bigger picture)', options:['','Daily','4 hour','1 hour','15 minute'] },
+      { type:'select', key:'entryTf', label:'For entries', options:['','15 minute','5 minute','3 minute','1 minute'] }
+    ], need:[] },
+  { sec:'Your confluences', q:'What do you need to see before you take a trade?',
+    why:'These are your confluences: the things that must all be true before you enter. <b>Write one per line.</b> If a setup is missing one, you skip it. Keep each one short and checkable with a yes or no.',
+    fields:[ { type:'conf' } ], need:['conf'] },
+  { sec:'Your entry', q:'What tells you to get in?',
+    why:'Your confluences say a trade might be coming. Your entry trigger says <b>now</b>. Be specific enough that two people would agree it happened.',
+    fields:[ { type:'text', key:'entry', label:'Entry trigger', ph:'e.g. A 5 minute candle closes back above the level after the sweep.', picks:['A candle closes in my direction','Break and retest of the level','Rejection wick at the level','Break of structure on my entry timeframe'] } ], need:['entry'] },
+  { sec:'Your exits', q:'Where do your stop and target go?',
+    why:'Decide both before you enter, every time. <b>A stop loss caps the damage when you are wrong.</b> The target is where you take profit.',
+    fields:[
+      { type:'text', key:'stop', label:'Stop loss goes', ph:'e.g. Just past the swing low that formed the setup.', small:true, picks:['Past the last swing high or low','Past the setup candle','A fixed distance I always use'] },
+      { type:'text', key:'target', label:'Take profit at', ph:'e.g. The next session high or low.', small:true, picks:['The next key level','A fixed 2R','Previous day high or low'] },
+      { type:'select', key:'rr', label:'Minimum reward for the risk', options:['','1:1.5','1:2','1:3','No minimum'], hint:'1:2 means you aim to make twice what you risk.' }
+    ], need:['stop'] },
+  { sec:'Your risk', q:'How much will you risk?',
+    why:'This is the most important part of the plan. Every trader has losing streaks. <b>Small, fixed risk per trade is what keeps a losing streak from ending your account.</b>',
+    fields:[ { type:'risk' } ], need:['riskPer'] },
+  { sec:'News', q:'What do you do around big news?',
+    why:'Reports like US jobs and inflation can move price hard in seconds. Most new traders do best by stepping aside. TradingView has a free economic calendar built in that lists them.',
+    fields:[ { type:'pick', key:'news', label:'My news rule', options:['No trades 15 minutes either side','No trades 30 minutes either side','No trades 60 minutes either side','I trade the news on purpose'] } ], need:[] },
+  { sec:'Your rules', q:'What rules will you never break?',
+    why:'The rules that protect you from yourself: after losses, when tired, when bored. <b>Write the ones you know you need.</b> One per line.',
+    fields:[ { type:'text', key:'rules', label:'Personal rules', optional:true, ph:'One per line, e.g.\nStop for the day after 2 losses in a row\nNo moving my stop further away\nNo trading when I am tired or angry', tall:true,
+      picks:['Stop for the day after 2 losses in a row','Never move my stop further away','No trading when tired or angry','No revenge trades','Done for the day after hitting my target'], append:true } ], need:[] }
+];
+var LAST = STEPS.length;   /* index of the result screen */
 
-function progress(){
-  var h = '<div class="pb-progress" aria-hidden="true">';
-  for (var i=0;i<10;i++) h += '<i class="' + (i < S.step ? 'done' : (i === S.step ? 'now' : '')) + '"></i>';
-  return h + '</div>';
+var app = document.getElementById('app');
+
+function field(f){
+  var a = S.a, h = '';
+  if (f.type === 'pick'){
+    h += '<div class="field"><label>' + esc(f.label) + '</label><div class="chips" role="group">' +
+      f.options.map(function(o){ return '<button type="button" class="chip' + (a[f.key] === o ? ' on' : '') + '" data-pick="' + f.key + '" data-v="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') +
+      '</div></div>';
+  } else if (f.type === 'text'){
+    var tag = f.small ? 'input' : 'textarea';
+    h += '<div class="field"><label for="f_' + f.key + '">' + esc(f.label) + (f.optional ? ' <span class="opt">(optional)</span>' : '') + '</label>' +
+      (tag === 'input'
+        ? '<input type="text" id="f_' + f.key + '" data-k="' + f.key + '" value="' + esc(a[f.key]) + '" placeholder="' + esc(f.ph || '') + '" maxlength="160"/>'
+        : '<textarea id="f_' + f.key + '" data-k="' + f.key + '" placeholder="' + esc(f.ph || '') + '" maxlength="900"' + (f.tall ? ' style="min-height:140px"' : '') + '>' + esc(a[f.key]) + '</textarea>');
+    if (f.picks){
+      h += '<div class="chips-lbl">Quick picks (tap to add)</div><div class="chips">' +
+        f.picks.map(function(o){ return '<button type="button" class="chip" data-add="' + f.key + '" data-v="' + esc(o) + '"' + (f.append ? ' data-lines="1"' : '') + '>' + esc(o) + '</button>'; }).join('') + '</div>';
+    }
+    h += '</div>';
+  } else if (f.type === 'select'){
+    h += '<div class="field"><label for="f_' + f.key + '">' + esc(f.label) + '</label><select id="f_' + f.key + '" data-k="' + f.key + '">' +
+      f.options.map(function(o){ return '<option value="' + esc(o) + '"' + (a[f.key] === o ? ' selected' : '') + '>' + (o ? esc(o) : 'Choose one') + '</option>'; }).join('') +
+      '</select>' + (f.hint ? '<div class="hint">' + esc(f.hint) + '</div>' : '') + '</div>';
+  } else if (f.type === 'conf'){
+    h += '<div class="field"><label>My confluences</label><ol class="clist" id="clist">' +
+      a.conf.map(function(c, i){
+        return '<li><span class="n">' + (i+1) + '</span><input type="text" data-ci="' + i + '" value="' + esc(c) + '" maxlength="60" placeholder="' +
+          esc(['e.g. Trading with the 4H trend','e.g. Liquidity sweep first','e.g. Inside my session','e.g. Break of structure','e.g. Price at a key level'][i] || 'Another confluence') + '" aria-label="Confluence ' + (i+1) + '"/>' +
+          '<button type="button" class="x" data-del="' + i + '" aria-label="Remove confluence ' + (i+1) + '">&times;</button></li>';
+      }).join('') + '</ol>' +
+      '<button type="button" class="add" id="addc"' + (a.conf.length >= MAX_CONF ? ' disabled' : '') + '>+ Add a confluence (' + a.conf.length + ' of ' + MAX_CONF + ')</button>' +
+      '<div class="chips-lbl">Quick picks (tap to add)</div><div class="chips">' +
+      ['With the higher timeframe trend','Liquidity sweep first','Break of structure','Price at a key level','Inside my session','Fair value gap','Pullback to the 50% level','No big news soon'].map(function(o){
+        return '<button type="button" class="chip" data-conf="' + esc(o) + '">' + esc(o) + '</button>'; }).join('') + '</div>' +
+      '<div class="hint">Keep each one under ' + PRO_LEN + ' characters if you want it to fit on EdgeMatrix Pro\'s checklist panel.</div></div>';
+  } else if (f.type === 'risk'){
+    h += '<div class="field"><label>Risk per trade</label><div class="chips" role="group">' +
+      '<button type="button" class="chip' + (a.riskType === 'percent' ? ' on' : '') + '" data-rt="percent">% of my account</button>' +
+      '<button type="button" class="chip' + (a.riskType === 'dollars' ? ' on' : '') + '" data-rt="dollars">A dollar amount</button></div>' +
+      '<div class="row3" style="margin-top:12px">' +
+        '<div><input type="text" inputmode="decimal" data-k="riskPer" value="' + esc(a.riskPer) + '" placeholder="' + (a.riskType === 'percent' ? 'e.g. 1' : 'e.g. 100') + '" aria-label="Risk per trade"/><div class="hint">' + (a.riskType === 'percent' ? 'Percent per trade' : 'Dollars per trade') + '</div></div>' +
+        '<div><input type="text" inputmode="decimal" data-k="dailyLoss" value="' + esc(a.dailyLoss) + '" placeholder="' + (a.riskType === 'percent' ? 'e.g. 3' : 'e.g. 300') + '" aria-label="Maximum loss per day"/><div class="hint">Max loss per day, then stop</div></div>' +
+        '<div><input type="text" inputmode="numeric" data-k="maxTrades" value="' + esc(a.maxTrades) + '" placeholder="e.g. 3" aria-label="Maximum trades per day"/><div class="hint">Max trades per day</div></div>' +
+      '</div><div class="hint" style="margin-top:12px">New traders often keep risk at 1% or less. Risking 1% of a $5,000 account means losing $50 if your stop is hit.</div></div>';
+  }
+  return h;
 }
 
 function renderStep(){
-  var i = S.step, st = STEPS[i];
-  var h = progress() +
-    '<div class="pb-stepno">Question ' + (i+1) + ' of 10</div>' +
-    '<h2 class="pb-q">' + st.q + '</h2>' +
-    '<p class="pb-why">' + st.why + '</p>' +
-    (st.term ? '<div class="pb-term">' + st.term + '</div>' : '') +
-    '<div class="pb-opts" role="group" aria-label="Choices">' +
-      st.opts.map(function(o, k){
-        return '<button type="button" class="pb-opt' + (S.picks[i] === k ? ' on' : '') + '" data-k="' + k + '">' + esc(o[0]) + '</button>';
-      }).join('') +
-      '<button type="button" class="pb-opt' + (S.picks[i] === 99 ? ' on' : '') + '" data-k="99">Write my own</button>' +
-    '</div>' +
-    '<div class="pb-linewrap">' +
-      '<div class="pb-linelbl"><label for="pb-line">Line ' + (i+1) + ' of your plan</label><span class="cnt" id="pb-cnt"></span></div>' +
-      '<input id="pb-line" class="pb-line" type="text" maxlength="' + (MAX+20) + '" autocomplete="off" placeholder="Pick a choice above, or type your own" value="' + esc(S.lines[i]) + '"/>' +
-      '<div class="pb-hint">' + (st.hint ? st.hint + ' ' : '') + 'Write it so the answer is yes or no.</div>' +
-      '<div class="pb-err" id="pb-err" role="alert"></div>' +
-    '</div>' +
-    '<div class="pb-nav">' +
-      '<button type="button" class="pb-back" id="pb-back"' + (i === 0 ? ' disabled' : '') + '>&larr; Back</button>' +
-      '<button type="button" class="em-btn em-btn-primary" id="pb-next">' + (i === 9 ? 'See my plan &rarr;' : 'Next &rarr;') + '</button>' +
-    '</div>';
-  card.innerHTML = h;
-  var inp = document.getElementById('pb-line');
-  updCount();
-  inp.addEventListener('input', function(){ S.lines[i] = inp.value; if (S.picks[i] !== 99 && S.picks[i] >= 0 && inp.value !== st.opts[S.picks[i]][1]) S.picks[i] = 99; syncPicks(); updCount(); save(); });
-  inp.addEventListener('keydown', function(e){ if (e.key === 'Enter') next(); });
-  card.querySelectorAll('.pb-opt').forEach(function(b){
+  var st = STEPS[S.step], pct = Math.round(S.step / LAST * 100);
+  if (st.sec === 'Your confluences'){   /* always show at least three boxes to fill */
+    while (S.a.conf.length < 3) S.a.conf.push('');
+  }
+  var canSkip = !st.need.length;
+  app.innerHTML = '<section class="card" aria-live="polite">' +
+    '<div class="prog"><div class="bar"><i style="width:' + pct + '%"></i></div><div class="of">Step ' + (S.step+1) + ' of ' + LAST + '</div></div>' +
+    '<div class="sec-name">' + esc(st.sec) + '</div><h2 class="q">' + esc(st.q) + '</h2><p class="why">' + st.why + '</p>' +
+    st.fields.map(field).join('') +
+    '<div class="err" id="err" role="alert"></div>' +
+    '<div class="nav"><button type="button" class="back" id="back"' + (S.step === 0 ? ' disabled' : '') + '>&larr; Back</button>' +
+    '<div>' + (canSkip ? '<button type="button" class="skip" id="skip">Skip</button>' : '') +
+    '<button type="button" class="em-btn em-btn-primary" id="next">' + (S.step === LAST-1 ? 'See my plan' : 'Next') + '</button></div></div></section>';
+  wire();
+}
+
+function wire(){
+  var a = S.a;
+  app.querySelectorAll('[data-k]').forEach(function(el){
+    el.addEventListener('input', function(){ a[el.getAttribute('data-k')] = el.value; save(); });
+    el.addEventListener('change', function(){ a[el.getAttribute('data-k')] = el.value; save(); });
+  });
+  app.querySelectorAll('[data-pick]').forEach(function(b){
+    b.addEventListener('click', function(){ a[b.getAttribute('data-pick')] = b.getAttribute('data-v'); save(); renderStep(); });
+  });
+  app.querySelectorAll('[data-add]').forEach(function(b){
     b.addEventListener('click', function(){
-      var k = +b.getAttribute('data-k');
-      S.picks[i] = k;
-      if (k !== 99){ S.lines[i] = st.opts[k][1]; inp.value = S.lines[i]; }
-      else { inp.focus(); inp.select(); }
-      syncPicks(); updCount(); save();
-      document.getElementById('pb-err').textContent = '';
+      var k = b.getAttribute('data-add'), v = b.getAttribute('data-v'), cur = t(a[k]);
+      if (b.getAttribute('data-lines')) a[k] = cur ? (cur.split('\n').indexOf(v) >= 0 ? cur : cur + '\n' + v) : v;
+      else if (k === 'entry' || k === 'stop' || k === 'target') a[k] = v;
+      else a[k] = cur ? (cur.toLowerCase().indexOf(v.toLowerCase()) >= 0 ? cur : cur + ', ' + v) : v;
+      save(); renderStep();
+      var el = document.getElementById('f_' + k); if (el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
     });
   });
-  document.getElementById('pb-back').addEventListener('click', function(){ if (S.step > 0){ S.step--; save(); renderStep(); } });
-  document.getElementById('pb-next').addEventListener('click', next);
+  app.querySelectorAll('[data-rt]').forEach(function(b){
+    b.addEventListener('click', function(){ a.riskType = b.getAttribute('data-rt'); save(); renderStep(); });
+  });
+  app.querySelectorAll('[data-ci]').forEach(function(el){
+    el.addEventListener('input', function(){ a.conf[+el.getAttribute('data-ci')] = el.value; save(); });
+    el.addEventListener('keydown', function(e){ if (e.key === 'Enter'){ e.preventDefault(); addConf(''); } });
+  });
+  app.querySelectorAll('[data-del]').forEach(function(b){
+    b.addEventListener('click', function(){ a.conf.splice(+b.getAttribute('data-del'), 1); if (!a.conf.length) a.conf = ['']; save(); renderStep(); });
+  });
+  app.querySelectorAll('[data-conf]').forEach(function(b){
+    b.addEventListener('click', function(){ addConf(b.getAttribute('data-conf')); });
+  });
+  var addc = document.getElementById('addc'); if (addc) addc.addEventListener('click', function(){ addConf(''); });
+  document.getElementById('back').addEventListener('click', function(){ if (S.step > 0){ S.step--; save(); renderStep(); } });
+  var sk = document.getElementById('skip'); if (sk) sk.addEventListener('click', function(){ go(); });
+  document.getElementById('next').addEventListener('click', next);
 }
-function syncPicks(){
-  card.querySelectorAll('.pb-opt').forEach(function(b){ b.classList.toggle('on', +b.getAttribute('data-k') === S.picks[S.step]); });
-}
-function updCount(){
-  var n = clean(S.lines[S.step]).length, el = document.getElementById('pb-cnt');
-  if (!el) return;
-  el.textContent = n + ' / ' + MAX;
-  el.classList.toggle('over', n > MAX);
+function addConf(v){
+  var a = S.a;
+  if (v && a.conf.map(function(x){ return t(x).toLowerCase(); }).indexOf(v.toLowerCase()) >= 0) return;
+  var empty = a.conf.findIndex(function(x){ return !t(x); });
+  if (v && empty >= 0) a.conf[empty] = v;
+  else if (a.conf.length < MAX_CONF) a.conf.push(v);
+  else { document.getElementById('err').textContent = 'That is 10 confluences, the most Pro can hold. Remove one to add another.'; return; }
+  save(); renderStep();
+  if (!v){ var ins = app.querySelectorAll('[data-ci]'); ins[ins.length-1].focus(); }
 }
 function next(){
-  var v = clean(S.lines[S.step]), err = document.getElementById('pb-err');
-  if (!v){ err.textContent = 'Pick a choice above, or type your own line.'; return; }
-  if (v.length > MAX){ err.textContent = 'Keep it to ' + MAX + ' characters so it fits on your chart. Try shorter words.'; return; }
-  S.lines[S.step] = v;
+  var st = STEPS[S.step], err = document.getElementById('err'), a = S.a;
+  for (var i=0;i<st.need.length;i++){
+    var k = st.need[i];
+    if (k === 'conf' && !confs().length){ err.textContent = 'Add at least one confluence. Most plans have three to six.'; return; }
+    if (k === 'riskPer'){
+      var n = parseFloat(String(a.riskPer).replace(/[^0-9.]/g,''));
+      if (!n){ err.textContent = 'Add how much you will risk per trade. It is the one line every plan needs.'; return; }
+      if (a.riskType === 'percent' && n > 10){ err.textContent = 'That is over 10% of your account on one trade. Check the number, and consider something much smaller.'; return; }
+      continue;
+    }
+    if (k !== 'conf' && !t(a[k])){ err.textContent = 'Answer this one in your own words, or tap a quick pick.'; return; }
+  }
   track('plan_step', { step: S.step + 1 });
+  go();
+}
+function go(){
+  if (STEPS[S.step] && STEPS[S.step].sec === 'Your confluences'){
+    S.a.conf = S.a.conf.filter(function(x){ return t(x); });   /* drop blank rows when leaving the step */
+  }
   S.step++;
-  if (S.step === 10) track('plan_completed', {});
-  save();
-  S.step === 10 ? renderDone() : renderStep();
-  window.scrollTo({ top: card.getBoundingClientRect().top + window.scrollY - 90, behavior:'smooth' });
+  if (S.step === LAST) track('plan_completed', {});
+  save(); render();
+  window.scrollTo({ top: app.getBoundingClientRect().top + window.scrollY - 90, behavior:'smooth' });
 }
 
-function listHTML(withCopy){
-  return '<ol class="pb-list">' + S.lines.map(function(l, i){
-    return '<li><div class="txt"><span class="slot">Confluence ' + (i+1) + ' Label</span>' + esc(l) + '</div>' +
-      (withCopy ? '<button type="button" class="pb-mini" data-copy="' + i + '">Copy</button>' : '<span></span>') + '</li>';
-  }).join('') + '</ol>';
+/* ---------- the plan sheet ---------- */
+function money(v){ var n = parseFloat(String(v).replace(/[^0-9.]/g,'')); return n ? n.toLocaleString(undefined,{maximumFractionDigits:2}) : ''; }
+function riskText(v){ var m = money(v); if (!m) return ''; return S.a.riskType === 'percent' ? m + '% of my account' : '$' + m; }
+function block(title, body, full){
+  return '<div class="sblock' + (full ? ' full' : '') + '"><h4>' + esc(title) + '</h4>' + (body || '<p class="empty">Not set yet</p>') + '</div>';
+}
+function para(s){ return t(s) ? '<p>' + esc(t(s)) + '</p>' : ''; }
+function sheetHTML(){
+  var a = S.a, c = confs(), name = t(a.name);
+  var styleLine = a.style ? 'I am a <b>' + esc(a.style.replace(/ \(.*\)$/,'').toLowerCase()) + '</b>' + (t(a.markets) ? ' trading <b>' + esc(t(a.markets)) + '</b>' : '') + (t(a.sessions) ? ' during the <b>' + esc(t(a.sessions)) + '</b> session' : '') + '.' : '';
+  var when = '<dl class="kv">' + (t(a.sessions) ? '<dt>Sessions</dt><dd>' + esc(t(a.sessions)) + '</dd>' : '') + (t(a.hours) ? '<dt>Hours</dt><dd>' + esc(t(a.hours)) + '</dd>' : '') +
+    (a.biasTf ? '<dt>Direction</dt><dd>' + esc(a.biasTf) + ' chart</dd>' : '') + (a.entryTf ? '<dt>Entries</dt><dd>' + esc(a.entryTf) + ' chart</dd>' : '') + '</dl>';
+  var hasWhen = t(a.sessions) || t(a.hours) || a.biasTf || a.entryTf;
+  var risk = '<dl class="kv">' + (riskText(a.riskPer) ? '<dt>Per trade</dt><dd>' + esc(riskText(a.riskPer)) + '</dd>' : '') +
+    (riskText(a.dailyLoss) ? '<dt>Daily max loss</dt><dd>' + esc(riskText(a.dailyLoss)) + ', then I stop</dd>' : '') +
+    (money(a.maxTrades) ? '<dt>Max trades</dt><dd>' + esc(money(a.maxTrades)) + ' per day</dd>' : '') + '</dl>';
+  var exits = '<dl class="kv">' + (t(a.stop) ? '<dt>Stop</dt><dd>' + esc(t(a.stop)) + '</dd>' : '') + (t(a.target) ? '<dt>Target</dt><dd>' + esc(t(a.target)) + '</dd>' : '') +
+    (a.rr && a.rr !== 'No minimum' ? '<dt>Minimum</dt><dd>' + esc(a.rr) + ' reward to risk</dd>' : '') + '</dl>';
+  var rules = t(a.rules) ? '<ul class="rules">' + t(a.rules).split('\n').map(t).filter(Boolean).map(function(r){ return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' : '';
+  var d = new Date();
+  return '<article class="sheet" id="sheet">' +
+    '<div class="sheet-head"><h2>' + (name ? esc(name) + '\'s trading plan' : 'My trading plan') + '</h2>' +
+      '<div class="meta">EdgeMatrix<br>' + d.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}) + '</div></div>' +
+    (styleLine ? '<p class="sheet-style">' + styleLine + (t(a.styleNote) ? ' ' + esc(t(a.styleNote)) : '') + '</p>' : '') +
+    '<div class="sgrid">' +
+      block('Before I enter, all of these must be true', c.length ? '<ul class="conf">' + c.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '', true) +
+      block('When I trade', hasWhen ? when : '') +
+      block('My risk', riskText(a.riskPer) ? risk : '') +
+      block('My entry', para(a.entry)) +
+      block('My exits', (t(a.stop) || t(a.target)) ? exits : '') +
+      block('News', a.news ? '<p>' + esc(a.news) + '.</p>' : '') +
+      block('Rules I never break', rules) +
+    '</div>' +
+    '<p class="sheet-foot">If any line on this page is not true, I do not take the trade.</p>' +
+  '</article>';
 }
 
-function renderDone(){
-  var h = '<div class="pb-stepno">Your plan is ready</div>' +
-    '<h2 class="pb-q">Ten lines. Check every one before you trade.</h2>';
+function planText(){
+  var a = S.a, L = [], c = confs();
+  L.push((t(a.name) ? t(a.name) + "'s trading plan" : 'My trading plan'));
+  if (a.style) L.push('Style: ' + a.style + (t(a.styleNote) ? '. ' + t(a.styleNote) : ''));
+  if (t(a.markets)) L.push('Markets: ' + t(a.markets));
+  if (t(a.sessions)) L.push('Sessions: ' + t(a.sessions) + (t(a.hours) ? ' (' + t(a.hours) + ')' : ''));
+  if (a.biasTf || a.entryTf) L.push('Timeframes: ' + [a.biasTf && a.biasTf + ' for direction', a.entryTf && a.entryTf + ' for entries'].filter(Boolean).join(', '));
+  if (c.length){ L.push('', 'Before I enter, all of these must be true:'); c.forEach(function(x){ L.push('[ ] ' + x); }); }
+  if (t(a.entry)) L.push('', 'Entry: ' + t(a.entry));
+  if (t(a.stop)) L.push('Stop: ' + t(a.stop));
+  if (t(a.target)) L.push('Target: ' + t(a.target));
+  if (a.rr && a.rr !== 'No minimum') L.push('Minimum reward to risk: ' + a.rr);
+  if (riskText(a.riskPer)) L.push('', 'Risk per trade: ' + riskText(a.riskPer));
+  if (riskText(a.dailyLoss)) L.push('Daily max loss: ' + riskText(a.dailyLoss) + ', then I stop');
+  if (money(a.maxTrades)) L.push('Max trades per day: ' + money(a.maxTrades));
+  if (a.news) L.push('News: ' + a.news);
+  if (t(a.rules)){ L.push('', 'Rules I never break:'); t(a.rules).split('\n').map(t).filter(Boolean).forEach(function(r){ L.push('- ' + r); }); }
+  return L.join('\n');
+}
+
+function renderResult(){
   if (!S.unlocked){
-    h += '<p class="pb-why">Here is a preview. Enter your email to unlock the full plan, ready to copy.</p>' +
-      '<div class="pb-blur" aria-hidden="true">' + listHTML(false) + '</div>' +
-      '<form class="pb-gate" id="pb-gate" action="' + BREVO_FORM_ACTION + '" method="POST" target="pb-brevo-sink" novalidate>' +
-        '<h3>Unlock your plan</h3>' +
-        '<p>You will also get free trading emails from EdgeMatrix: plain, practical, and easy to leave. Unsubscribe any time.</p>' +
-        '<div class="row">' +
-          '<input class="em-input" type="text" name="FIRSTNAME" id="pb-fn" placeholder="First name" autocomplete="given-name" required/>' +
-          '<input class="em-input" type="email" name="EMAIL" id="pb-em" placeholder="you@email.com" autocomplete="email" required/>' +
-        '</div>' +
-        '<div class="pb-err" id="pb-gerr" role="alert"></div>' +
-        '<button type="submit" class="em-btn em-btn-primary" id="pb-unlock" style="margin-top:14px">Unlock my plan &rarr;</button>' +
+    app.innerHTML = '<section class="card gate">' +
+      '<div class="prog"><div class="bar"><i style="width:100%"></i></div><div class="of">Done</div></div>' +
+      '<h3>Your plan is ready. Where should we send updates?</h3>' +
+      '<p>Enter your name and email to open your plan. You will also get free trading emails from EdgeMatrix. Unsubscribe any time.</p>' +
+      '<form id="gate" action="' + BREVO_FORM_ACTION + '" method="POST" target="pb-brevo-sink" novalidate>' +
+        '<div class="row2" style="margin-top:16px">' +
+          '<div class="field" style="margin-top:0"><label for="gfn">First name</label><input type="text" id="gfn" name="FIRSTNAME" autocomplete="given-name" value="' + esc(S.a.name) + '"/></div>' +
+          '<div class="field" style="margin-top:0"><label for="gem">Email</label><input type="text" inputmode="email" id="gem" name="EMAIL" autocomplete="email"/></div>' +
+        '</div><div class="err" id="gerr" role="alert"></div>' +
+        '<button type="submit" class="em-btn em-btn-primary" id="unlock" style="margin-top:14px">Open my plan</button>' +
         '<div class="fine">No spam. We never sell your data. <a href="privacy.html">Privacy policy</a>.</div>' +
       '</form>' +
-      '<div class="pb-nav"><button type="button" class="pb-back" id="pb-edit">&larr; Change an answer</button><span></span></div>';
-    card.innerHTML = h;
-    document.getElementById('pb-edit').addEventListener('click', function(){ S.step = 9; save(); renderStep(); });
-    document.getElementById('pb-gate').addEventListener('submit', onGate);
+      '<div class="nav"><button type="button" class="back" id="edit">&larr; Change an answer</button><span></span></div></section>';
+    document.getElementById('edit').addEventListener('click', function(){ S.step = LAST - 1; save(); render(); });
+    document.getElementById('gate').addEventListener('submit', onGate);
     return;
   }
-  h += '<p class="pb-why">Your plan is saved in this browser. Copy it into EdgeMatrix Pro so it sits on every chart and scores every trade for you, or write it on a sticky note by your screen. Either way, if a line is not true, you do not take the trade.</p>' +
-    listHTML(true) +
-    '<div class="pb-cta"><button type="button" class="em-btn em-btn-primary" id="pb-copyall">Copy all 10 lines</button>' +
-      '<button type="button" class="em-btn em-btn-ghost" id="pb-restart">Start over</button>' +
-      '<button type="button" class="em-btn em-btn-ghost" id="pb-edit2">Change an answer</button></div>' +
-    '<div class="pb-steps"><h3>Put it on your chart with EdgeMatrix Pro</h3>' +
-      '<ol>' +
-        '<li>Add <b>EdgeMatrix Pro</b> to your chart on TradingView.</li>' +
-        '<li>Open its settings (double-click the checklist panel, or click the gear next to the indicator name) and go to the <b>Inputs</b> tab.</li>' +
-        '<li>Find the <b>Confluences</b> section. Paste line 1 into <b>Confluence 1 Label</b>, line 2 into <b>Confluence 2 Label</b>, and so on to 10. Use the Copy button next to each line.</li>' +
-        '<li>Click <b>Defaults</b> at the bottom of the settings window, then <b>Save as default</b>, so your plan loads on every chart.</li>' +
-      '</ol></div>' +
-    '<div class="pb-score"><b>How the score works.</b> Pro gives each line equal weight, so with ten lines each one is worth 10 points. Tick a line when it is true for the trade in front of you and the trade score updates live. The score turns green at 80 and above, orange from 60, and red below that. A simple rule many traders use: no 100, no trade.</div>' +
-    '<div class="pb-cta"><a href="pro.html" class="em-btn em-btn-primary">Try EdgeMatrix Pro free for 7 days &rarr;</a></div>' +
-    '<p class="pb-disc">This tool helps you write down your own rules. It is not financial advice and does not tell you what to trade. Trading carries risk and most beginners lose money. See our <a href="disclaimer.html">disclaimer</a>.</p>';
-  card.innerHTML = h;
-  card.querySelectorAll('[data-copy]').forEach(function(b){
-    b.addEventListener('click', function(){ copy(S.lines[+b.getAttribute('data-copy')], b, 'Copy'); track('plan_copy_line', { line: +b.getAttribute('data-copy') + 1 }); });
-  });
-  document.getElementById('pb-copyall').addEventListener('click', function(){ copy(S.lines.join('\n'), this, 'Copy all 10 lines'); track('plan_copy_all', {}); });
-  document.getElementById('pb-edit2').addEventListener('click', function(){ S.step = 0; save(); renderStep(); });
-  document.getElementById('pb-restart').addEventListener('click', function(){
-    S.step = 0; S.lines = new Array(10).fill(''); S.picks = new Array(10).fill(-1); save(); renderStep();
+  var c = confs(), long = c.filter(function(x){ return x.length > PRO_LEN; }).length;
+  app.innerHTML = sheetHTML() +
+    '<div class="acts">' +
+      '<button type="button" class="em-btn em-btn-primary" id="print">Print or save as PDF</button>' +
+      '<button type="button" class="em-btn em-btn-ghost" id="copyplan">Copy my plan</button>' +
+      '<button type="button" class="em-btn em-btn-ghost" id="edit2">Edit my answers</button>' +
+      '<button type="button" class="em-btn em-btn-ghost" id="restart">Start over</button>' +
+    '</div>' +
+    '<section class="prohow"><h3>Check your confluences on the chart with EdgeMatrix Pro</h3>' +
+      '<p>Pro puts your confluences on your TradingView chart as a checklist and scores each setup live as you tick them off.</p>' +
+      '<ol><li>Add EdgeMatrix Pro to your chart and open its settings, then the <b>Inputs</b> tab.</li>' +
+      '<li>Under <b>Confluences</b>, paste one confluence into each <b>Confluence Label</b> box, in order.</li>' +
+      '<li>Click <b>Defaults</b>, then <b>Save as default</b>, so it loads on every chart.</li></ol>' +
+      '<div class="acts"><button type="button" class="em-btn em-btn-ghost" id="copyconf">Copy my ' + c.length + ' confluences</button>' +
+      '<a class="em-btn em-btn-primary" href="pro.html">Try Pro free for 7 days</a></div>' +
+      (long ? '<p class="hint" style="margin-top:12px">' + long + ' of your confluences ' + (long === 1 ? 'is' : 'are') + ' over ' + PRO_LEN + ' characters and may look cramped on the chart panel. Shorter works best there.</p>' : '') +
+    '</section>' +
+    '<p class="disc">This tool helps you write down your own rules. It is not financial advice and does not tell you what to trade. Trading carries a real risk of loss. See our <a href="disclaimer.html">disclaimer</a>.</p>';
+  document.getElementById('print').addEventListener('click', function(){ track('plan_print', {}); window.print(); });
+  document.getElementById('copyplan').addEventListener('click', function(){ copy(planText(), this, 'Copy my plan'); track('plan_copy_all', {}); });
+  document.getElementById('copyconf').addEventListener('click', function(){ copy(c.join('\n'), this, 'Copy my ' + c.length + ' confluences'); track('plan_copy_confluences', {}); });
+  document.getElementById('edit2').addEventListener('click', function(){ S.step = 0; save(); render(); });
+  document.getElementById('restart').addEventListener('click', function(){
+    S.a = JSON.parse(JSON.stringify(BLANK)); S.a.name = ''; S.step = 0; save(); render();
   });
 }
 
 function onGate(e){
-  var fn = clean(document.getElementById('pb-fn').value), em = clean(document.getElementById('pb-em').value);
-  var err = document.getElementById('pb-gerr');
-  if (!fn){ e.preventDefault(); err.textContent = 'Add your first name.'; return; }
+  var fn = t(document.getElementById('gfn').value), em = t(document.getElementById('gem').value), err = document.getElementById('gerr');
+  if (!fn){ e.preventDefault(); err.textContent = 'Add your first name. It goes at the top of your plan.'; return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){ e.preventDefault(); err.textContent = 'That email does not look right. Check it and try again.'; return; }
-  document.getElementById('pb-fn').value = fn; document.getElementById('pb-em').value = em;
-  var btn = document.getElementById('pb-unlock'); btn.disabled = true; btn.textContent = 'Unlocking...';
-  /* the form posts into the hidden frame; unlock once it answers, or after 6s so a slow network never strands them */
+  document.getElementById('gfn').value = fn; document.getElementById('gem').value = em;
+  S.a.name = fn;
+  var btn = document.getElementById('unlock'); btn.disabled = true; btn.textContent = 'Opening your plan...';
   var sink = document.getElementById('pb-brevo-sink'), done = false;
-  function unlock(){ if (done) return; done = true; S.unlocked = true; save(); track('plan_email_submitted', {}); renderDone(); }
+  function unlock(){ if (done) return; done = true; S.unlocked = true; save(); track('plan_email_submitted', {}); render(); }
   sink.addEventListener('load', unlock, { once:true });
   setTimeout(unlock, 6000);
 }
 
 function copy(text, btn, label){
   function ok(){ btn.textContent = 'Copied'; btn.classList.add('ok'); setTimeout(function(){ btn.textContent = label; btn.classList.remove('ok'); }, 1600); }
-  try {
-    if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(ok, fallback); return; }
-  } catch(e){}
-  fallback();
   function fallback(){
-    var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly',''); t.style.position='fixed'; t.style.opacity='0';
-    document.body.appendChild(t); t.select();
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly',''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
     try { document.execCommand('copy'); ok(); } catch(e){ btn.textContent = 'Select and copy'; }
-    document.body.removeChild(t);
+    document.body.removeChild(ta);
   }
+  try { if (navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(ok, fallback); return; } } catch(e){}
+  fallback();
 }
 
-S.step >= 10 ? renderDone() : renderStep();
+function render(){ S.step >= LAST ? renderResult() : renderStep(); }
+render();
 })();
 </script>
 <script>EM.buildFooter(); if (EM.initReveal) EM.initReveal();</script>

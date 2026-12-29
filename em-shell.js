@@ -32,7 +32,6 @@
   var NAV = [
     { key: 'today',     href: 'index.html',     label: 'Today',     icon: 'today',     tab: true },
     { key: 'sessions',  href: 'sessions.html',  label: 'Sessions',  icon: 'sessions',  tab: true },
-    { key: 'news',      href: 'news.html',      label: 'News',      icon: 'news',      tab: true },
     { key: 'creators',  href: 'creators.html',  label: 'Creators',  icon: 'creators',  tab: true },
     { key: 'resources', href: 'resources.html', label: 'Resources', icon: 'resources' },
     { key: 'plan',      href: 'plan.html',      label: 'Trading Plan', icon: 'today' },

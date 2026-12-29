@@ -23,7 +23,7 @@
 </script>
 <style>
 /* =============================================================
-   EdgeMatrix homepage, glass design language
+   EdgeMatrix homepage
    ============================================================= */
 :root{
   --bg:#09090C;
@@ -34,33 +34,9 @@
   --rim:rgba(255,255,255,.11); --rim-2:rgba(255,255,255,.065); --spec:rgba(255,255,255,.15);
   --mono:ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace;
 }
-body{background:var(--bg) !important;color:var(--fg)}
-/* the drifting colour field the glass sits on */
-body::after{
-  content:'';position:fixed;inset:-30%;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(44% 38% at 18% 10%, rgba(230,51,74,.30), transparent 66%),
-    radial-gradient(40% 36% at 88% 16%, rgba(132,74,255,.20), transparent 66%),
-    radial-gradient(46% 40% at 78% 90%, rgba(0,180,190,.16), transparent 66%),
-    radial-gradient(38% 34% at 22% 86%, rgba(212,160,23,.11), transparent 66%);
-  filter:blur(80px) saturate(150%);
-  animation:drift 34s ease-in-out infinite alternate;
-}
-@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(2.5%,-2%,0) scale(1.06)}100%{transform:translate3d(-2%,2.5%,0) scale(1.02)}}
-@media (prefers-reduced-motion:reduce){body::after{animation:none}}
-body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.035;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");}
-/* let the shell's rail and top bar show the glass field */
-.ems-rail{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012)) !important;
-  backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);
-  border-right:1px solid var(--rim-2) !important}
-#ems-bg{display:none !important}
-.ems-top{background:rgba(9,9,12,.55) !important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
-
-.g{background:var(--glass);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);
-  border:1px solid var(--rim);box-shadow:inset 0 1px 0 var(--spec),0 22px 60px rgba(0,0,0,.42)}
-.g2{background:var(--glass-2);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
-  border:1px solid var(--rim-2);box-shadow:inset 0 1px 0 rgba(255,255,255,.085)}
+/* panels in the site's standard card style, over the shell's moving background */
+.g,.g2{background:rgba(15,15,18,.9);border:1px solid rgba(166,30,46,.2);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.g2{background:rgba(15,15,18,.82)}
 
 .hm{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:46px 40px 40px}
 @media(max-width:820px){.hm{padding:28px 18px 32px}}
@@ -326,7 +302,7 @@ body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opa
     <p class="sub">No card needed. Start here if you are new.</p>
     <div class="free g">
       <a class="frow" href="plan.html">
-        <div><h4>Trading Plan Builder</h4><p>Never written a trading plan? Answer ten plain-English questions and get ten rules you can check before every trade. They paste straight into Pro.</p></div>
+        <div><h4>Trading Plan Builder</h4><p>Never written a trading plan? Answer plain-English questions and get a clean one-page plan: your style, your risk, your confluences. Print it, save it, and copy your confluences into Pro.</p></div>
         <span class="go">Build my plan</span>
       </a>
       <a class="frow" href="free.html">
